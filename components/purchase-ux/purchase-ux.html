@@ -1,0 +1,346 @@
+<!--
+  12:30 · Покупательская воронка: UX-правки (purchase-ux). ПРОТОТИП, НЕ ОПУБЛИКОВАН.
+
+  Три правки поверх штатного магазина Tilda (карточка T754, корзина T706, баннер cookie T972).
+  Код целиком в одном месте и по смыслу рядом с «Задать вопрос» (components/product-question):
+  вставляется в «Настройки сайта → Ещё → HTML-код для вставки внутрь HEAD».
+  Своих блоков на странице нет: компонент только слегка подправляет то, что рисует Tilda.
+
+  1. Cookie-баннер на телефоне (≤ 640 px)
+     Было: карточка высотой ~270 px, две кнопки друг под другом; закрывает корзину и кнопку
+     «Оформить заказ», нажатия по кнопке под баннером не доходят.
+     Стало: компактный баннер (текст мельче, кнопки в одну строку, равные по весу). Пока открыта
+     корзина или карточка вещи — баннер скрыт и возвращается, когда окно закрыли.
+     Текст и ссылки баннера не меняются. Согласие не навязывается: «Хорошо» и «Я против» равноправны.
+
+  2. Закреплённая кнопка «Купить» на карточке (≤ 640 px)
+     Кнопки «Купить» и «Задать вопрос» остаются у нижнего края экрана, пока листаешь фото и описание.
+     Это не отдельная плашка: тот же блок Tilda, закреплённый внизу экрана (position: fixed).
+
+  3. Короче форма заказа (корзина)
+     • «Получатель (ФИО полностью)» не спрашиваем заново: подставляется из «Имя Фамилия».
+       Ссылка «Заказ получит другой человек» возвращает поле.
+     • «Промокод» под ссылкой «Есть промокод?».
+     • «Комментарий» → «Квартира, подъезд, комментарий курьеру» (поля «квартира» в доставке нет).
+     • «Email» и «Ник в Telegram» помечены «по желанию».
+     • Под телефоном одна строка: зачем он нужен.
+     • Согласие: русский текст со ссылками на политику и согласие (сейчас — английский без ссылки).
+     • Под кнопкой: что будет дальше (оплата картой, ЮMoney) и куда писать с вопросом.
+     Поля, названия и правила проверки Tilda не меняются: заказ уходит теми же данными.
+
+  ТЕКСТЫ — ЧЕРНОВЫЕ: формулировки согласия, подсказок и абзаца под кнопкой должна подтвердить Катарина
+  (юридический текст — отдельно). См. блок «НАСТРОЙКА» в скрипте.
+
+  Удаление: убрать этот код из настроек сайта. Корзина, карточка и баннер вернутся к исходному виду.
+-->
+<style>
+  /* ---------- 1. Cookie-баннер на телефоне ---------- */
+  @media (max-width: 640px) {
+    .t972.t972_widgetview .t972__banner {
+      padding: 14px 16px 16px;
+    }
+
+    .t972.t972_widgetview .t972__text {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .t972.t972_widgetview .t972__buttons {
+      margin-top: 12px;
+    }
+
+    .t972.t972_widgetview .t972__widget-button {
+      margin-top: 8px;
+    }
+
+    .t972.t972_widgetview .t972__buttons-wrap {
+      display: flex;
+      flex-direction: row;
+      gap: 8px;
+    }
+
+    .t972.t972_widgetview .t972__buttons-wrap .t-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      min-height: 40px;
+      margin: 0;
+    }
+  }
+
+  /* Пока открыта корзина или карточка вещи, баннер не перекрывает действие покупателя */
+  html.s1230-pux-modal .t972.t972_widgetview {
+    display: none;
+  }
+
+  /* ---------- 2. Закреплённая «Купить» (карточка вещи) на телефоне ----------
+     Окно карточки у Tilda анимируется через transform, а он «запирает» fixed-потомков внутри окна.
+     На телефоне снимаем transform у окна карточки: после анимации он всё равно единичный. */
+  @media (max-width: 640px) {
+    .t-popup_show .t-popup__container {
+      transform: none !important;
+      transition: none !important;   /* иначе переход transform «зависает» и fixed остаётся привязан к окну */
+    }
+
+    .t-store__prod-popup__btn-wrapper {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 20;
+      margin: 0;
+      padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+      background: #ffffff;
+      box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.14);
+    }
+
+    /* Нижняя часть описания не прячется под закреплённой кнопкой */
+    .t-store__prod-popup__info {
+      padding-bottom: 88px;
+    }
+  }
+
+  /* ---------- 3. Форма заказа ---------- */
+  .s1230-pux-hidden {
+    display: none !important;
+  }
+
+  .s1230-pux-link {
+    -webkit-appearance: none;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.68);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .s1230-pux-link:hover {
+    color: #000000;
+  }
+
+  .s1230-pux-link:focus-visible {
+    outline: 1px solid #000000;
+    outline-offset: 3px;
+  }
+
+  .s1230-pux-hint {
+    margin: -8px 0 16px;
+    padding: 0;
+    font-family: var(--t-text-font, 'Inter', Arial, sans-serif);
+    font-size: 13px;
+    line-height: 1.4;
+    color: rgba(0, 0, 0, 0.6);
+  }
+
+  .s1230-pux-next {
+    margin: 12px 0 0;
+    padding: 0;
+    font-family: var(--t-text-font, 'Inter', Arial, sans-serif);
+    font-size: 13px;
+    line-height: 1.45;
+    text-align: center;
+    color: rgba(0, 0, 0, 0.6);
+  }
+
+  .s1230-pux-next a,
+  .s1230-pux-consent a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>
+
+<script>
+  (function () {
+    /* ===== НАСТРОЙКА (тексты черновые, подтверждает Катарина) ===== */
+    var TEXT = {
+      linkOtherRecipient: 'Заказ получит другой человек',
+      linkPromo: 'Есть промокод?',
+      phoneHint: 'Подтвердим заказ и доставку в Telegram или по телефону.',
+      optional: ' (по желанию)',
+      commentLabel: 'Квартира, подъезд, комментарий курьеру',
+      commentPlaceholder: 'Например: кв. 12, 3 подъезд, домофон 12',
+      consentHtml: 'Даю <a href="/consent" target="_blank" rel="noopener">согласие на обработку персональных данных</a> ' +
+        'и принимаю <a href="/politikakonfidencialnosti" target="_blank" rel="noopener">политику конфиденциальности</a>',
+      nextHtml: 'Дальше откроется оплата картой через ЮMoney. Вопросы по заказу — в ' +
+        '<a href="https://t.me/Manager12_30" target="_blank" rel="noopener noreferrer">Telegram</a>.'
+    };
+    /* =============================================================== */
+
+    var ROOT = document.documentElement;
+    var DONE = 'data-s1230-pux';
+
+    // ---------- 1. Баннер cookie скрыт, пока открыта корзина или карточка ----------
+    function modalOpen() {
+      return !!document.querySelector('.t706__cartwin_showed, .t-popup_show');
+    }
+
+    function syncModal() {
+      var open = modalOpen();
+      if (ROOT.classList.contains('s1230-pux-modal') !== open) ROOT.classList.toggle('s1230-pux-modal', open);
+    }
+
+    // ---------- 3. Форма заказа ----------
+    function group(win, name) {
+      var input = win.querySelector('[name="' + name + '"]');
+      return input ? input.closest('.t-input-group') : null;
+    }
+
+    function setLabel(grp, text) {
+      var title = grp && grp.querySelector('.t-input-title');
+      if (title) title.textContent = text;
+    }
+
+    function makeLink(text, onClick) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 's1230-pux-link';
+      button.textContent = text;
+      button.addEventListener('click', onClick);
+      return button;
+    }
+
+    function fire(input) {
+      var event;
+      try { event = new Event('input', { bubbles: true }); } catch (e) { event = document.createEvent('Event'); event.initEvent('input', true, true); }
+      input.dispatchEvent(event);
+    }
+
+    function enhanceCart(win) {
+      if (win.getAttribute(DONE)) return;
+      var nameInput = win.querySelector('[name="Name"]');
+      var recipientGroup = group(win, 'tildadelivery-userinitials');
+      var recipientInput = win.querySelector('[name="tildadelivery-userinitials"]');
+      if (!nameInput || !recipientInput || !recipientGroup) return;   // форма ещё не собрана Tilda
+      win.setAttribute(DONE, '1');
+
+      // Получатель берётся из «Имя Фамилия», пока покупатель сам не открыл поле
+      var customRecipient = false;
+      function syncRecipient() {
+        if (customRecipient) return;
+        if (recipientInput.value !== nameInput.value) {
+          recipientInput.value = nameInput.value;
+          fire(recipientInput);
+        }
+      }
+      recipientGroup.classList.add('s1230-pux-hidden');
+      var other = makeLink(TEXT.linkOtherRecipient, function () {
+        customRecipient = true;
+        recipientGroup.classList.remove('s1230-pux-hidden');
+        other.parentNode.removeChild(other);
+        recipientInput.focus();
+      });
+      recipientGroup.parentNode.insertBefore(other, recipientGroup);
+      nameInput.addEventListener('input', syncRecipient);
+      nameInput.addEventListener('change', syncRecipient);
+      // страховка: перед отправкой и перед проверкой Tilda значения совпадают
+      win.addEventListener('click', function (event) {
+        if (event.target.closest && event.target.closest('.t-submit')) syncRecipient();
+      }, true);
+      syncRecipient();
+
+      // Промокод — под ссылкой
+      var promoGroup = group(win, 'Промокод');
+      var promoInput = win.querySelector('[name="Промокод"]');
+      if (promoGroup && promoInput && !promoInput.value) {
+        promoGroup.classList.add('s1230-pux-hidden');
+        var promo = makeLink(TEXT.linkPromo, function () {
+          promoGroup.classList.remove('s1230-pux-hidden');
+          promo.parentNode.removeChild(promo);
+          promoInput.focus();
+        });
+        promoGroup.parentNode.insertBefore(promo, promoGroup);
+      }
+
+      // Подписи: что необязательно, куда писать квартиру
+      var emailGroup = group(win, 'Email');
+      var tgGroup = group(win, 'Ник в Telegram');
+      [emailGroup, tgGroup].forEach(function (grp) {
+        var title = grp && grp.querySelector('.t-input-title');
+        if (title && title.textContent.indexOf(TEXT.optional) === -1) title.textContent = title.textContent.trim() + TEXT.optional;
+      });
+      var commentGroup = group(win, 'tildadelivery-comment');
+      setLabel(commentGroup, TEXT.commentLabel);
+      var commentInput = win.querySelector('[name="tildadelivery-comment"]');
+      if (commentInput) commentInput.setAttribute('placeholder', TEXT.commentPlaceholder);
+
+      // Зачем телефон
+      var phoneInput = win.querySelector('[name="tildaspec-phone-part[]"], input[type="tel"]');
+      var phoneGroup = phoneInput ? phoneInput.closest('.t-input-group') : null;
+      if (phoneGroup) {
+        var hint = document.createElement('p');
+        hint.className = 's1230-pux-hint';
+        hint.textContent = TEXT.phoneHint;
+        phoneGroup.parentNode.insertBefore(hint, phoneGroup.nextSibling);
+      }
+
+      // Согласие: русский текст со ссылками (чекбокс и проверка Tilda остаются)
+      var consent = win.querySelector('.t-checkbox__control > span');
+      if (consent) {
+        consent.className = (consent.className + ' s1230-pux-consent').trim();
+        consent.innerHTML = TEXT.consentHtml;
+      }
+
+      // Что будет дальше
+      var submit = win.querySelector('.t-form__submit');
+      if (submit) {
+        var next = document.createElement('p');
+        next.className = 's1230-pux-next';
+        next.innerHTML = TEXT.nextHtml;
+        submit.parentNode.insertBefore(next, submit.nextSibling);
+      }
+    }
+
+    // Закреплённая «Купить»: у окна карточки снимаем transform, иначе fixed-кнопка привязывается к окну, а не к экрану.
+    // Одного CSS недостаточно (Tilda держит переход transform), поэтому ставим inline, пока карточка открыта.
+    function freeCardWindow() {
+      if (!window.matchMedia || !window.matchMedia('(max-width: 640px)').matches) return;
+      var box = document.querySelector('.t-popup_show .t-popup__container');
+      if (box && box.getAttribute('data-s1230-pux-free') !== '1') {
+        box.style.setProperty('transition', 'none', 'important');
+        box.style.setProperty('transform', 'none', 'important');
+        box.setAttribute('data-s1230-pux-free', '1');
+      }
+    }
+
+    function scan() {
+      syncModal();
+      freeCardWindow();
+      var win = document.querySelector('.t706__cartwin');
+      if (win) enhanceCart(win);
+    }
+
+    // Tilda собирает корзину и карточку уже после загрузки страницы — следим за DOM, один наблюдатель
+    var scheduled = false;
+    function schedule() {
+      if (scheduled) return;
+      scheduled = true;
+      (window.requestAnimationFrame || window.setTimeout)(function () { scheduled = false; scan(); });
+    }
+
+    function start() {
+      if (ROOT.getAttribute('data-s1230-pux-init')) return;
+      ROOT.setAttribute('data-s1230-pux-init', '1');
+      scan();
+      if (window.MutationObserver) {
+        new MutationObserver(schedule).observe(document.body, {
+          childList: true, subtree: true, attributes: true, attributeFilter: ['class']
+        });
+      }
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+    else start();
+  })();
+</script>
