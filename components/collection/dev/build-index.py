@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Собирает локальную components/collection/index.html из staging/collection.html:
-добавляет блок «только для локального просмотра» (шрифты, поля body, адрес каталога через
+добавляет блок «только для локального просмотра» (шрифты, поля body, подвал сайта, адрес каталога через
 dev/server.py). Сам staging не меняется — именно он вставляется в Tilda.
 
     python3 components/collection/dev/build-index.py
@@ -39,5 +39,8 @@ marker = "</style>\n"
 head_end = src.index("-->\n") + 4          # после вступительного комментария
 out = src[:head_end] + HEADER + src[head_end:]
 out = out.replace(HOOK_AFTER, HOOK_AFTER + HOOK, 1)
+# Для приёмки: подвал сайта под выдачей, чтобы видеть, куда ведёт её конец (в Tilda подвал глобальный).
+footer = (ROOT.parent / "footer" / "index.html").read_text(encoding="utf-8")
+out = out + "\n<!-- ТОЛЬКО ДЛЯ ЛОКАЛЬНОГО ПРОСМОТРА: подвал сайта (в Tilda он глобальный, в блок не входит) -->\n" + footer
 (ROOT / "index.html").write_text(out, encoding="utf-8")
 print("index.html собран:", len(out), "байт")

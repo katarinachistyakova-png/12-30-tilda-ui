@@ -1,59 +1,20 @@
-<!--
-  12:30 · Главный экран (home-hero) — ПРОТОТИП
-
-  Эксперимент для новой главной. Не опубликован, в Tilda не вставлен.
-  Основа — вариант A. Два уровня выбора:
-    1) раздел — WOMEN / MEN (меняется персонаж);
-    2) образ внутри раздела — CASUAL / EVENING / SPORT / SPORT STYLE (меняется образ).
-  Пользователь сам переключает, картинки сменяются мягким crossfade.
-  Ниже — выдача: hero работает как фильтр, 8 вещей меняются вместе с разделом и образом.
-  Товары приходят из живого каталога Tilda Store; вещи с разделом Garage sale
-  в эту выдачу не попадают никогда.
-  Между hero и выдачей — короткая полоса «кадры из жизни»: тот же герой в тех же образах
-  (сейчас отключена: кадров нет, см. life в CONFIG).
-  Под каталогом — блок «Блогеры и стилисты»: вещи двух блогеров, ссылки на их каталоги,
-  /bloggersshowcase и /collaboration.
-  Над hero — ТЕСТОВАЯ шапка (отдельный блок s1230-th), чтобы оценить первый экран целиком.
-
-  КОНТЕНТ вставки в выдачу и блока блогеров — components/site-content/content.js
-  (подключается отдельно, см. README там же).
-
-  НАСТРОЙКА hero — объект CONFIG в скрипте в конце файла.
-    Там названия разделов и образов, их порядок, пути к картинкам и фон раздела.
-    HTML и CSS от конкретных названий не зависят.
-
-  Кадры одной серии: прозрачные PNG 1536×1024, фигура по центру,
-  макушка ~3%, ступни ~92–94% высоты. Фон hero — почти белая светлая студия
-  (#F7F7F5 → #F4F4F2 → #EEEEEB), шапка — чисто белая.
-  Новые картинки должны повторять эту геометрию — тогда персонаж не «прыгает».
-
-  Удаление: удалить блок T123. Глобальные стили сайта не затрагиваются.
--->
-
+<!doctype html>
 <meta charset="utf-8">
-<!-- ТОЛЬКО ДЛЯ ЛОКАЛЬНОГО ПРОСМОТРА. Перед вставкой в Tilda удалить: там шрифты
-     уже подключены, а отступы body задаёт сама Tilda. -->
+<!-- ТОЛЬКО ДЛЯ ЛОКАЛЬНОГО ПРОСМОТРА. Перед вставкой в Tilda удалить: там шрифты уже подключены,
+     а отступы body задаёт сама Tilda. Каталог — живой, через components/collection/dev/server.py. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Oswald:wght@400;500&display=swap" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>body { margin: 0; }</style>
-<!-- Tilda отдаёт каталог только страницам на домене сайта, поэтому локально выдача читает
-     живой каталог через локальный сервер: python3 components/collection/dev/server.py (порт 8124).
-     Снимок assets/dev/tilda-catalog-snapshot.json устарел. На сайте этой строки нет. -->
 <meta name="s1230-dev-catalog" content="/tilda-api/getproductslist/">
 <!-- /ТОЛЬКО ДЛЯ ЛОКАЛЬНОГО ПРОСМОТРА -->
 
-<!-- Контент сайта: вставка в выдачу и блогеры — components/site-content/content.js.
-     В Tilda эти данные живут в отдельном блоке T123 на странице шапки (см. README там же). -->
-<script src="../site-content/content.js"></script>
-<script src="../site-content/partner-analytics.js"></script>
-
+<!-- шапка сайта (глобальная) -->
 <!-- ================= СЛУЖЕБНАЯ ПОЛОСА НАД ШАПКОЙ =================
      Тонкая белая строка со ссылкой на программу для блогеров и стилистов.
-     Отдельный независимый блок: свои классы s1230-ub, без скрипта; удаляется целиком
-     от этого комментария до «/СЛУЖЕБНАЯ ПОЛОСА», шапка и hero от него не зависят.
-     Высота полосы учтена в hero: --s1230-hh-top-offset = шапка + полоса. -->
+     Свои классы s1230-ub, без скрипта. Высота полосы (32px / 34px на телефоне)
+     учтена в hero: --s1230-hh-top-offset = шапка + полоса. -->
 <style>
   .s1230-ub {
     --s1230-ub-h: 32px;
@@ -131,18 +92,16 @@
 </style>
 
 <div class="s1230-ub">
-  <a class="s1230-ub__link" href="https://12-30.ru/collaboration">
+  <a class="s1230-ub__link" href="/collaboration">
     <span class="s1230-ub__text--full">Сотрудничество для блогеров и стилистов →</span>
     <span class="s1230-ub__text--short">Блогерам и стилистам — сотрудничество →</span>
   </a>
 </div>
 <!-- ================= /СЛУЖЕБНАЯ ПОЛОСА ================= -->
 
-<!-- ================= ТЕСТОВАЯ ШАПКА (только для прототипа) =================
-     Проверка первого экрана целиком: шапка + hero. Это НЕ замена шапки Tilda.
-     Отдельный независимый блок: свои классы s1230-th, свой скрипт; удаляется целиком
-     от этого комментария до «/ТЕСТОВАЯ ШАПКА», hero от него не зависит.
-     Тот же блок используется в components/collaboration-v2/.
+<!-- ================= ШАПКА САЙТА 12:30 =================
+     Глобальная шапка: один T123 на отдельной Header-странице Tilda, на остальных
+     страницах шапку не вставляем. Свои классы s1230-th, свой скрипт.
      Логотип — тот же SVG, что в текущей шапке сайта, встроен инлайном.
      Desktop (от 900px): слева 12:30, по центру НОВИНКИ / КАТАЛОГ / GARAGE SALE,
      справа О ПРОЕКТЕ / ПРОДАТЬ; меню — в средней колонке сетки 1fr·auto·1fr.
@@ -479,9 +438,9 @@
 
     <nav class="s1230-th__nav" id="s1230-th-nav" aria-label="Основная навигация">
       <ul class="s1230-th__list s1230-th__list--main">
-        <li class="s1230-th__item"><a class="s1230-th__link" href="/#new">Новинки</a></li>
+        <li class="s1230-th__item"><a class="s1230-th__link" href="/catalogy?tfc_storepartuid%5B797040197%5D=%D0%9D%D0%BE%D0%B2%D0%B8%D0%BD%D0%BA%D0%B8&amp;tfc_div=:::">Новинки</a></li>
         <li class="s1230-th__item"><a class="s1230-th__link" href="/catalogy">Каталог</a></li>
-        <li class="s1230-th__item"><a class="s1230-th__link" href="#garage-sale">Garage sale</a></li>
+        <li class="s1230-th__item"><a class="s1230-th__link" href="/garage-sale">Garage sale</a></li>
       </ul>
       <ul class="s1230-th__list s1230-th__list--side">
         <li class="s1230-th__item"><a class="s1230-th__link" href="/aboutus">О проекте</a></li>
@@ -494,7 +453,7 @@
             </a>
             <a class="s1230-th__sell-option" href="https://12-30.ru/collaboration">
               <span class="s1230-th__sell-title">Блогерам и стилистам</span>
-              <span class="s1230-th__sell-note">0% комиссии · специальные условия</span>
+              <span class="s1230-th__sell-note">Специальные условия</span>
             </a>
           </div>
         </li>
@@ -559,8 +518,9 @@
     else desktop.addListener(onChange);
   })();
 </script>
-<!-- ================= /ТЕСТОВАЯ ШАПКА ================= -->
+<!-- ================= /ШАПКА САЙТА ================= -->
 
+<!-- hero и подборка -->
 <style>
   .s1230-hh {
     /* Цвета. Фон hero — светлая бесшовная студия: чуть светлее сверху,
@@ -1049,6 +1009,48 @@
 
   .s1230-hh__card {
     margin: 0;
+  }
+
+  /* Продолжение после восьми вещей: заметная кнопка в выбранную подборку.
+     Без неё покупатель на телефоне после последнего ряда сразу попадал в подвал. */
+  .s1230-hh__more[hidden] {
+    display: none;
+  }
+
+  .s1230-hh__more {
+    margin: 48px 0 0;
+  }
+
+  .s1230-hh__more-btn,
+  .s1230-hh__more-btn:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin: 0;
+    padding: 0 32px;
+    background: var(--s1230-hh-text);
+    font-family: var(--s1230-hh-font-text);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #ffffff;
+    transition: opacity 200ms ease;
+  }
+
+  .s1230-hh__more-btn:hover,
+  .s1230-hh__more-btn:focus {
+    color: #ffffff;
+    text-decoration: none;
+    opacity: 0.85;
+  }
+
+  .s1230-hh__more-btn:focus-visible {
+    outline: 1px solid var(--s1230-hh-text);
+    outline-offset: 3px;
   }
 
   /* ---------- Вставка в выдачу: одна вещь крупно ----------
@@ -1712,6 +1714,16 @@
       font-size: 14px;
     }
 
+    .s1230-hh__more {
+      margin-top: 36px;
+    }
+
+    .s1230-hh__more-btn {
+      display: flex;
+      width: 100%;
+      padding: 0 16px;
+    }
+
     .s1230-hh__catalog {
       padding-bottom: 48px;
     }
@@ -1823,6 +1835,10 @@
     .s1230-hh__grid.is-entering {
       animation: none;
     }
+
+    .s1230-hh__more-btn {
+      transition: none;
+    }
   }
 </style>
 
@@ -1866,6 +1882,10 @@
         <a class="s1230-hh__link s1230-hh__catalog-all" href="/collection?gender=women&amp;style=casual">Смотреть все →</a>
       </div>
       <ul class="s1230-hh__grid"></ul>
+      <!-- После восьми вещей: «Смотреть все вещи» ведёт в ту же подборку, что и ссылка вверху -->
+      <div class="s1230-hh__more" hidden>
+        <a class="s1230-hh__more-btn" href="/collection?gender=women&amp;style=casual">Смотреть все вещи</a>
+      </div>
     </div>
   </section>
 
@@ -1920,7 +1940,7 @@
     // SPORT — вещи для реального спорта (бег, трейл, велосипед, экипировка).
     // SPORT STYLE — повседневная одежда со спортивной эстетикой.
 
-    var IMAGE_PATH = '../../assets/home-hero/';
+    var IMAGE_PATH = '';                // все картинки hero — полные адреса Tilda CDN (см. CONFIG)
 
     var CONFIG = [
       {
@@ -1928,10 +1948,10 @@
         label: 'Women',
         category: 'Женское',
         looks: [
-          { id: 'casual',      category: 'Casual', label: 'Casual',      image: 'wm-casual.png',      alt: 'Героиня 12:30 в повседневном образе' },
-          { id: 'evening',     category: 'Evening', label: 'Evening',     image: 'wm-evening.png',     alt: 'Героиня 12:30 в вечернем образе' },
-          { id: 'sport-style', category: 'Sport style', label: 'Sport style', image: 'wm-sport-style.png', alt: 'Героиня 12:30 в повседневном образе со спортивными вещами' },
-          { id: 'sport',       category: 'Sport', label: 'Sport',       image: 'wm-sport.png',       alt: 'Героиня 12:30 в экипировке для спорта' }
+          { id: 'casual',      category: 'Casual', label: 'Casual',      image: 'https://static.tildacdn.com/tild6433-6666-4138-b363-366537666663/wm-casual.png',      alt: 'Героиня 12:30 в повседневном образе' },
+          { id: 'evening',     category: 'Evening', label: 'Evening',     image: 'https://static.tildacdn.com/tild3065-3635-4463-b662-346236633032/wm-evening.png',     alt: 'Героиня 12:30 в вечернем образе' },
+          { id: 'sport-style', category: 'Sport style', label: 'Sport style', image: 'https://static.tildacdn.com/tild6539-3937-4731-b966-373933343630/wm-sport-style.png', alt: 'Героиня 12:30 в повседневном образе со спортивными вещами' },
+          { id: 'sport',       category: 'Sport', label: 'Sport',       image: 'https://static.tildacdn.com/tild3033-3463-4133-a664-633165396334/wm-sport.png',       alt: 'Героиня 12:30 в экипировке для спорта' }
         ]
       },
       {
@@ -1939,9 +1959,9 @@
         label: 'Men',
         category: 'Мужское',
         looks: [
-          { id: 'casual',      category: 'Casual', label: 'Casual',      image: 'men-casual.png',      alt: 'Герой 12:30 в повседневном образе' },
-          { id: 'sport-style', category: 'Sport style', label: 'Sport style', image: 'men-sport-style.png', alt: 'Герой 12:30 в повседневном образе со спортивными вещами' },
-          { id: 'sport',       category: 'Sport', label: 'Sport',       image: 'men-sport.png',       alt: 'Герой 12:30 в экипировке для спорта' }
+          { id: 'casual',      category: 'Casual', label: 'Casual',      image: 'https://static.tildacdn.com/tild6236-3161-4030-b530-613263623333/men-casual.png',      alt: 'Герой 12:30 в повседневном образе' },
+          { id: 'sport-style', category: 'Sport style', label: 'Sport style', image: 'https://static.tildacdn.com/tild6437-3166-4336-a562-653763323565/men-sport-style.png', alt: 'Герой 12:30 в повседневном образе со спортивными вещами' },
+          { id: 'sport',       category: 'Sport', label: 'Sport',       image: 'https://static.tildacdn.com/tild6630-6439-4530-a535-323931336264/men-sport.png',       alt: 'Герой 12:30 в экипировке для спорта' }
         ]
       }
     ];
@@ -1975,7 +1995,7 @@
     // (components/site-content/). Позже — CRM: достаточно указать адрес в CONTENT_URL,
     // и те же данные в том же виде придут по сети. Нет данных — блоков просто нет.
     var CONTENT_URL = root0().getAttribute('data-s1230-content-url') || '';
-    var ASSET_BASE = '../../assets/';   // для картинок, заданных именем файла; полные адреса берутся как есть
+    var ASSET_BASE = '';                // картинки блогеров и истории — полные адреса Tilda CDN
     var STORY_AFTER_CARD = 4;           // после какой карточки стоит вставка
     var PLACEMENT = 'homepage_bloggers'; // где стоит блок — для сравнения мест в аналитике
     var HOME_BLOGGERS_MAX = 2;          // текущая композиция блока рассчитана на двоих
@@ -2021,6 +2041,8 @@
     var catalogStyle = root.querySelector('.s1230-hh__catalog-style');
     var catalogAll = root.querySelector('.s1230-hh__catalog-all');
     var gridEl = root.querySelector('.s1230-hh__grid');
+    var moreEl = root.querySelector('.s1230-hh__more');
+    var moreBtn = root.querySelector('.s1230-hh__more-btn');
     var lifeEl = root.querySelector('.s1230-hh__life');
     var lifeRow = root.querySelector('.s1230-hh__life-row');
 
@@ -2338,6 +2360,8 @@
       catalogGender.textContent = section.label;
       catalogStyle.textContent = look.label;
       catalogAll.href = COLLECTION_URL + '?gender=' + section.id + '&style=' + look.id;
+      moreBtn.setAttribute('href', catalogAll.getAttribute('href'));
+      moreEl.hidden = true;
       gridEl.innerHTML = '';
       gridEl.style.display = '';
 
@@ -2358,6 +2382,7 @@
         return isCurated(item, section, look) && !(storyHere && item.uid === String(STORY.productUid));
       }).slice(0, CARDS_PER_SELECTION);
       gridEl.style.display = items.length ? '' : 'none';
+      moreEl.hidden = !items.length;
 
       items.forEach(function (item) {
         var li = el('li', 's1230-hh__card');
@@ -2608,3 +2633,317 @@
     else window.addEventListener('load', loadRest);
   })();
 </script>
+
+<!-- подвал сайта (глобальный) -->
+<!--
+  12:30 · Подвал сайта (footer)
+
+  Пересобранный подвал по утверждённой структуре 3×3.
+  Заменяет Zero Block T396 (rec796927364) на странице «footer» (page-id 54715903).
+
+  Только HTML и CSS, без JavaScript.
+
+  ССЫЛКИ
+    Как купить                      -> /forbuyers
+    Задать вопрос                   -> https://t.me/Manager12_30  (менеджер, личный диалог)
+    Канал в Telegram                -> https://t.me/store_1230    (публичный канал проекта)
+    Предложить вещь                 -> /applicationform
+    Условия продажи                 -> /forsallers
+    Как сфотографировать вещь       -> /photo-guide
+    О проекте                       -> /aboutus
+    Каталог                         -> /catalogy
+    Отдать вещи на благотворительность -> /media
+
+  УБРАНО по итогам UI/UX-аудита
+    «Полезное» ×2 и дубль «Хочу продать» — мёртвые DIV без ссылок;
+    «Оферта» — соответствующей страницы на сайте нет;
+    admin@12-30.ru — нерабочий адрес, контакт закрывает «Задать вопрос»;
+    «Доставка и оплата» — вёл на ту же /forbuyers, что и «Как купить».
+
+  Сетка: три равные колонки от 768px, ниже — последовательные блоки.
+  Все ссылки имеют зону нажатия не меньше 44px по высоте.
+-->
+<style>
+  /* Скрывает только старый Zero Block подвала (T396, rec796927364).
+     Нужен на время замены: новый и старый подвал не показываются вместе.
+     Блок cookie T972 (rec3537202601) и любые другие блоки не затрагиваются.
+     Удаление этой строки возвращает старый подвал — это и есть откат. */
+  #rec796927364 {
+    display: none !important;
+  }
+
+  .s1230-footer {
+    /* Цвета и типографика сняты с текущего подвала — новых не вводим */
+    --s1230-ft-bg: #e9e9e9;
+    --s1230-ft-text: #000000;
+    --s1230-ft-muted: #232323;
+    --s1230-ft-font: var(--t-text-font, 'Inter', Arial, sans-serif);
+    --s1230-ft-size: 16px;   /* пункты навигации */
+    --s1230-ft-note: 14px;   /* нижняя служебная строка — не меняем */
+
+    box-sizing: border-box;
+    width: 100%;
+    padding: 56px 0 40px;
+    background: var(--s1230-ft-bg);
+    color: var(--s1230-ft-text);
+    font-family: var(--s1230-ft-font);
+    font-size: var(--s1230-ft-size);
+    line-height: 1.4;
+  }
+
+  .s1230-footer *,
+  .s1230-footer *::before,
+  .s1230-footer *::after {
+    box-sizing: border-box;
+  }
+
+  /* Та же сетка, что у контента сайта: .t-container даёт 1200px при 1440
+     (x=120) и 960px при 1024 (x=32). Три колонки читаются единым блоком. */
+  .s1230-footer__inner {
+    max-width: 1264px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* --- логотип --- */
+  /* Верхняя строка: логотип слева, канал справа */
+  .s1230-footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin: 0 0 32px;
+  }
+
+  /* Вертикальный запас доводит зону нажатия логотипа до 44px.
+     Отрицательные отступы сохраняют визуальное положение. */
+  .s1230-footer__logo {
+    display: inline-block;
+    margin: -8px 0;
+    padding: 8px 0;
+    line-height: 0;
+  }
+
+  .s1230-footer__channel {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: var(--s1230-ft-text);
+    font-size: var(--s1230-ft-size);
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  .s1230-footer__channel-icon {
+    display: block;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 auto;
+  }
+
+  .s1230-footer__channel:hover span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .s1230-footer__channel:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  .s1230-footer__logo img {
+    display: block;
+    width: 138px;
+    height: 28px;
+  }
+
+  .s1230-footer__logo:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  /* --- три колонки --- */
+  .s1230-footer__cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+
+  .s1230-footer__col {
+    min-width: 0;
+  }
+
+  /* Заголовки колонок стоят на одной базовой линии: одинаковый размер,
+     интерлиньяж и нижний отступ, сетка выравнивает их по верху. */
+  /* Заметнее обычных пунктов за счёт разрядки прописных,
+     размер и вес относительно ссылок не наращиваем. */
+  .s1230-footer__title {
+    margin: 0 0 12px;
+    font-size: var(--s1230-ft-size);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    color: var(--s1230-ft-text);
+  }
+
+  .s1230-footer__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Единый вертикальный шаг и зона нажатия 44px на всех ширинах */
+  .s1230-footer__link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 0;
+    color: var(--s1230-ft-text);
+    font-size: var(--s1230-ft-size);
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  .s1230-footer__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .s1230-footer__link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  /* --- нижняя служебная строка --- */
+  .s1230-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 40px;
+    margin: 40px 0 0;
+    padding: 24px 0 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+  }
+
+  .s1230-footer__note {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--s1230-ft-muted);
+    font-size: var(--s1230-ft-note);
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  .s1230-footer__note:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .s1230-footer__note:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  /* Промежуточные ширины: 15px и более узкие промежутки, иначе
+     «Отдать вещи на благотворительность» не помещается в колонку. */
+  @media screen and (min-width: 768px) and (max-width: 1199px) {
+    .s1230-footer {
+      --s1230-ft-size: 15px;
+    }
+
+    .s1230-footer__cols {
+      gap: 24px;
+    }
+  }
+
+  /* --- узкие экраны: последовательные блоки --- */
+  @media screen and (max-width: 767px) {
+    .s1230-footer {
+      /* Размер пунктов на мобильных оставляем прежним: на 320px
+         «Отдать вещи на благотворительность» при 16px ушло бы в перенос. */
+      --s1230-ft-size: 14px;
+      padding: 40px 0 32px;
+    }
+
+    .s1230-footer__inner {
+      padding: 0 20px;
+    }
+
+    /* Зазор 16px гасит отрицательный отступ логотипа (-8px):
+       зоны нажатия логотипа и канала не соприкасаются. */
+    .s1230-footer__top {
+      justify-content: flex-start;
+      gap: 16px 24px;
+      margin-bottom: 28px;
+    }
+
+    .s1230-footer__cols {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .s1230-footer__bottom {
+      margin-top: 32px;
+      justify-content: flex-start;
+      gap: 0 24px;
+    }
+  }
+</style>
+
+<div class="s1230-footer">
+  <div class="s1230-footer__inner">
+
+    <div class="s1230-footer__top">
+      <a class="s1230-footer__logo" href="/" aria-label="12:30 — на главную">
+        <img src="https://static.tildacdn.com/tild3631-6236-4537-a138-636138656135/1230.svg" alt="12:30" width="138" height="28">
+      </a>
+
+      <!-- Канал, а не менеджер: подпись обязательна, чтобы назначение
+           не путалось с пунктом «Задать вопрос» в колонке ПОКУПАТЕЛЯМ. -->
+      <a class="s1230-footer__channel" href="https://t.me/store_1230" target="_blank" rel="noopener noreferrer">
+        <img class="s1230-footer__channel-icon" src="https://static.tildacdn.com/tild3037-6437-4137-a232-356137396336/Mask_group.svg" alt="" width="28" height="28" aria-hidden="true">
+        <span>Канал в Telegram</span>
+      </a>
+    </div>
+
+    <div class="s1230-footer__cols">
+
+      <div class="s1230-footer__col">
+        <div class="s1230-footer__title">ПОКУПАТЕЛЯМ</div>
+        <ul class="s1230-footer__list">
+          <li><a class="s1230-footer__link" href="/forbuyers">Как купить</a></li>
+          <li><a class="s1230-footer__link" href="https://t.me/Manager12_30" target="_blank" rel="noopener noreferrer">Задать вопрос</a></li>
+        </ul>
+      </div>
+
+      <div class="s1230-footer__col">
+        <div class="s1230-footer__title">ПРОДАВЦАМ</div>
+        <ul class="s1230-footer__list">
+          <li><a class="s1230-footer__link" href="/applicationform">Предложить вещь</a></li>
+          <li><a class="s1230-footer__link" href="/forsallers">Условия продажи</a></li>
+          <li><a class="s1230-footer__link" href="/photo-guide">Как сфотографировать вещь</a></li>
+        </ul>
+      </div>
+
+      <div class="s1230-footer__col">
+        <div class="s1230-footer__title">12:30</div>
+        <ul class="s1230-footer__list">
+          <li><a class="s1230-footer__link" href="/aboutus">О проекте</a></li>
+          <li><a class="s1230-footer__link" href="/catalogy">Каталог</a></li>
+          <li><a class="s1230-footer__link" href="/media">Отдать вещи на благотворительность</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="s1230-footer__bottom">
+      <a class="s1230-footer__note" href="/politikakonfidencialnosti">Политика конфиденциальности</a>
+      <a class="s1230-footer__note" href="https://t.me/arissshiks" target="_blank" rel="noopener noreferrer">Разработка сайта</a>
+    </div>
+
+  </div>
+</div>

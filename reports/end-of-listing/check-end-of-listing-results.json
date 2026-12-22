@@ -1,0 +1,2648 @@
+[
+ {
+  "ctx": "1440px collection women/casual",
+  "name": "нет бесконечной прокрутки: число карточек не изменилось после прокрутки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual",
+  "name": "счётчик «Показано 78 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual",
+  "name": "кнопка «Смотреть весь каталог» → /catalogy",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual",
+  "name": "кнопка не меньше 48px по высоте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual",
+  "name": "другие образы: те же раздел, без текущего, только непустые, правильные ссылки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual",
+  "name": "заголовок «Другие образы · Women»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual",
+  "name": "порядок: счётчик → каталог → образы → к фильтрам",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual",
+  "name": "все цели нажатия не ниже 44px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual",
+  "name": "с фильтром «Обувь»: «Показано 10 из 78 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual",
+  "name": "«Вернуться к фильтрам»: страница поднялась, заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening",
+  "name": "нет бесконечной прокрутки: число карточек не изменилось после прокрутки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening",
+  "name": "счётчик «Показано 41 вещь»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening",
+  "name": "кнопка «Смотреть весь каталог» → /catalogy",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening",
+  "name": "кнопка не меньше 48px по высоте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening",
+  "name": "другие образы: те же раздел, без текущего, только непустые, правильные ссылки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening",
+  "name": "заголовок «Другие образы · Women»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening",
+  "name": "порядок: счётчик → каталог → образы → к фильтрам",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening",
+  "name": "все цели нажатия не ниже 44px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening",
+  "name": "с фильтром «Обувь»: «Показано 2 из 41 вещи»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening",
+  "name": "«Вернуться к фильтрам»: страница поднялась, заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style",
+  "name": "нет бесконечной прокрутки: число карточек не изменилось после прокрутки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style",
+  "name": "счётчик «Показано 14 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style",
+  "name": "кнопка «Смотреть весь каталог» → /catalogy",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style",
+  "name": "кнопка не меньше 48px по высоте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style",
+  "name": "другие образы: те же раздел, без текущего, только непустые, правильные ссылки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style",
+  "name": "заголовок «Другие образы · Women»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style",
+  "name": "порядок: счётчик → каталог → образы → к фильтрам",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style",
+  "name": "все цели нажатия не ниже 44px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style",
+  "name": "с фильтром «Обувь»: «Показано 7 из 14 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style",
+  "name": "«Вернуться к фильтрам»: страница поднялась, заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport",
+  "name": "нет бесконечной прокрутки: число карточек не изменилось после прокрутки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport",
+  "name": "счётчик «Показано 4 вещи»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport",
+  "name": "кнопка «Смотреть весь каталог» → /catalogy",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport",
+  "name": "кнопка не меньше 48px по высоте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport",
+  "name": "другие образы: те же раздел, без текущего, только непустые, правильные ссылки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport",
+  "name": "заголовок «Другие образы · Women»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport",
+  "name": "порядок: счётчик → каталог → образы → к фильтрам",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport",
+  "name": "все цели нажатия не ниже 44px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport",
+  "name": "с фильтром «Обувь»: «Показано 1 из 4 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport",
+  "name": "«Вернуться к фильтрам»: страница поднялась, заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual",
+  "name": "нет бесконечной прокрутки: число карточек не изменилось после прокрутки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual",
+  "name": "счётчик «Показано 28 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual",
+  "name": "кнопка «Смотреть весь каталог» → /catalogy",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual",
+  "name": "кнопка не меньше 48px по высоте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual",
+  "name": "другие образы: те же раздел, без текущего, только непустые, правильные ссылки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual",
+  "name": "заголовок «Другие образы · Men»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual",
+  "name": "порядок: счётчик → каталог → образы → к фильтрам",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual",
+  "name": "все цели нажатия не ниже 44px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual",
+  "name": "с фильтром «Обувь»: «Показано 5 из 28 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual",
+  "name": "«Вернуться к фильтрам»: страница поднялась, заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style",
+  "name": "нет бесконечной прокрутки: число карточек не изменилось после прокрутки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style",
+  "name": "счётчик «Показано 12 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style",
+  "name": "кнопка «Смотреть весь каталог» → /catalogy",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style",
+  "name": "кнопка не меньше 48px по высоте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style",
+  "name": "другие образы: те же раздел, без текущего, только непустые, правильные ссылки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style",
+  "name": "заголовок «Другие образы · Men»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style",
+  "name": "порядок: счётчик → каталог → образы → к фильтрам",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style",
+  "name": "все цели нажатия не ниже 44px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style",
+  "name": "с фильтром «Обувь»: «Показано 2 из 12 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style",
+  "name": "«Вернуться к фильтрам»: страница поднялась, заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport",
+  "name": "нет бесконечной прокрутки: число карточек не изменилось после прокрутки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport",
+  "name": "счётчик «Показано 3 вещи»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport",
+  "name": "кнопка «Смотреть весь каталог» → /catalogy",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport",
+  "name": "кнопка не меньше 48px по высоте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport",
+  "name": "другие образы: те же раздел, без текущего, только непустые, правильные ссылки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport",
+  "name": "заголовок «Другие образы · Men»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport",
+  "name": "порядок: счётчик → каталог → образы → к фильтрам",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport",
+  "name": "все цели нажатия не ниже 44px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport",
+  "name": "с фильтром «Обувь»: «Показано 2 из 3 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport",
+  "name": "«Вернуться к фильтрам»: страница поднялась, заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection недопустимый адрес",
+  "name": "в состоянии «Подборка не найдена» блока конца выдачи нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection недопустимый адрес",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all",
+  "name": "только «Смотреть весь каталог» и «Вернуться к фильтрам» (без счётчика и образов)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all",
+  "name": "кнопка → /catalogy, не ниже 48px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all",
+  "name": "после смены раздела блок виден и после последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all",
+  "name": "«Вернуться к фильтрам»: заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women",
+  "name": "только «Смотреть весь каталог» и «Вернуться к фильтрам» (без счётчика и образов)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women",
+  "name": "кнопка → /catalogy, не ниже 48px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women",
+  "name": "после смены раздела блок виден и после последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women",
+  "name": "«Вернуться к фильтрам»: заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men",
+  "name": "только «Смотреть весь каталог» и «Вернуться к фильтрам» (без счётчика и образов)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men",
+  "name": "кнопка → /catalogy, не ниже 48px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men",
+  "name": "после смены раздела блок виден и после последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men",
+  "name": "«Вернуться к фильтрам»: заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная women/casual",
+  "name": "после 8 вещей — кнопка «Смотреть все вещи», ниже последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная women/casual",
+  "name": "кнопка ведёт в выбранную подборку (та же ссылка, что «Смотреть все →»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная women/casual",
+  "name": "кнопка не ниже 48px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная women/evening",
+  "name": "после 8 вещей — кнопка «Смотреть все вещи», ниже последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная women/evening",
+  "name": "кнопка ведёт в выбранную подборку (та же ссылка, что «Смотреть все →»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная women/evening",
+  "name": "кнопка не ниже 48px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная women/sport-style",
+  "name": "после 8 вещей — кнопка «Смотреть все вещи», ниже последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная women/sport-style",
+  "name": "кнопка ведёт в выбранную подборку (та же ссылка, что «Смотреть все →»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная women/sport-style",
+  "name": "кнопка не ниже 48px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная women/sport",
+  "name": "после 4 вещей — кнопка «Смотреть все вещи», ниже последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная women/sport",
+  "name": "кнопка ведёт в выбранную подборку (та же ссылка, что «Смотреть все →»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная women/sport",
+  "name": "кнопка не ниже 48px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная men/casual",
+  "name": "после 8 вещей — кнопка «Смотреть все вещи», ниже последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная men/casual",
+  "name": "кнопка ведёт в выбранную подборку (та же ссылка, что «Смотреть все →»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная men/casual",
+  "name": "кнопка не ниже 48px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная men/sport-style",
+  "name": "после 8 вещей — кнопка «Смотреть все вещи», ниже последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная men/sport-style",
+  "name": "кнопка ведёт в выбранную подборку (та же ссылка, что «Смотреть все →»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная men/sport-style",
+  "name": "кнопка не ниже 48px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная men/sport",
+  "name": "после 3 вещей — кнопка «Смотреть все вещи», ниже последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная men/sport",
+  "name": "кнопка ведёт в выбранную подборку (та же ссылка, что «Смотреть все →»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная men/sport",
+  "name": "кнопка не ниже 48px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual",
+  "name": "нет бесконечной прокрутки: число карточек не изменилось после прокрутки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual",
+  "name": "счётчик «Показано 78 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual",
+  "name": "кнопка «Смотреть весь каталог» → /catalogy",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual",
+  "name": "кнопка не меньше 48px по высоте, на телефоне во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual",
+  "name": "другие образы: те же раздел, без текущего, только непустые, правильные ссылки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual",
+  "name": "заголовок «Другие образы · Women»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual",
+  "name": "порядок: счётчик → каталог → образы → к фильтрам",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual",
+  "name": "все цели нажатия не ниже 44px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual",
+  "name": "с фильтром «Обувь»: «Показано 10 из 78 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual",
+  "name": "«Вернуться к фильтрам»: страница поднялась, заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening",
+  "name": "нет бесконечной прокрутки: число карточек не изменилось после прокрутки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening",
+  "name": "счётчик «Показано 41 вещь»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening",
+  "name": "кнопка «Смотреть весь каталог» → /catalogy",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening",
+  "name": "кнопка не меньше 48px по высоте, на телефоне во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening",
+  "name": "другие образы: те же раздел, без текущего, только непустые, правильные ссылки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening",
+  "name": "заголовок «Другие образы · Women»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening",
+  "name": "порядок: счётчик → каталог → образы → к фильтрам",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening",
+  "name": "все цели нажатия не ниже 44px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening",
+  "name": "с фильтром «Обувь»: «Показано 2 из 41 вещи»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening",
+  "name": "«Вернуться к фильтрам»: страница поднялась, заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style",
+  "name": "нет бесконечной прокрутки: число карточек не изменилось после прокрутки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style",
+  "name": "счётчик «Показано 14 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style",
+  "name": "кнопка «Смотреть весь каталог» → /catalogy",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style",
+  "name": "кнопка не меньше 48px по высоте, на телефоне во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style",
+  "name": "другие образы: те же раздел, без текущего, только непустые, правильные ссылки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style",
+  "name": "заголовок «Другие образы · Women»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style",
+  "name": "порядок: счётчик → каталог → образы → к фильтрам",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style",
+  "name": "все цели нажатия не ниже 44px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style",
+  "name": "с фильтром «Обувь»: «Показано 7 из 14 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style",
+  "name": "«Вернуться к фильтрам»: страница поднялась, заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport",
+  "name": "нет бесконечной прокрутки: число карточек не изменилось после прокрутки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport",
+  "name": "счётчик «Показано 4 вещи»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport",
+  "name": "кнопка «Смотреть весь каталог» → /catalogy",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport",
+  "name": "кнопка не меньше 48px по высоте, на телефоне во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport",
+  "name": "другие образы: те же раздел, без текущего, только непустые, правильные ссылки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport",
+  "name": "заголовок «Другие образы · Women»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport",
+  "name": "порядок: счётчик → каталог → образы → к фильтрам",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport",
+  "name": "все цели нажатия не ниже 44px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport",
+  "name": "с фильтром «Обувь»: «Показано 1 из 4 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport",
+  "name": "«Вернуться к фильтрам»: страница поднялась, заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual",
+  "name": "нет бесконечной прокрутки: число карточек не изменилось после прокрутки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual",
+  "name": "счётчик «Показано 28 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual",
+  "name": "кнопка «Смотреть весь каталог» → /catalogy",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual",
+  "name": "кнопка не меньше 48px по высоте, на телефоне во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual",
+  "name": "другие образы: те же раздел, без текущего, только непустые, правильные ссылки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual",
+  "name": "заголовок «Другие образы · Men»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual",
+  "name": "порядок: счётчик → каталог → образы → к фильтрам",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual",
+  "name": "все цели нажатия не ниже 44px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual",
+  "name": "с фильтром «Обувь»: «Показано 5 из 28 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual",
+  "name": "«Вернуться к фильтрам»: страница поднялась, заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style",
+  "name": "нет бесконечной прокрутки: число карточек не изменилось после прокрутки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style",
+  "name": "счётчик «Показано 12 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style",
+  "name": "кнопка «Смотреть весь каталог» → /catalogy",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style",
+  "name": "кнопка не меньше 48px по высоте, на телефоне во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style",
+  "name": "другие образы: те же раздел, без текущего, только непустые, правильные ссылки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style",
+  "name": "заголовок «Другие образы · Men»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style",
+  "name": "порядок: счётчик → каталог → образы → к фильтрам",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style",
+  "name": "все цели нажатия не ниже 44px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style",
+  "name": "с фильтром «Обувь»: «Показано 2 из 12 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style",
+  "name": "«Вернуться к фильтрам»: страница поднялась, заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport",
+  "name": "нет бесконечной прокрутки: число карточек не изменилось после прокрутки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport",
+  "name": "счётчик «Показано 3 вещи»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport",
+  "name": "кнопка «Смотреть весь каталог» → /catalogy",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport",
+  "name": "кнопка не меньше 48px по высоте, на телефоне во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport",
+  "name": "другие образы: те же раздел, без текущего, только непустые, правильные ссылки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport",
+  "name": "заголовок «Другие образы · Men»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport",
+  "name": "порядок: счётчик → каталог → образы → к фильтрам",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport",
+  "name": "все цели нажатия не ниже 44px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport",
+  "name": "с фильтром «Обувь»: «Показано 2 из 3 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport",
+  "name": "«Вернуться к фильтрам»: страница поднялась, заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection недопустимый адрес",
+  "name": "в состоянии «Подборка не найдена» блока конца выдачи нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection недопустимый адрес",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all",
+  "name": "только «Смотреть весь каталог» и «Вернуться к фильтрам» (без счётчика и образов)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all",
+  "name": "кнопка → /catalogy, не ниже 48px, во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all",
+  "name": "после смены раздела блок виден и после последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all",
+  "name": "«Вернуться к фильтрам»: заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women",
+  "name": "только «Смотреть весь каталог» и «Вернуться к фильтрам» (без счётчика и образов)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women",
+  "name": "кнопка → /catalogy, не ниже 48px, во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women",
+  "name": "после смены раздела блок виден и после последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women",
+  "name": "«Вернуться к фильтрам»: заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men",
+  "name": "только «Смотреть весь каталог» и «Вернуться к фильтрам» (без счётчика и образов)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men",
+  "name": "кнопка → /catalogy, не ниже 48px, во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men",
+  "name": "после смены раздела блок виден и после последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men",
+  "name": "«Вернуться к фильтрам»: заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная women/casual",
+  "name": "после 8 вещей — кнопка «Смотреть все вещи», ниже последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная women/casual",
+  "name": "кнопка ведёт в выбранную подборку (та же ссылка, что «Смотреть все →»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная women/casual",
+  "name": "кнопка не ниже 48px, во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная women/evening",
+  "name": "после 8 вещей — кнопка «Смотреть все вещи», ниже последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная women/evening",
+  "name": "кнопка ведёт в выбранную подборку (та же ссылка, что «Смотреть все →»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная women/evening",
+  "name": "кнопка не ниже 48px, во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная women/sport-style",
+  "name": "после 8 вещей — кнопка «Смотреть все вещи», ниже последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная women/sport-style",
+  "name": "кнопка ведёт в выбранную подборку (та же ссылка, что «Смотреть все →»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная women/sport-style",
+  "name": "кнопка не ниже 48px, во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная women/sport",
+  "name": "после 4 вещей — кнопка «Смотреть все вещи», ниже последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная women/sport",
+  "name": "кнопка ведёт в выбранную подборку (та же ссылка, что «Смотреть все →»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная women/sport",
+  "name": "кнопка не ниже 48px, во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная men/casual",
+  "name": "после 8 вещей — кнопка «Смотреть все вещи», ниже последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная men/casual",
+  "name": "кнопка ведёт в выбранную подборку (та же ссылка, что «Смотреть все →»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная men/casual",
+  "name": "кнопка не ниже 48px, во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная men/sport-style",
+  "name": "после 8 вещей — кнопка «Смотреть все вещи», ниже последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная men/sport-style",
+  "name": "кнопка ведёт в выбранную подборку (та же ссылка, что «Смотреть все →»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная men/sport-style",
+  "name": "кнопка не ниже 48px, во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная men/sport",
+  "name": "после 3 вещей — кнопка «Смотреть все вещи», ниже последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная men/sport",
+  "name": "кнопка ведёт в выбранную подборку (та же ссылка, что «Смотреть все →»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная men/sport",
+  "name": "кнопка не ниже 48px, во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual",
+  "name": "нет бесконечной прокрутки: число карточек не изменилось после прокрутки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual",
+  "name": "счётчик «Показано 78 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual",
+  "name": "кнопка «Смотреть весь каталог» → /catalogy",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual",
+  "name": "кнопка не меньше 48px по высоте, на телефоне во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual",
+  "name": "другие образы: те же раздел, без текущего, только непустые, правильные ссылки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual",
+  "name": "заголовок «Другие образы · Women»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual",
+  "name": "порядок: счётчик → каталог → образы → к фильтрам",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual",
+  "name": "все цели нажатия не ниже 44px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual",
+  "name": "с фильтром «Обувь»: «Показано 10 из 78 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual",
+  "name": "«Вернуться к фильтрам»: страница поднялась, заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening",
+  "name": "нет бесконечной прокрутки: число карточек не изменилось после прокрутки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening",
+  "name": "счётчик «Показано 41 вещь»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening",
+  "name": "кнопка «Смотреть весь каталог» → /catalogy",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening",
+  "name": "кнопка не меньше 48px по высоте, на телефоне во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening",
+  "name": "другие образы: те же раздел, без текущего, только непустые, правильные ссылки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening",
+  "name": "заголовок «Другие образы · Women»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening",
+  "name": "порядок: счётчик → каталог → образы → к фильтрам",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening",
+  "name": "все цели нажатия не ниже 44px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening",
+  "name": "с фильтром «Обувь»: «Показано 2 из 41 вещи»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening",
+  "name": "«Вернуться к фильтрам»: страница поднялась, заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style",
+  "name": "нет бесконечной прокрутки: число карточек не изменилось после прокрутки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style",
+  "name": "счётчик «Показано 14 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style",
+  "name": "кнопка «Смотреть весь каталог» → /catalogy",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style",
+  "name": "кнопка не меньше 48px по высоте, на телефоне во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style",
+  "name": "другие образы: те же раздел, без текущего, только непустые, правильные ссылки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style",
+  "name": "заголовок «Другие образы · Women»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style",
+  "name": "порядок: счётчик → каталог → образы → к фильтрам",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style",
+  "name": "все цели нажатия не ниже 44px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style",
+  "name": "с фильтром «Обувь»: «Показано 7 из 14 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style",
+  "name": "«Вернуться к фильтрам»: страница поднялась, заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport",
+  "name": "нет бесконечной прокрутки: число карточек не изменилось после прокрутки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport",
+  "name": "счётчик «Показано 4 вещи»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport",
+  "name": "кнопка «Смотреть весь каталог» → /catalogy",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport",
+  "name": "кнопка не меньше 48px по высоте, на телефоне во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport",
+  "name": "другие образы: те же раздел, без текущего, только непустые, правильные ссылки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport",
+  "name": "заголовок «Другие образы · Women»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport",
+  "name": "порядок: счётчик → каталог → образы → к фильтрам",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport",
+  "name": "все цели нажатия не ниже 44px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport",
+  "name": "с фильтром «Обувь»: «Показано 1 из 4 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport",
+  "name": "«Вернуться к фильтрам»: страница поднялась, заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual",
+  "name": "нет бесконечной прокрутки: число карточек не изменилось после прокрутки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual",
+  "name": "счётчик «Показано 28 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual",
+  "name": "кнопка «Смотреть весь каталог» → /catalogy",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual",
+  "name": "кнопка не меньше 48px по высоте, на телефоне во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual",
+  "name": "другие образы: те же раздел, без текущего, только непустые, правильные ссылки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual",
+  "name": "заголовок «Другие образы · Men»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual",
+  "name": "порядок: счётчик → каталог → образы → к фильтрам",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual",
+  "name": "все цели нажатия не ниже 44px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual",
+  "name": "с фильтром «Обувь»: «Показано 5 из 28 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual",
+  "name": "«Вернуться к фильтрам»: страница поднялась, заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style",
+  "name": "нет бесконечной прокрутки: число карточек не изменилось после прокрутки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style",
+  "name": "счётчик «Показано 12 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style",
+  "name": "кнопка «Смотреть весь каталог» → /catalogy",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style",
+  "name": "кнопка не меньше 48px по высоте, на телефоне во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style",
+  "name": "другие образы: те же раздел, без текущего, только непустые, правильные ссылки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style",
+  "name": "заголовок «Другие образы · Men»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style",
+  "name": "порядок: счётчик → каталог → образы → к фильтрам",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style",
+  "name": "все цели нажатия не ниже 44px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style",
+  "name": "с фильтром «Обувь»: «Показано 2 из 12 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style",
+  "name": "«Вернуться к фильтрам»: страница поднялась, заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport",
+  "name": "нет бесконечной прокрутки: число карточек не изменилось после прокрутки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport",
+  "name": "счётчик «Показано 3 вещи»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport",
+  "name": "кнопка «Смотреть весь каталог» → /catalogy",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport",
+  "name": "кнопка не меньше 48px по высоте, на телефоне во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport",
+  "name": "другие образы: те же раздел, без текущего, только непустые, правильные ссылки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport",
+  "name": "заголовок «Другие образы · Men»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport",
+  "name": "порядок: счётчик → каталог → образы → к фильтрам",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport",
+  "name": "все цели нажатия не ниже 44px",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport",
+  "name": "с фильтром «Обувь»: «Показано 2 из 3 вещей»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport",
+  "name": "«Вернуться к фильтрам»: страница поднялась, заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection недопустимый адрес",
+  "name": "в состоянии «Подборка не найдена» блока конца выдачи нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection недопустимый адрес",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all",
+  "name": "только «Смотреть весь каталог» и «Вернуться к фильтрам» (без счётчика и образов)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all",
+  "name": "кнопка → /catalogy, не ниже 48px, во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all",
+  "name": "после смены раздела блок виден и после последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all",
+  "name": "«Вернуться к фильтрам»: заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women",
+  "name": "только «Смотреть весь каталог» и «Вернуться к фильтрам» (без счётчика и образов)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women",
+  "name": "кнопка → /catalogy, не ниже 48px, во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women",
+  "name": "после смены раздела блок виден и после последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women",
+  "name": "«Вернуться к фильтрам»: заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men",
+  "name": "блок конца выдачи виден, ниже последней карточки и выше подвала",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men",
+  "name": "только «Смотреть весь каталог» и «Вернуться к фильтрам» (без счётчика и образов)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men",
+  "name": "кнопка → /catalogy, не ниже 48px, во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men",
+  "name": "«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men",
+  "name": "после смены раздела блок виден и после последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men",
+  "name": "«Вернуться к фильтрам»: заголовок и строка фильтров на экране, фокус на «Фильтры»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная women/casual",
+  "name": "после 8 вещей — кнопка «Смотреть все вещи», ниже последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная women/casual",
+  "name": "кнопка ведёт в выбранную подборку (та же ссылка, что «Смотреть все →»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная women/casual",
+  "name": "кнопка не ниже 48px, во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная women/evening",
+  "name": "после 8 вещей — кнопка «Смотреть все вещи», ниже последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная women/evening",
+  "name": "кнопка ведёт в выбранную подборку (та же ссылка, что «Смотреть все →»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная women/evening",
+  "name": "кнопка не ниже 48px, во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная women/sport-style",
+  "name": "после 8 вещей — кнопка «Смотреть все вещи», ниже последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная women/sport-style",
+  "name": "кнопка ведёт в выбранную подборку (та же ссылка, что «Смотреть все →»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная women/sport-style",
+  "name": "кнопка не ниже 48px, во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная women/sport",
+  "name": "после 4 вещей — кнопка «Смотреть все вещи», ниже последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная women/sport",
+  "name": "кнопка ведёт в выбранную подборку (та же ссылка, что «Смотреть все →»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная women/sport",
+  "name": "кнопка не ниже 48px, во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная men/casual",
+  "name": "после 8 вещей — кнопка «Смотреть все вещи», ниже последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная men/casual",
+  "name": "кнопка ведёт в выбранную подборку (та же ссылка, что «Смотреть все →»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная men/casual",
+  "name": "кнопка не ниже 48px, во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная men/sport-style",
+  "name": "после 8 вещей — кнопка «Смотреть все вещи», ниже последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная men/sport-style",
+  "name": "кнопка ведёт в выбранную подборку (та же ссылка, что «Смотреть все →»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная men/sport-style",
+  "name": "кнопка не ниже 48px, во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная men/sport",
+  "name": "после 3 вещей — кнопка «Смотреть все вещи», ниже последней карточки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная men/sport",
+  "name": "кнопка ведёт в выбранную подборку (та же ссылка, что «Смотреть все →»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная men/sport",
+  "name": "кнопка не ниже 48px, во всю ширину",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ }
+]

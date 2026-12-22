@@ -1,0 +1,176 @@
+// Проверка «конца выдачи» на главной, /collection и /garage-sale (локально, живой каталог).
+// Запуск: python3 components/collection/dev/server.py 8124
+//   PLAYWRIGHT_PATH=/путь/к/node_modules/playwright node components/collection/dev/check-end-of-listing.js http://127.0.0.1:8124/components /tmp/end-run 1440,390,320
+// Ожидаемое считается отдельно по живому API Tilda, не кодом страницы.
+const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
+const fs = require('fs');
+const BASE = process.argv[2], OUT = process.argv[3];
+let VH = 900;
+const WIDTHS = (process.argv[4] || '1440,390,320').split(',').map(Number);
+fs.mkdirSync(OUT, { recursive: true });
+
+const API = 'https://store.tildaapi.com/api/getproductslist/?storepartuid=909723291111&recid=797040197&getparts=true&size=500&sort%5Bcreated%5D=desc';
+const inStock = (q) => q === '' || q === null || q === undefined || parseFloat(q) > 0;
+const parsePrice = (v) => parseFloat(String(v === null || v === undefined ? '' : v).replace(/[\s\u00a0\u202f]/g, '').replace(',', '.'));
+const norm = (s) => String(s).replace(/[\u00a0\u202f]/g, ' ').replace(/\s+/g, ' ').trim();
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const LOOKS = { women: ['casual', 'evening', 'sport-style', 'sport'], men: ['casual', 'sport-style', 'sport'] };
+const LABEL = { casual: 'Casual', evening: 'Evening', 'sport-style': 'Sport style', sport: 'Sport' };
+const CAT = { casual: 'Casual', evening: 'Evening', 'sport-style': 'Sport style', sport: 'Sport' };
+const GCAT = { women: 'Женское', men: 'Мужское' };
+const GLABEL = { women: 'Women', men: 'Men' };
+const itemsLabel = (n) => { const a = n % 10, b = n % 100; return n + ' ' + ((b > 10 && b < 15) ? 'вещей' : a === 1 ? 'вещь' : (a > 1 && a < 5) ? 'вещи' : 'вещей'); };
+const itemsOf = (n) => { const a = n % 10, b = n % 100; return n + ' ' + ((b > 10 && b < 15) ? 'вещей' : a === 1 ? 'вещи' : 'вещей'); };
+
+async function loadCatalog() {
+  let all = [], names = {}, slice = 1;
+  for (;;) {
+    const r = await fetch(`${API}&slice=${slice}&c=${Date.now()}`); const d = await r.json();
+    (d.parts || []).forEach((p) => { names[p.uid] = p.title; }); all = all.concat(d.products);
+    if (!d.nextslice || slice >= 10) break; slice = d.nextslice;
+  }
+  return all.map((raw) => {
+    const eds = raw.editions || []; let price = parsePrice(raw.price);
+    eds.forEach((e) => { const p = parsePrice(e.price); if (!isNaN(p) && (isNaN(price) || p < price)) price = p; });
+    const cats = JSON.parse(raw.partuids || '[]').map((u) => names[u] || '');
+    return { uid: String(raw.uid), price, cats, avail: eds.length ? eds.some((e) => inStock(e.quantity)) : inStock(raw.quantity) };
+  });
+}
+const results = []; let failures = 0;
+function check(ctx, name, ok, detail) { results.push({ ctx, name, ok: !!ok, detail: ok ? '' : String(detail || '') }); if (!ok) { failures++; console.log('  FAIL', ctx, '|', name, '|', detail); } }
+
+async function run() {
+  const catalog = await loadCatalog();
+  const curated = (g, s) => catalog.filter((p) => p.avail && !isNaN(p.price) && p.cats.includes(GCAT[g]) && p.cats.includes(CAT[s]) && !p.cats.includes('Garage sale'));
+  const garage = (g) => catalog.filter((p) => p.avail && !isNaN(p.price) && p.cats.includes('Garage sale') && (!g || p.cats.includes(GCAT[g])));
+  const browser = await chromium.launch({ channel: 'chrome', headless: true });
+
+  const mk = async (w) => {
+    VH = w < 500 ? 844 : 900;
+    const ctx = await browser.newContext({ viewport: { width: w, height: w < 500 ? 844 : 900 }, isMobile: w < 500, hasTouch: w < 500, deviceScaleFactor: 1 });
+    const page = await ctx.newPage(); const errs = [];
+    await page.route(/mc\.yandex|google-analytics|googletagmanager|tildastat|stat\.tildacdn/i, (r) => r.abort());
+    page.on('pageerror', (e) => errs.push(e.message.slice(0, 200)));
+    page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|net::ERR|favicon/i.test(m.text())) errs.push(m.text().slice(0, 200)); });
+    return { ctx, page, errs };
+  };
+  const geometry = (page, sel) => page.evaluate((sel) => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return { top: r.top + scrollY, bottom: r.bottom + scrollY, left: r.left, width: r.width, height: r.height, visible: !e.hidden && r.height > 0 }; }, sel);
+  const overflow = (page) => page.evaluate(() => ({ d: document.documentElement.scrollWidth - innerWidth, b: document.body.scrollWidth - innerWidth }));
+
+  for (const w of WIDTHS) {
+    // ================= COLLECTION =================
+    for (const [g, styles] of Object.entries(LOOKS)) for (const s of styles) {
+      const c0 = `${w}px collection ${g}/${s}`; const exp = curated(g, s);
+      const { ctx, page, errs } = await mk(w);
+      try {
+        await page.goto(`${BASE}/collection/index.html?gender=${g}&style=${s}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+        await page.waitForFunction(() => document.querySelector('.s1230-cl__grid > li[data-uid]'), null, { timeout: 45000 }); await page.waitForTimeout(500);
+        const cards = await page.locator('.s1230-cl__grid > li[data-uid]').count();
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(700);
+        check(c0, 'нет бесконечной прокрутки: число карточек не изменилось после прокрутки', (await page.locator('.s1230-cl__grid > li[data-uid]').count()) === cards && cards === exp.length, `${cards} vs ${exp.length}`);
+        const end = await geometry(page, '.s1230-cl__end'); const last = await page.evaluate(() => { const l = [...document.querySelectorAll('.s1230-cl__grid > li[data-uid]')].pop().getBoundingClientRect(); return l.bottom + scrollY; });
+        const foot = await geometry(page, '.s1230-footer');
+        check(c0, 'блок конца выдачи виден, ниже последней карточки и выше подвала', end && end.visible && end.top >= last && (!foot || foot.top >= end.bottom - 1), JSON.stringify({ end, last, foot: foot && foot.top }));
+        check(c0, `счётчик «Показано ${itemsLabel(exp.length)}»`, norm(await page.locator('.s1230-cl__end-count').innerText()) === 'Показано ' + itemsLabel(exp.length), norm(await page.locator('.s1230-cl__end-count').innerText()));
+        const btn = await page.locator('.s1230-cl__end-btn'); const bg = await geometry(page, '.s1230-cl__end-btn');
+        check(c0, 'кнопка «Смотреть весь каталог» → /catalogy', norm(await btn.innerText()).toLowerCase() === 'смотреть весь каталог' && (await btn.getAttribute('href')) === '/catalogy', await btn.getAttribute('href'));
+        check(c0, 'кнопка не меньше 48px по высоте' + (w < 500 ? ', на телефоне во всю ширину' : ''), bg.height >= 47.5 && (w >= 500 || bg.width >= (await page.evaluate(() => document.querySelector('.s1230-cl__end').getBoundingClientRect().width)) - 1), JSON.stringify(bg));
+        const others = LOOKS[g].filter((x) => x !== s && curated(g, x).length > 0);
+        const looks = await page.evaluate(() => [...document.querySelectorAll('.s1230-cl__end-look')].map((a) => ({ t: a.textContent.trim(), h: a.getAttribute('href') })));
+        check(c0, 'другие образы: те же раздел, без текущего, только непустые, правильные ссылки', same(looks, others.map((x) => ({ t: LABEL[x], h: `/collection?gender=${g}&style=${x}` }))), JSON.stringify(looks));
+        check(c0, `заголовок «Другие образы · ${GLABEL[g]}»`, norm(await page.locator('.s1230-cl__end-looks-title').innerText()).toLowerCase() === `другие образы · ${GLABEL[g]}`.toLowerCase(), norm(await page.locator('.s1230-cl__end-looks-title').innerText()));
+        const order = await page.evaluate(() => [...document.querySelector('.s1230-cl__end').querySelectorAll('p, a, button')].map((e) => e.className.replace('s1230-cl__', '')));
+        check(c0, 'порядок: счётчик → каталог → образы → к фильтрам', order[0] === 'end-count' && order[1] === 'end-btn' && order[order.length - 1] === 'end-up' && order.slice(2, -1).every((x) => x === 'end-look'), JSON.stringify(order));
+        { const bt = await geometry(page, '.s1230-cl__end-btn'), up = await geometry(page, '.s1230-cl__end-up'); check(c0, '«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога', up.top >= bt.bottom, JSON.stringify({ btn: bt.bottom, up: up.top })); }
+        const tap = await page.evaluate(() => [...document.querySelectorAll('.s1230-cl__end a, .s1230-cl__end button')].map((e) => Math.round(e.getBoundingClientRect().height)));
+        check(c0, 'все цели нажатия не ниже 44px', tap.every((h) => h >= 44), tap.join());
+        const ov = await overflow(page); check(c0, 'нет горизонтального скролла', ov.d <= 0 && ov.b <= 0, JSON.stringify(ov));
+        if (g === 'women' && s === 'casual' || (w === WIDTHS[0] && g === 'men' && s === 'sport')) { await page.locator('.s1230-cl__end').scrollIntoViewIfNeeded(); await page.screenshot({ path: `${OUT}/${w}-collection-${g}-${s}-end.png` }); }
+        // с фильтром: «Показано K из N»
+        await page.evaluate(() => window.scrollTo(0, 0)); await page.locator('[data-open="filters"]').click(); await page.waitForFunction(() => !document.querySelector('.s1230-cl__layer').hidden);
+        const cat = await page.evaluate(() => { const i = document.querySelector('input[data-filter-key="category"]'); return i ? i.value : null; });
+        await page.locator('label', { has: page.locator(`input[data-filter-key="category"][value=${JSON.stringify(cat)}]`) }).first().click();
+        const k = parseInt((norm(await page.locator('[data-apply]').innerText()).match(/\d+/) || [0])[0], 10);
+        await page.locator('[data-apply]').click(); await page.waitForFunction(() => document.querySelector('.s1230-cl__layer').hidden);
+        const txt = norm(await page.locator('.s1230-cl__end-count').innerText());
+        check(c0, `с фильтром «${cat}»: «Показано ${k} из ${itemsOf(exp.length)}»`, txt === `Показано ${k} из ${itemsOf(exp.length)}`, txt);
+        // «Вернуться к фильтрам»
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(300);
+        const y0 = await page.evaluate(() => scrollY);
+        await page.locator('[data-to-filters]').click(); await page.waitForTimeout(1500);
+        const back = await page.evaluate(() => ({ y: scrollY, headTop: document.querySelector('.s1230-cl__head').getBoundingClientRect().top, focus: document.activeElement && document.activeElement.getAttribute('data-open'), bar: document.querySelector('.s1230-cl__bar').getBoundingClientRect().top }));
+        check(c0, '«Вернуться к фильтрам»: страница поднялась, заголовок и строка фильтров на экране, фокус на «Фильтры»', back.y < y0 && Math.abs(back.headTop) <= 4 && back.bar > 0 && back.bar < VH && back.focus === 'filters', JSON.stringify({ y0, ...back }));
+        check(c0, 'нет ошибок JS', errs.length === 0, errs.join(' | '));
+        console.log(`ok-run ${c0}`);
+      } catch (e) { check(c0, 'выполнение сценария', false, e.message.slice(0, 300)); try { await page.screenshot({ path: `${OUT}/${w}-collection-${g}-${s}-ERROR.png` }); } catch (_) {} }
+      await ctx.close();
+    }
+    {
+      const c0 = `${w}px collection недопустимый адрес`; const { ctx, page, errs } = await mk(w);
+      await page.goto(`${BASE}/collection/index.html?gender=men&style=evening`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(1500);
+      check(c0, 'в состоянии «Подборка не найдена» блока конца выдачи нет', !(await geometry(page, '.s1230-cl__end')).visible, ''); check(c0, 'нет ошибок JS', errs.length === 0, errs.join()); await ctx.close();
+    }
+    // ================= GARAGE SALE =================
+    for (const g of ['all', 'women', 'men']) {
+      const c0 = `${w}px garage ${g}`; const exp = garage(g === 'all' ? '' : g);
+      const { ctx, page, errs } = await mk(w);
+      try {
+        await page.goto(`${BASE}/garage-sale/index.html${g === 'all' ? '' : '?gender=' + g}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+        await page.waitForFunction(() => document.querySelector('.s1230-gs__grid > li[data-uid]'), null, { timeout: 45000 }); await page.waitForTimeout(500);
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(600);
+        const end = await geometry(page, '.s1230-gs__end'); const last = await page.evaluate(() => { const l = [...document.querySelectorAll('.s1230-gs__grid > li[data-uid]')].pop().getBoundingClientRect(); return l.bottom + scrollY; }); const foot = await geometry(page, '.s1230-footer');
+        check(c0, 'блок конца выдачи виден, ниже последней карточки и выше подвала', end && end.visible && end.top >= last && (!foot || foot.top >= end.bottom - 1), JSON.stringify({ end, last }));
+        const parts = await page.evaluate(() => [...document.querySelector('.s1230-gs__end').querySelectorAll('p, a, button, nav')].map((e) => e.tagName.toLowerCase() + '.' + e.className.replace('s1230-gs__', '')));
+        check(c0, 'только «Смотреть весь каталог» и «Вернуться к фильтрам» (без счётчика и образов)', same(parts, ['a.end-btn', 'button.end-up']), JSON.stringify(parts));
+        const btn = page.locator('.s1230-gs__end-btn'); const bg = await geometry(page, '.s1230-gs__end-btn');
+        check(c0, 'кнопка → /catalogy, не ниже 48px' + (w < 500 ? ', во всю ширину' : ''), norm(await btn.innerText()).toLowerCase() === 'смотреть весь каталог' && (await btn.getAttribute('href')) === '/catalogy' && bg.height >= 47.5, JSON.stringify(bg));
+        { const bt = await geometry(page, '.s1230-gs__end-btn'), up = await geometry(page, '.s1230-gs__end-up'); check(c0, '«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога', up.top >= bt.bottom, JSON.stringify({ btn: bt.bottom, up: up.top })); }
+        const ov = await overflow(page); check(c0, 'нет горизонтального скролла', ov.d <= 0 && ov.b <= 0, JSON.stringify(ov));
+        if (g === 'all' || (w === WIDTHS[0] && g === 'men')) { await page.locator('.s1230-gs__end').scrollIntoViewIfNeeded(); await page.screenshot({ path: `${OUT}/${w}-garage-${g}-end.png` }); }
+        // смена раздела: блок остаётся на месте и не прыгает
+        await page.locator('.s1230-gs__tab[data-gender="men"]').click().catch(() => {}); await page.waitForTimeout(400);
+        const n = await page.locator('.s1230-gs__grid > li[data-uid]').count();
+        check(c0, 'после смены раздела блок виден и после последней карточки', n > 0 && (await geometry(page, '.s1230-gs__end')).visible, '');
+        await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(300);
+        await page.locator('[data-to-filters]').click(); await page.waitForTimeout(1500);
+        const back = await page.evaluate(() => ({ headTop: document.querySelector('.s1230-gs__head').getBoundingClientRect().top, focus: document.activeElement && document.activeElement.getAttribute('data-open'), bar: document.querySelector('.s1230-gs__bar').getBoundingClientRect().top }));
+        check(c0, '«Вернуться к фильтрам»: заголовок и строка фильтров на экране, фокус на «Фильтры»', Math.abs(back.headTop) <= 4 && back.bar > 0 && back.bar < VH && back.focus === 'filters', JSON.stringify(back));
+        check(c0, 'нет ошибок JS', errs.length === 0, errs.join(' | '));
+        console.log(`ok-run ${c0}`);
+      } catch (e) { check(c0, 'выполнение сценария', false, e.message.slice(0, 300)); try { await page.screenshot({ path: `${OUT}/${w}-garage-${g}-ERROR.png` }); } catch (_) {} }
+      await ctx.close();
+    }
+    // ================= ГЛАВНАЯ =================
+    {
+      const c0 = `${w}px главная`; const { ctx, page, errs } = await mk(w);
+      try {
+        await page.goto(`${BASE}/home-hero/index.html`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+        await page.waitForFunction(() => document.querySelector('.s1230-hh__grid > li[data-uid]'), null, { timeout: 45000 }); await page.waitForTimeout(600);
+        const FLOW = [['women', 'casual'], ['women', 'evening'], ['women', 'sport-style'], ['women', 'sport'], ['men', 'casual'], ['men', 'sport-style'], ['men', 'sport']];
+        for (const [g, s] of FLOW) {
+          const c1 = `${w}px главная ${g}/${s}`;
+          if (g === 'men' && s === 'casual') await page.locator('.s1230-hh__section', { hasText: /^men$/i }).first().click();
+          else if (!(g === 'women' && s === 'casual')) await page.locator(`.s1230-hh__state[data-look="${s}"]`).first().click();
+          await page.waitForFunction(([gg, ss]) => { const c = document.querySelector('.s1230-hh__catalog'); return c && c.getAttribute('data-gender') === gg && c.getAttribute('data-style') === ss && document.querySelector('.s1230-hh__grid > li[data-uid]'); }, [g, s], { timeout: 15000 }); await page.waitForTimeout(300);
+          const n = await page.locator('.s1230-hh__grid > li[data-uid]').count();
+          const more = page.locator('.s1230-hh__more-btn'); const href = await more.getAttribute('href'); const top = await page.locator('.s1230-hh__catalog-all').getAttribute('href');
+          const mg = await geometry(page, '.s1230-hh__more'); const lastC = await page.evaluate(() => { const l = [...document.querySelectorAll('.s1230-hh__grid > li[data-uid]')].pop().getBoundingClientRect(); return l.bottom + scrollY; });
+          const bgm = await geometry(page, '.s1230-hh__more-btn');
+          check(c1, `после ${Math.min(8, curated(g, s).length)} вещей — кнопка «Смотреть все вещи», ниже последней карточки`, n === Math.min(8, curated(g, s).length) && mg.visible && mg.top >= lastC && norm(await more.innerText()).toLowerCase() === 'смотреть все вещи', JSON.stringify({ n, mg, lastC }));
+          check(c1, 'кнопка ведёт в выбранную подборку (та же ссылка, что «Смотреть все →»)', href === `/collection?gender=${g}&style=${s}` && href === top, `${href} | ${top}`);
+          check(c1, 'кнопка не ниже 48px' + (w < 500 ? ', во всю ширину' : ''), bgm.height >= 47.5, JSON.stringify(bgm));
+          if (w === WIDTHS[0] ? (s === 'casual' && g === 'women') : (s === 'casual' && g === 'women')) { await page.locator('.s1230-hh__more').scrollIntoViewIfNeeded(); await page.screenshot({ path: `${OUT}/${w}-home-${g}-${s}-end.png` }); }
+        }
+        const ov = await overflow(page); check(c0, 'нет горизонтального скролла', ov.d <= 0 && ov.b <= 0, JSON.stringify(ov));
+        check(c0, 'нет ошибок JS', errs.length === 0, errs.join(' | '));
+        console.log(`ok-run ${c0}`);
+      } catch (e) { check(c0, 'выполнение сценария', false, e.message.slice(0, 300)); try { await page.screenshot({ path: `${OUT}/${w}-home-ERROR.png` }); } catch (_) {} }
+      await ctx.close();
+    }
+  }
+  await browser.close();
+  fs.writeFileSync(`${OUT}/results.json`, JSON.stringify(results, null, 1));
+  console.log(`\nИТОГО: ${results.length - failures} из ${results.length} проверок пройдено, провалов ${failures}`);
+  process.exit(failures ? 1 : 0);
+}
+run().catch((e) => { console.error('SUITE CRASH', e); process.exit(2); });

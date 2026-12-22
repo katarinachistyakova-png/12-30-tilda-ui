@@ -28,6 +28,10 @@
   (всё необязательно; незнакомые значения игнорируются; одиночный category старых ссылок работает).
   Фильтры сбрасываются, пол остаётся.
 
+  Конец выдачи (без бесконечной прокрутки, подвал сайта достижим): после последнего ряда —
+  кнопка «Смотреть весь каталог» → /catalogy и «Вернуться к фильтрам ↑» (наверх, фокус на «Фильтры»).
+  Виден, только когда в выдаче есть вещи.
+
   Состояния:
     загрузка — серые места под карточки, страница не прыгает;
     пусто    — «Здесь пока ничего нет.» (пол остаётся выбранным); если Garage sale пуст совсем —
@@ -84,6 +88,8 @@
   .s1230-gs__empty[hidden],
   .s1230-gs__grid[hidden],
   .s1230-gs__note[hidden],
+  .s1230-gs__end[hidden],
+  .s1230-gs__end-looks[hidden],
   .s1230-gs__layer[hidden],
   .s1230-gs__sheet[hidden],
   .s1230-gs__opt[hidden] {
@@ -473,6 +479,96 @@
     outline-offset: 4px;
   }
 
+  /* ---------- Конец выдачи ----------
+     Список закончился — покупателю не нужен тупик: число вещей, шаг дальше (весь каталог),
+     другие образы этого раздела и возврат к фильтрам. Бесконечной прокрутки нет, подвал достижим. */
+  .s1230-gs__end {
+    margin: 64px 0 0;
+    padding: 40px 0 0;
+    border-top: 1px solid var(--s1230-gs-line);
+  }
+
+  .s1230-gs__end-btn,
+  .s1230-gs__end-btn:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin: 0;
+    padding: 0 32px;
+    background: var(--s1230-gs-text);
+    font-family: var(--s1230-gs-font-text);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #ffffff;
+    transition: opacity 200ms ease;
+  }
+
+  .s1230-gs__end-btn:hover,
+  .s1230-gs__end-btn:focus {
+    color: #ffffff;
+    text-decoration: none;
+    opacity: 0.85;
+  }
+
+  .s1230-gs__end-btn:focus-visible {
+    outline: 1px solid var(--s1230-gs-text);
+    outline-offset: 3px;
+  }
+
+  .s1230-gs__end-up {
+    -webkit-appearance: none;
+    appearance: none;
+    display: flex;
+    align-items: center;
+    width: max-content;
+    max-width: 100%;
+    gap: 8px;
+    min-height: 44px;
+    margin: 16px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    font-family: var(--s1230-gs-font-text);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--s1230-gs-muted);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 200ms ease;
+  }
+
+  /* Подчёркнуты только слова, стрелка — нет */
+  .s1230-gs__end-up-text {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    transition: text-underline-offset 200ms ease;
+  }
+
+  .s1230-gs__end-up:hover {
+    color: var(--s1230-gs-text);
+  }
+
+  .s1230-gs__end-up:hover .s1230-gs__end-up-text {
+    text-underline-offset: 9px;
+  }
+
+  .s1230-gs__end-up:focus-visible {
+    outline: 1px solid var(--s1230-gs-text);
+    outline-offset: 4px;
+  }
+
   /* ---------- Панели «Фильтры» и «Сортировка» ----------
      Телефон: нижняя панель — страница остаётся на виду, не теряется контекст;
      кнопка применения закреплена внизу, в зоне большого пальца.
@@ -850,6 +946,17 @@
     .s1230-gs__card-price {
       font-size: 14px;
     }
+
+    .s1230-gs__end {
+      margin-top: 48px;
+      padding-top: 32px;
+    }
+
+    .s1230-gs__end-btn {
+      display: flex;
+      width: 100%;
+      padding: 0 16px;
+    }
   }
 
   /* ---------- Компьютер: панель справа, сортировка списком под кнопкой ---------- */
@@ -955,6 +1062,10 @@
     .s1230-gs__chev,
     .s1230-gs__chip,
     .s1230-gs__note-link,
+    .s1230-gs__end-btn,
+    .s1230-gs__end-look,
+    .s1230-gs__end-up,
+    .s1230-gs__end-up-text,
     .s1230-gs__backdrop,
     .s1230-gs__sheet {
       transition: none;
@@ -1000,6 +1111,12 @@
   <div class="s1230-gs__note" hidden>
     <p class="s1230-gs__note-text"></p>
     <a class="s1230-gs__note-link" href="/catalogy">Смотреть каталог →</a>
+  </div>
+
+  <!-- Конец выдачи: шаг дальше после последнего ряда. Показывает и заполняет скрипт -->
+  <div class="s1230-gs__end" hidden>
+    <a class="s1230-gs__end-btn" href="/catalogy">Смотреть весь каталог</a>
+    <button class="s1230-gs__end-up" type="button" data-to-filters><span class="s1230-gs__end-up-text">Вернуться к фильтрам</span><span aria-hidden="true">↑</span></button>
   </div>
 
   <!-- Панели. Содержимое «Фильтров» собирает скрипт из FILTER_DEFS -->
@@ -1429,6 +1546,7 @@
       }
       renderBar(list.length);
       renderChips();
+      renderEnd(list.length);
     }
 
     function renderBar(count) {
@@ -1493,6 +1611,21 @@
       var more = chipsEl.scrollWidth - chipsEl.clientWidth - chipsEl.scrollLeft > 2;
       chipsEl.classList.toggle('is-more', more);
     }
+
+    // ---------- Конец выдачи ----------
+    var endEl = root.querySelector('.s1230-gs__end');
+    function renderEnd(shown) {
+      endEl.hidden = !shown;
+    }
+
+    // «Вернуться к фильтрам»: наверх, к заголовку и строке управления; фокус — на кнопку «Фильтры»
+    endEl.addEventListener('click', function (event) {
+      if (!event.target.closest || !event.target.closest('[data-to-filters]')) return;
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      headEl.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+      var target = !filtersBtn.hidden ? filtersBtn : !sortBtn.hidden ? sortBtn : null;
+      if (target) target.focus({ preventScroll: true });
+    });
 
     // ---------- Панель «Фильтры» ----------
 
@@ -1592,7 +1725,7 @@
         inertNodes = [];
         return;
       }
-      [headEl, tabsEl, barEl, chipsEl, emptyEl, gridEl, noteEl].forEach(function (node) {
+      [headEl, tabsEl, barEl, chipsEl, emptyEl, gridEl, endEl, noteEl].forEach(function (node) {
         if (!node) return;
         node.inert = true;
         node.setAttribute('aria-hidden', 'true');
@@ -1810,3 +1943,317 @@
     });
   })();
 </script>
+
+<!-- ТОЛЬКО ДЛЯ ЛОКАЛЬНОГО ПРОСМОТРА: подвал сайта (в Tilda он глобальный, в блок не входит) -->
+<!--
+  12:30 · Подвал сайта (footer)
+
+  Пересобранный подвал по утверждённой структуре 3×3.
+  Заменяет Zero Block T396 (rec796927364) на странице «footer» (page-id 54715903).
+
+  Только HTML и CSS, без JavaScript.
+
+  ССЫЛКИ
+    Как купить                      -> /forbuyers
+    Задать вопрос                   -> https://t.me/Manager12_30  (менеджер, личный диалог)
+    Канал в Telegram                -> https://t.me/store_1230    (публичный канал проекта)
+    Предложить вещь                 -> /applicationform
+    Условия продажи                 -> /forsallers
+    Как сфотографировать вещь       -> /photo-guide
+    О проекте                       -> /aboutus
+    Каталог                         -> /catalogy
+    Отдать вещи на благотворительность -> /media
+
+  УБРАНО по итогам UI/UX-аудита
+    «Полезное» ×2 и дубль «Хочу продать» — мёртвые DIV без ссылок;
+    «Оферта» — соответствующей страницы на сайте нет;
+    admin@12-30.ru — нерабочий адрес, контакт закрывает «Задать вопрос»;
+    «Доставка и оплата» — вёл на ту же /forbuyers, что и «Как купить».
+
+  Сетка: три равные колонки от 768px, ниже — последовательные блоки.
+  Все ссылки имеют зону нажатия не меньше 44px по высоте.
+-->
+<style>
+  /* Скрывает только старый Zero Block подвала (T396, rec796927364).
+     Нужен на время замены: новый и старый подвал не показываются вместе.
+     Блок cookie T972 (rec3537202601) и любые другие блоки не затрагиваются.
+     Удаление этой строки возвращает старый подвал — это и есть откат. */
+  #rec796927364 {
+    display: none !important;
+  }
+
+  .s1230-footer {
+    /* Цвета и типографика сняты с текущего подвала — новых не вводим */
+    --s1230-ft-bg: #e9e9e9;
+    --s1230-ft-text: #000000;
+    --s1230-ft-muted: #232323;
+    --s1230-ft-font: var(--t-text-font, 'Inter', Arial, sans-serif);
+    --s1230-ft-size: 16px;   /* пункты навигации */
+    --s1230-ft-note: 14px;   /* нижняя служебная строка — не меняем */
+
+    box-sizing: border-box;
+    width: 100%;
+    padding: 56px 0 40px;
+    background: var(--s1230-ft-bg);
+    color: var(--s1230-ft-text);
+    font-family: var(--s1230-ft-font);
+    font-size: var(--s1230-ft-size);
+    line-height: 1.4;
+  }
+
+  .s1230-footer *,
+  .s1230-footer *::before,
+  .s1230-footer *::after {
+    box-sizing: border-box;
+  }
+
+  /* Та же сетка, что у контента сайта: .t-container даёт 1200px при 1440
+     (x=120) и 960px при 1024 (x=32). Три колонки читаются единым блоком. */
+  .s1230-footer__inner {
+    max-width: 1264px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* --- логотип --- */
+  /* Верхняя строка: логотип слева, канал справа */
+  .s1230-footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin: 0 0 32px;
+  }
+
+  /* Вертикальный запас доводит зону нажатия логотипа до 44px.
+     Отрицательные отступы сохраняют визуальное положение. */
+  .s1230-footer__logo {
+    display: inline-block;
+    margin: -8px 0;
+    padding: 8px 0;
+    line-height: 0;
+  }
+
+  .s1230-footer__channel {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: var(--s1230-ft-text);
+    font-size: var(--s1230-ft-size);
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  .s1230-footer__channel-icon {
+    display: block;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 auto;
+  }
+
+  .s1230-footer__channel:hover span {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .s1230-footer__channel:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  .s1230-footer__logo img {
+    display: block;
+    width: 138px;
+    height: 28px;
+  }
+
+  .s1230-footer__logo:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  /* --- три колонки --- */
+  .s1230-footer__cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    align-items: start;
+  }
+
+  .s1230-footer__col {
+    min-width: 0;
+  }
+
+  /* Заголовки колонок стоят на одной базовой линии: одинаковый размер,
+     интерлиньяж и нижний отступ, сетка выравнивает их по верху. */
+  /* Заметнее обычных пунктов за счёт разрядки прописных,
+     размер и вес относительно ссылок не наращиваем. */
+  .s1230-footer__title {
+    margin: 0 0 12px;
+    font-size: var(--s1230-ft-size);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    color: var(--s1230-ft-text);
+  }
+
+  .s1230-footer__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Единый вертикальный шаг и зона нажатия 44px на всех ширинах */
+  .s1230-footer__link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 0;
+    color: var(--s1230-ft-text);
+    font-size: var(--s1230-ft-size);
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  .s1230-footer__link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .s1230-footer__link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  /* --- нижняя служебная строка --- */
+  .s1230-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 40px;
+    margin: 40px 0 0;
+    padding: 24px 0 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+  }
+
+  .s1230-footer__note {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--s1230-ft-muted);
+    font-size: var(--s1230-ft-note);
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  .s1230-footer__note:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .s1230-footer__note:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  /* Промежуточные ширины: 15px и более узкие промежутки, иначе
+     «Отдать вещи на благотворительность» не помещается в колонку. */
+  @media screen and (min-width: 768px) and (max-width: 1199px) {
+    .s1230-footer {
+      --s1230-ft-size: 15px;
+    }
+
+    .s1230-footer__cols {
+      gap: 24px;
+    }
+  }
+
+  /* --- узкие экраны: последовательные блоки --- */
+  @media screen and (max-width: 767px) {
+    .s1230-footer {
+      /* Размер пунктов на мобильных оставляем прежним: на 320px
+         «Отдать вещи на благотворительность» при 16px ушло бы в перенос. */
+      --s1230-ft-size: 14px;
+      padding: 40px 0 32px;
+    }
+
+    .s1230-footer__inner {
+      padding: 0 20px;
+    }
+
+    /* Зазор 16px гасит отрицательный отступ логотипа (-8px):
+       зоны нажатия логотипа и канала не соприкасаются. */
+    .s1230-footer__top {
+      justify-content: flex-start;
+      gap: 16px 24px;
+      margin-bottom: 28px;
+    }
+
+    .s1230-footer__cols {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .s1230-footer__bottom {
+      margin-top: 32px;
+      justify-content: flex-start;
+      gap: 0 24px;
+    }
+  }
+</style>
+
+<div class="s1230-footer">
+  <div class="s1230-footer__inner">
+
+    <div class="s1230-footer__top">
+      <a class="s1230-footer__logo" href="/" aria-label="12:30 — на главную">
+        <img src="https://static.tildacdn.com/tild3631-6236-4537-a138-636138656135/1230.svg" alt="12:30" width="138" height="28">
+      </a>
+
+      <!-- Канал, а не менеджер: подпись обязательна, чтобы назначение
+           не путалось с пунктом «Задать вопрос» в колонке ПОКУПАТЕЛЯМ. -->
+      <a class="s1230-footer__channel" href="https://t.me/store_1230" target="_blank" rel="noopener noreferrer">
+        <img class="s1230-footer__channel-icon" src="https://static.tildacdn.com/tild3037-6437-4137-a232-356137396336/Mask_group.svg" alt="" width="28" height="28" aria-hidden="true">
+        <span>Канал в Telegram</span>
+      </a>
+    </div>
+
+    <div class="s1230-footer__cols">
+
+      <div class="s1230-footer__col">
+        <div class="s1230-footer__title">ПОКУПАТЕЛЯМ</div>
+        <ul class="s1230-footer__list">
+          <li><a class="s1230-footer__link" href="/forbuyers">Как купить</a></li>
+          <li><a class="s1230-footer__link" href="https://t.me/Manager12_30" target="_blank" rel="noopener noreferrer">Задать вопрос</a></li>
+        </ul>
+      </div>
+
+      <div class="s1230-footer__col">
+        <div class="s1230-footer__title">ПРОДАВЦАМ</div>
+        <ul class="s1230-footer__list">
+          <li><a class="s1230-footer__link" href="/applicationform">Предложить вещь</a></li>
+          <li><a class="s1230-footer__link" href="/forsallers">Условия продажи</a></li>
+          <li><a class="s1230-footer__link" href="/photo-guide">Как сфотографировать вещь</a></li>
+        </ul>
+      </div>
+
+      <div class="s1230-footer__col">
+        <div class="s1230-footer__title">12:30</div>
+        <ul class="s1230-footer__list">
+          <li><a class="s1230-footer__link" href="/aboutus">О проекте</a></li>
+          <li><a class="s1230-footer__link" href="/catalogy">Каталог</a></li>
+          <li><a class="s1230-footer__link" href="/media">Отдать вещи на благотворительность</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="s1230-footer__bottom">
+      <a class="s1230-footer__note" href="/politikakonfidencialnosti">Политика конфиденциальности</a>
+      <a class="s1230-footer__note" href="https://t.me/arissshiks" target="_blank" rel="noopener noreferrer">Разработка сайта</a>
+    </div>
+
+  </div>
+</div>
