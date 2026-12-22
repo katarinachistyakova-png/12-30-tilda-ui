@@ -488,6 +488,49 @@
     margin: 0;
   }
 
+  /* Продолжение после восьми вещей: заметная кнопка в выбранную подборку.
+     Без неё покупатель на телефоне после последнего ряда сразу попадал в подвал. */
+  .s1230-hh__more[hidden] {
+    display: none;
+  }
+
+  .s1230-hh__more {
+    margin: 48px 0 0;
+    text-align: center;
+  }
+
+  .s1230-hh__more-btn,
+  .s1230-hh__more-btn:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin: 0;
+    padding: 0 32px;
+    background: var(--s1230-hh-text);
+    font-family: var(--s1230-hh-font-text);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #ffffff;
+    transition: opacity 200ms ease;
+  }
+
+  .s1230-hh__more-btn:hover,
+  .s1230-hh__more-btn:focus {
+    color: #ffffff;
+    text-decoration: none;
+    opacity: 0.85;
+  }
+
+  .s1230-hh__more-btn:focus-visible {
+    outline: 1px solid var(--s1230-hh-text);
+    outline-offset: 3px;
+  }
+
   /* ---------- Вставка в выдачу: одна вещь крупно ----------
      После первых четырёх карточек — нестудийное фото вещи, слова продавца,
      цена и переход на товар. Ломает ритм сетки, но остаётся частью выдачи.
@@ -1149,6 +1192,17 @@
       font-size: 14px;
     }
 
+    .s1230-hh__more {
+      margin-top: 36px;
+      text-align: left;
+    }
+
+    .s1230-hh__more-btn {
+      display: flex;
+      width: 100%;
+      padding: 0 16px;
+    }
+
     .s1230-hh__catalog {
       padding-bottom: 48px;
     }
@@ -1260,6 +1314,10 @@
     .s1230-hh__grid.is-entering {
       animation: none;
     }
+
+    .s1230-hh__more-btn {
+      transition: none;
+    }
   }
 </style>
 
@@ -1303,6 +1361,10 @@
         <a class="s1230-hh__link s1230-hh__catalog-all" href="/collection?gender=women&amp;style=casual">Смотреть все →</a>
       </div>
       <ul class="s1230-hh__grid"></ul>
+      <!-- После восьми вещей: «Смотреть все вещи» ведёт в ту же подборку, что и ссылка вверху -->
+      <div class="s1230-hh__more" hidden>
+        <a class="s1230-hh__more-btn" href="/collection?gender=women&amp;style=casual">Смотреть все вещи</a>
+      </div>
     </div>
   </section>
 
@@ -1458,6 +1520,8 @@
     var catalogStyle = root.querySelector('.s1230-hh__catalog-style');
     var catalogAll = root.querySelector('.s1230-hh__catalog-all');
     var gridEl = root.querySelector('.s1230-hh__grid');
+    var moreEl = root.querySelector('.s1230-hh__more');
+    var moreBtn = root.querySelector('.s1230-hh__more-btn');
     var lifeEl = root.querySelector('.s1230-hh__life');
     var lifeRow = root.querySelector('.s1230-hh__life-row');
 
@@ -1775,6 +1839,8 @@
       catalogGender.textContent = section.label;
       catalogStyle.textContent = look.label;
       catalogAll.href = COLLECTION_URL + '?gender=' + section.id + '&style=' + look.id;
+      moreBtn.setAttribute('href', catalogAll.getAttribute('href'));
+      moreEl.hidden = true;
       gridEl.innerHTML = '';
       gridEl.style.display = '';
 
@@ -1795,6 +1861,7 @@
         return isCurated(item, section, look) && !(storyHere && item.uid === String(STORY.productUid));
       }).slice(0, CARDS_PER_SELECTION);
       gridEl.style.display = items.length ? '' : 'none';
+      moreEl.hidden = !items.length;
 
       items.forEach(function (item) {
         var li = el('li', 's1230-hh__card');

@@ -62,6 +62,11 @@ HEADER = """<!--
   (всё необязательно; незнакомые значения игнорируются; одиночный category старых ссылок работает).
   Фильтры сбрасываются, пол остаётся.
 
+  Конец выдачи (без бесконечной прокрутки, подвал сайта достижим): после последнего ряда —
+  «Показано 16 вещей» (по выбранному разделу); если фильтры скрыли часть — «Найдено 5 из 16 вещей»;
+  кнопка «Смотреть весь каталог» → /catalogy и
+  «Вернуться к фильтрам ↑» (наверх, фокус на «Фильтры»). Виден, только когда в выдаче есть вещи.
+
   Состояния:
     загрузка — серые места под карточки, страница не прыгает;
     пусто    — «Здесь пока ничего нет.» (пол остаётся выбранным); если Garage sale пуст совсем —
@@ -205,7 +210,7 @@ out = swap(out, '<a class="s1230-cl__note-link" href="/">Вернуться на
 # ---------- 4. Скрипт ----------
 out = swap(out, "    var headEl = root.querySelector('.s1230-cl__head');\n    var genderEl = root.querySelector('.s1230-cl__gender');\n    var styleEl = root.querySelector('.s1230-cl__style');\n",
            "    var headEl = root.querySelector('.s1230-cl__head');\n    var tabsEl = root.querySelector('.s1230-cl__tabs');\n")
-out = swap(out, "[headEl, barEl, chipsEl, emptyEl, gridEl, noteEl]", "[headEl, tabsEl, barEl, chipsEl, emptyEl, gridEl, noteEl]")
+out = swap(out, "[headEl, barEl, chipsEl, emptyEl, gridEl, endEl, noteEl]", "[headEl, tabsEl, barEl, chipsEl, emptyEl, gridEl, endEl, noteEl]")
 
 i, j = between(out, "    // Значения адреса → точные имена разделов Tilda", "    var EXCLUDED = 'Garage sale';")
 out = out[:i] + """    // Значения адреса → точные имена разделов Tilda (регистр важен)
@@ -303,6 +308,17 @@ out = out[:i] + """    // Пол сменился: пересобираем ве
       showNote('Вещи не загрузились. Обновите страницу или откройте каталог.');
     });
 """ + out[j:]
+
+# ---------- 5. Конец выдачи: у Garage sale только каталог и возврат к фильтрам ----------
+# Навигация по образам (WOMEN / MEN, CASUAL…) есть только у /collection. Счётчик общий.
+out, n_html = re.subn(r"    <!-- only-collection-start -->\n.*?    <!-- only-collection-end -->\n", "", out, flags=re.S)
+out, n_css = re.subn(r"  /\* only-collection-start \*/\n.*?  /\* only-collection-end \*/\n\n?", "", out, flags=re.S)
+assert n_html == 1 and n_css == 2, (n_html, n_css)
+i, j = between(out, "    // only-collection-start\n", "    // only-collection-end\n")
+out = out[:i] + "    function renderEnd(shown) {\n      endEl.hidden = !shown;\n      if (shown) renderEndCount(shown);\n    }\n" + out[j + len("    // only-collection-end\n"):]
+out = swap(out, "    var allProducts = [];    // весь каталог: по нему видно, в каких других образах есть вещи\n", "")
+out = swap(out, "  .s1230-cl__end-nav[hidden],\n", "")
+out = swap(out, "    .s1230-cl__end-gender,\n    .s1230-cl__end-look,\n", "")
 
 out = out.replace("s1230-cl", "s1230-gs")
 (ROOT / "garage-sale" / "staging" / "2-garage-sale.html").write_text(out, encoding="utf-8")

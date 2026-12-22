@@ -28,6 +28,11 @@
   (всё необязательно; незнакомые значения игнорируются; одиночный category старых ссылок работает).
   Фильтры сбрасываются, пол остаётся.
 
+  Конец выдачи (без бесконечной прокрутки, подвал сайта достижим): после последнего ряда —
+  «Показано 16 вещей» (по выбранному разделу); если фильтры скрыли часть — «Найдено 5 из 16 вещей»;
+  кнопка «Смотреть весь каталог» → /catalogy и
+  «Вернуться к фильтрам ↑» (наверх, фокус на «Фильтры»). Виден, только когда в выдаче есть вещи.
+
   Состояния:
     загрузка — серые места под карточки, страница не прыгает;
     пусто    — «Здесь пока ничего нет.» (пол остаётся выбранным); если Garage sale пуст совсем —
@@ -72,6 +77,7 @@
   .s1230-gs__empty[hidden],
   .s1230-gs__grid[hidden],
   .s1230-gs__note[hidden],
+  .s1230-gs__end[hidden],
   .s1230-gs__layer[hidden],
   .s1230-gs__sheet[hidden],
   .s1230-gs__opt[hidden] {
@@ -461,6 +467,106 @@
     outline-offset: 4px;
   }
 
+  /* ---------- Конец выдачи ----------
+     Список закончился — покупателю не нужен тупик: число вещей, шаг дальше (весь каталог),
+     другие образы этого раздела и возврат к фильтрам. Бесконечной прокрутки нет, подвал достижим. */
+  .s1230-gs__end {
+    margin: 64px 0 0;
+    padding: 40px 0 0;
+    border-top: 1px solid var(--s1230-gs-line);
+    text-align: center;
+  }
+
+  .s1230-gs__end-count {
+    margin: 0 0 20px;
+    padding: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--s1230-gs-text);
+  }
+
+
+  .s1230-gs__end-btn,
+  .s1230-gs__end-btn:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    margin: 0;
+    padding: 0 32px;
+    background: var(--s1230-gs-text);
+    font-family: var(--s1230-gs-font-text);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #ffffff;
+    transition: opacity 200ms ease;
+  }
+
+  .s1230-gs__end-btn:hover,
+  .s1230-gs__end-btn:focus {
+    color: #ffffff;
+    text-decoration: none;
+    opacity: 0.85;
+  }
+
+  .s1230-gs__end-btn:focus-visible {
+    outline: 1px solid var(--s1230-gs-text);
+    outline-offset: 3px;
+  }
+
+  .s1230-gs__end-up {
+    -webkit-appearance: none;
+    appearance: none;
+    display: flex;
+    align-items: center;
+    width: max-content;
+    max-width: 100%;
+    gap: 8px;
+    min-height: 44px;
+    margin: 16px auto 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    font-family: var(--s1230-gs-font-text);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: left;
+    color: var(--s1230-gs-muted);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: color 200ms ease;
+  }
+
+  /* Подчёркнуты только слова, стрелка — нет */
+  .s1230-gs__end-up-text {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    transition: text-underline-offset 200ms ease;
+  }
+
+  .s1230-gs__end-up:hover {
+    color: var(--s1230-gs-text);
+  }
+
+  .s1230-gs__end-up:hover .s1230-gs__end-up-text {
+    text-underline-offset: 9px;
+  }
+
+  .s1230-gs__end-up:focus-visible {
+    outline: 1px solid var(--s1230-gs-text);
+    outline-offset: 4px;
+  }
+
   /* ---------- Панели «Фильтры» и «Сортировка» ----------
      Телефон: нижняя панель — страница остаётся на виду, не теряется контекст;
      кнопка применения закреплена внизу, в зоне большого пальца.
@@ -838,6 +944,22 @@
     .s1230-gs__card-price {
       font-size: 14px;
     }
+
+    .s1230-gs__end {
+      margin-top: 48px;
+      padding-top: 32px;
+      text-align: left;
+    }
+
+    .s1230-gs__end-btn {
+      display: flex;
+      width: 100%;
+      padding: 0 16px;
+    }
+
+      .s1230-gs__end-up {
+      margin-left: 0;
+    }
   }
 
   /* ---------- Компьютер: панель справа, сортировка списком под кнопкой ---------- */
@@ -943,6 +1065,9 @@
     .s1230-gs__chev,
     .s1230-gs__chip,
     .s1230-gs__note-link,
+    .s1230-gs__end-btn,
+    .s1230-gs__end-up,
+    .s1230-gs__end-up-text,
     .s1230-gs__backdrop,
     .s1230-gs__sheet {
       transition: none;
@@ -988,6 +1113,13 @@
   <div class="s1230-gs__note" hidden>
     <p class="s1230-gs__note-text"></p>
     <a class="s1230-gs__note-link" href="/catalogy">Смотреть каталог →</a>
+  </div>
+
+  <!-- Конец выдачи: шаг дальше после последнего ряда. Показывает и заполняет скрипт -->
+  <div class="s1230-gs__end" hidden>
+    <p class="s1230-gs__end-count" role="status" aria-live="polite"></p>
+    <a class="s1230-gs__end-btn" href="/catalogy">Смотреть весь каталог</a>
+    <button class="s1230-gs__end-up" type="button" data-to-filters><span class="s1230-gs__end-up-text">Вернуться к фильтрам</span><span aria-hidden="true">↑</span></button>
   </div>
 
   <!-- Панели. Содержимое «Фильтров» собирает скрипт из FILTER_DEFS -->
@@ -1410,6 +1542,7 @@
       }
       renderBar(list.length);
       renderChips();
+      renderEnd(list.length);
     }
 
     function renderBar(count) {
@@ -1474,6 +1607,38 @@
       var more = chipsEl.scrollWidth - chipsEl.clientWidth - chipsEl.scrollLeft > 2;
       chipsEl.classList.toggle('is-more', more);
     }
+
+    // ---------- Конец выдачи ----------
+    var endEl = root.querySelector('.s1230-gs__end');
+    var endCount = root.querySelector('.s1230-gs__end-count');
+
+    // «из 78 вещей», «из 21 вещи» (после «из» — родительный падеж)
+    function itemsOf(n) {
+      var m10 = n % 10, m100 = n % 100;
+      return n + ' ' + ((m100 > 10 && m100 < 15) ? 'вещей' : m10 === 1 ? 'вещи' : 'вещей');
+    }
+
+    // Без фильтров: «Показано 78 вещей». Фильтры скрыли часть вещей: «Найдено 21 из 78 вещей» —
+    // покупатель видит, что остальное не догружается, а скрыто его фильтрами.
+    function renderEndCount(shown) {
+      endCount.textContent = shown < items.length
+        ? 'Найдено ' + shown + ' из ' + itemsOf(items.length)
+        : 'Показано ' + itemsLabel(shown);
+    }
+
+    function renderEnd(shown) {
+      endEl.hidden = !shown;
+      if (shown) renderEndCount(shown);
+    }
+
+    // «Вернуться к фильтрам»: наверх, к заголовку и строке управления; фокус — на кнопку «Фильтры»
+    endEl.addEventListener('click', function (event) {
+      if (!event.target.closest || !event.target.closest('[data-to-filters]')) return;
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      headEl.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+      var target = !filtersBtn.hidden ? filtersBtn : !sortBtn.hidden ? sortBtn : null;
+      if (target) target.focus({ preventScroll: true });
+    });
 
     // ---------- Панель «Фильтры» ----------
 
@@ -1573,7 +1738,7 @@
         inertNodes = [];
         return;
       }
-      [headEl, tabsEl, barEl, chipsEl, emptyEl, gridEl, noteEl].forEach(function (node) {
+      [headEl, tabsEl, barEl, chipsEl, emptyEl, gridEl, endEl, noteEl].forEach(function (node) {
         if (!node) return;
         node.inert = true;
         node.setAttribute('aria-hidden', 'true');
