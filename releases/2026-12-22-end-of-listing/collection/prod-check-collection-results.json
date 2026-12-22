@@ -1,0 +1,3116 @@
+[
+ {
+  "ctx": "1440px women/casual",
+  "name": "заголовок",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "состав и порядок «новые → старые» (78)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "цены всех карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "костюм Atelier tatitk = 6 800 ₽",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "кнопка сортировки показывает «Сначала новые» и шеврон",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "кнопка «Фильтры» и счётчик вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "есть категории для выбора",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "числа у категорий = числу вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "мультивыбор: кнопка «ПОКАЗАТЬ 21 ВЕЩЬ» = 21",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "мультивыбор: выдача = объединение двух категорий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "адрес хранит gender, style и обе категории",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "два чипа применённых фильтров",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "сортировка «дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "sort=price-asc в адресе, кнопка показывает «Сначала дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "сортировка «дороже»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "после перезагрузки: те же вещи в том же порядке",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "после перезагрузки: чипы, сортировка и адрес на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "«Сначала новые» убирает sort из адреса",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "«Сбросить всё» возвращает подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "снять один чип",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "снять последний чип — вся подборка, чипов нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "нет горизонтального скролла после действий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "заголовок",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "состав и порядок «новые → старые» (41)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "цены всех карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "костюм Atelier tatitk = 6 800 ₽",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "кнопка сортировки показывает «Сначала новые» и шеврон",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "кнопка «Фильтры» и счётчик вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "есть категории для выбора",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "числа у категорий = числу вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "мультивыбор: кнопка «ПОКАЗАТЬ 7 ВЕЩЕЙ» = 7",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "мультивыбор: выдача = объединение двух категорий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "адрес хранит gender, style и обе категории",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "два чипа применённых фильтров",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "сортировка «дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "sort=price-asc в адресе, кнопка показывает «Сначала дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "сортировка «дороже»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "после перезагрузки: те же вещи в том же порядке",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "после перезагрузки: чипы, сортировка и адрес на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "«Сначала новые» убирает sort из адреса",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "«Сбросить всё» возвращает подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "снять один чип",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "снять последний чип — вся подборка, чипов нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "нет горизонтального скролла после действий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "заголовок",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "состав и порядок «новые → старые» (14)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "цены всех карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "кнопка сортировки показывает «Сначала новые» и шеврон",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "кнопка «Фильтры» и счётчик вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "есть категории для выбора",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "числа у категорий = числу вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "мультивыбор: кнопка «ПОКАЗАТЬ 10 ВЕЩЕЙ» = 10",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "мультивыбор: выдача = объединение двух категорий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "адрес хранит gender, style и обе категории",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "два чипа применённых фильтров",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "сортировка «дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "sort=price-asc в адресе, кнопка показывает «Сначала дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "сортировка «дороже»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "после перезагрузки: те же вещи в том же порядке",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "после перезагрузки: чипы, сортировка и адрес на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "«Сначала новые» убирает sort из адреса",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "«Сбросить всё» возвращает подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "снять один чип",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "снять последний чип — вся подборка, чипов нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "нет горизонтального скролла после действий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "заголовок",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "состав и порядок «новые → старые» (4)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "цены всех карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "кнопка сортировки показывает «Сначала новые» и шеврон",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "кнопка «Фильтры» и счётчик вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "есть категории для выбора",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "числа у категорий = числу вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "мультивыбор: кнопка «ПОКАЗАТЬ 2 ВЕЩИ» = 2",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "мультивыбор: выдача = объединение двух категорий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "адрес хранит gender, style и обе категории",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "два чипа применённых фильтров",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "сортировка «дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "sort=price-asc в адресе, кнопка показывает «Сначала дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "сортировка «дороже»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "после перезагрузки: те же вещи в том же порядке",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "после перезагрузки: чипы, сортировка и адрес на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "«Сначала новые» убирает sort из адреса",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "«Сбросить всё» возвращает подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "снять один чип",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "снять последний чип — вся подборка, чипов нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "нет горизонтального скролла после действий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "заголовок",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "состав и порядок «новые → старые» (28)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "цены всех карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "кнопка сортировки показывает «Сначала новые» и шеврон",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "кнопка «Фильтры» и счётчик вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "есть категории для выбора",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "числа у категорий = числу вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "мультивыбор: кнопка «ПОКАЗАТЬ 8 ВЕЩЕЙ» = 8",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "мультивыбор: выдача = объединение двух категорий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "адрес хранит gender, style и обе категории",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "два чипа применённых фильтров",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "сортировка «дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "sort=price-asc в адресе, кнопка показывает «Сначала дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "сортировка «дороже»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "после перезагрузки: те же вещи в том же порядке",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "после перезагрузки: чипы, сортировка и адрес на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "«Сначала новые» убирает sort из адреса",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "«Сбросить всё» возвращает подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "снять один чип",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "снять последний чип — вся подборка, чипов нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "нет горизонтального скролла после действий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "заголовок",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "состав и порядок «новые → старые» (12)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "цены всех карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "кнопка сортировки показывает «Сначала новые» и шеврон",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "кнопка «Фильтры» и счётчик вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "есть категории для выбора",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "числа у категорий = числу вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "мультивыбор: кнопка «ПОКАЗАТЬ 4 ВЕЩИ» = 4",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "мультивыбор: выдача = объединение двух категорий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "адрес хранит gender, style и обе категории",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "два чипа применённых фильтров",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "сортировка «дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "sort=price-asc в адресе, кнопка показывает «Сначала дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "сортировка «дороже»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "после перезагрузки: те же вещи в том же порядке",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "после перезагрузки: чипы, сортировка и адрес на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "«Сначала новые» убирает sort из адреса",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "«Сбросить всё» возвращает подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "снять один чип",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "снять последний чип — вся подборка, чипов нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "нет горизонтального скролла после действий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "заголовок",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "состав и порядок «новые → старые» (3)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "цены всех карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "кнопка сортировки показывает «Сначала новые» и шеврон",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "кнопка «Фильтры» и счётчик вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "есть категории для выбора",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "числа у категорий = числу вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "мультивыбор: кнопка «ПОКАЗАТЬ 3 ВЕЩИ» = 3",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "мультивыбор: выдача = объединение двух категорий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "адрес хранит gender, style и обе категории",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "два чипа применённых фильтров",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "сортировка «дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "sort=price-asc в адресе, кнопка показывает «Сначала дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "сортировка «дороже»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "после перезагрузки: те же вещи в том же порядке",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "после перезагрузки: чипы, сортировка и адрес на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "«Сначала новые» убирает sort из адреса",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "«Сбросить всё» возвращает подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "снять один чип",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "снять последний чип — вся подборка, чипов нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "нет горизонтального скролла после действий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px ?gender=men&style=evening",
+  "name": "недопустимый адрес → «Подборка не найдена.»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px (пусто)",
+  "name": "недопустимый адрес → «Подборка не найдена.»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px ?gender=women",
+  "name": "недопустимый адрес → «Подборка не найдена.»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "заголовок",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "состав и порядок «новые → старые» (78)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "цены всех карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "костюм Atelier tatitk = 6 800 ₽",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "кнопка сортировки показывает «Сначала новые» и шеврон",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "кнопка «Фильтры» и счётчик вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "есть категории для выбора",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "числа у категорий = числу вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "мультивыбор: кнопка «ПОКАЗАТЬ 21 ВЕЩЬ» = 21",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "мультивыбор: выдача = объединение двух категорий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "адрес хранит gender, style и обе категории",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "два чипа применённых фильтров",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "сортировка «дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "sort=price-asc в адресе, кнопка показывает «Сначала дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "сортировка «дороже»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "после перезагрузки: те же вещи в том же порядке",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "после перезагрузки: чипы, сортировка и адрес на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "«Сначала новые» убирает sort из адреса",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "«Сбросить всё» возвращает подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "снять один чип",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "снять последний чип — вся подборка, чипов нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "нет горизонтального скролла после действий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "заголовок",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "состав и порядок «новые → старые» (41)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "цены всех карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "костюм Atelier tatitk = 6 800 ₽",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "кнопка сортировки показывает «Сначала новые» и шеврон",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "кнопка «Фильтры» и счётчик вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "есть категории для выбора",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "числа у категорий = числу вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "мультивыбор: кнопка «ПОКАЗАТЬ 7 ВЕЩЕЙ» = 7",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "мультивыбор: выдача = объединение двух категорий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "адрес хранит gender, style и обе категории",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "два чипа применённых фильтров",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "сортировка «дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "sort=price-asc в адресе, кнопка показывает «Сначала дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "сортировка «дороже»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "после перезагрузки: те же вещи в том же порядке",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "после перезагрузки: чипы, сортировка и адрес на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "«Сначала новые» убирает sort из адреса",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "«Сбросить всё» возвращает подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "снять один чип",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "снять последний чип — вся подборка, чипов нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "нет горизонтального скролла после действий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "заголовок",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "состав и порядок «новые → старые» (14)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "цены всех карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "кнопка сортировки показывает «Сначала новые» и шеврон",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "кнопка «Фильтры» и счётчик вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "есть категории для выбора",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "числа у категорий = числу вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "мультивыбор: кнопка «ПОКАЗАТЬ 10 ВЕЩЕЙ» = 10",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "мультивыбор: выдача = объединение двух категорий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "адрес хранит gender, style и обе категории",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "два чипа применённых фильтров",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "сортировка «дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "sort=price-asc в адресе, кнопка показывает «Сначала дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "сортировка «дороже»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "после перезагрузки: те же вещи в том же порядке",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "после перезагрузки: чипы, сортировка и адрес на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "«Сначала новые» убирает sort из адреса",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "«Сбросить всё» возвращает подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "снять один чип",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "снять последний чип — вся подборка, чипов нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "нет горизонтального скролла после действий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "заголовок",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "состав и порядок «новые → старые» (4)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "цены всех карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "кнопка сортировки показывает «Сначала новые» и шеврон",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "кнопка «Фильтры» и счётчик вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "есть категории для выбора",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "числа у категорий = числу вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "мультивыбор: кнопка «ПОКАЗАТЬ 2 ВЕЩИ» = 2",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "мультивыбор: выдача = объединение двух категорий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "адрес хранит gender, style и обе категории",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "два чипа применённых фильтров",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "сортировка «дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "sort=price-asc в адресе, кнопка показывает «Сначала дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "сортировка «дороже»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "после перезагрузки: те же вещи в том же порядке",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "после перезагрузки: чипы, сортировка и адрес на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "«Сначала новые» убирает sort из адреса",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "«Сбросить всё» возвращает подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "снять один чип",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "снять последний чип — вся подборка, чипов нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "нет горизонтального скролла после действий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "заголовок",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "состав и порядок «новые → старые» (28)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "цены всех карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "кнопка сортировки показывает «Сначала новые» и шеврон",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "кнопка «Фильтры» и счётчик вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "есть категории для выбора",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "числа у категорий = числу вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "мультивыбор: кнопка «ПОКАЗАТЬ 8 ВЕЩЕЙ» = 8",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "мультивыбор: выдача = объединение двух категорий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "адрес хранит gender, style и обе категории",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "два чипа применённых фильтров",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "сортировка «дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "sort=price-asc в адресе, кнопка показывает «Сначала дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "сортировка «дороже»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "после перезагрузки: те же вещи в том же порядке",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "после перезагрузки: чипы, сортировка и адрес на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "«Сначала новые» убирает sort из адреса",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "«Сбросить всё» возвращает подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "снять один чип",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "снять последний чип — вся подборка, чипов нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "нет горизонтального скролла после действий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "заголовок",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "состав и порядок «новые → старые» (12)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "цены всех карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "кнопка сортировки показывает «Сначала новые» и шеврон",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "кнопка «Фильтры» и счётчик вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "есть категории для выбора",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "числа у категорий = числу вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "мультивыбор: кнопка «ПОКАЗАТЬ 4 ВЕЩИ» = 4",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "мультивыбор: выдача = объединение двух категорий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "адрес хранит gender, style и обе категории",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "два чипа применённых фильтров",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "сортировка «дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "sort=price-asc в адресе, кнопка показывает «Сначала дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "сортировка «дороже»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "после перезагрузки: те же вещи в том же порядке",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "после перезагрузки: чипы, сортировка и адрес на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "«Сначала новые» убирает sort из адреса",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "«Сбросить всё» возвращает подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "снять один чип",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "снять последний чип — вся подборка, чипов нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "нет горизонтального скролла после действий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "заголовок",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "состав и порядок «новые → старые» (3)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "цены всех карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "кнопка сортировки показывает «Сначала новые» и шеврон",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "кнопка «Фильтры» и счётчик вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "есть категории для выбора",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "числа у категорий = числу вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "мультивыбор: кнопка «ПОКАЗАТЬ 3 ВЕЩИ» = 3",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "мультивыбор: выдача = объединение двух категорий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "адрес хранит gender, style и обе категории",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "два чипа применённых фильтров",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "сортировка «дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "sort=price-asc в адресе, кнопка показывает «Сначала дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "сортировка «дороже»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "после перезагрузки: те же вещи в том же порядке",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "после перезагрузки: чипы, сортировка и адрес на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "«Сначала новые» убирает sort из адреса",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "«Сбросить всё» возвращает подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "снять один чип",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "снять последний чип — вся подборка, чипов нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "нет горизонтального скролла после действий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px ?gender=men&style=evening",
+  "name": "недопустимый адрес → «Подборка не найдена.»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px (пусто)",
+  "name": "недопустимый адрес → «Подборка не найдена.»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px ?gender=women",
+  "name": "недопустимый адрес → «Подборка не найдена.»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "заголовок",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "состав и порядок «новые → старые» (78)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "цены всех карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "костюм Atelier tatitk = 6 800 ₽",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "кнопка сортировки показывает «Сначала новые» и шеврон",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "кнопка «Фильтры» и счётчик вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "есть категории для выбора",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "числа у категорий = числу вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "мультивыбор: кнопка «ПОКАЗАТЬ 21 ВЕЩЬ» = 21",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "мультивыбор: выдача = объединение двух категорий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "адрес хранит gender, style и обе категории",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "два чипа применённых фильтров",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "сортировка «дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "sort=price-asc в адресе, кнопка показывает «Сначала дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "сортировка «дороже»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "после перезагрузки: те же вещи в том же порядке",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "после перезагрузки: чипы, сортировка и адрес на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "«Сначала новые» убирает sort из адреса",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "«Сбросить всё» возвращает подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "снять один чип",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "снять последний чип — вся подборка, чипов нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "нет горизонтального скролла после действий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "заголовок",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "состав и порядок «новые → старые» (41)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "цены всех карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "костюм Atelier tatitk = 6 800 ₽",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "кнопка сортировки показывает «Сначала новые» и шеврон",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "кнопка «Фильтры» и счётчик вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "есть категории для выбора",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "числа у категорий = числу вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "мультивыбор: кнопка «ПОКАЗАТЬ 7 ВЕЩЕЙ» = 7",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "мультивыбор: выдача = объединение двух категорий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "адрес хранит gender, style и обе категории",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "два чипа применённых фильтров",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "сортировка «дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "sort=price-asc в адресе, кнопка показывает «Сначала дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "сортировка «дороже»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "после перезагрузки: те же вещи в том же порядке",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "после перезагрузки: чипы, сортировка и адрес на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "«Сначала новые» убирает sort из адреса",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "«Сбросить всё» возвращает подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "снять один чип",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "снять последний чип — вся подборка, чипов нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "нет горизонтального скролла после действий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "заголовок",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "состав и порядок «новые → старые» (14)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "цены всех карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "кнопка сортировки показывает «Сначала новые» и шеврон",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "кнопка «Фильтры» и счётчик вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "есть категории для выбора",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "числа у категорий = числу вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "мультивыбор: кнопка «ПОКАЗАТЬ 10 ВЕЩЕЙ» = 10",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "мультивыбор: выдача = объединение двух категорий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "адрес хранит gender, style и обе категории",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "два чипа применённых фильтров",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "сортировка «дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "sort=price-asc в адресе, кнопка показывает «Сначала дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "сортировка «дороже»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "после перезагрузки: те же вещи в том же порядке",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "после перезагрузки: чипы, сортировка и адрес на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "«Сначала новые» убирает sort из адреса",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "«Сбросить всё» возвращает подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "снять один чип",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "снять последний чип — вся подборка, чипов нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "нет горизонтального скролла после действий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "заголовок",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "состав и порядок «новые → старые» (4)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "цены всех карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "кнопка сортировки показывает «Сначала новые» и шеврон",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "кнопка «Фильтры» и счётчик вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "есть категории для выбора",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "числа у категорий = числу вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "мультивыбор: кнопка «ПОКАЗАТЬ 2 ВЕЩИ» = 2",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "мультивыбор: выдача = объединение двух категорий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "адрес хранит gender, style и обе категории",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "два чипа применённых фильтров",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "сортировка «дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "sort=price-asc в адресе, кнопка показывает «Сначала дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "сортировка «дороже»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "после перезагрузки: те же вещи в том же порядке",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "после перезагрузки: чипы, сортировка и адрес на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "«Сначала новые» убирает sort из адреса",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "«Сбросить всё» возвращает подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "снять один чип",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "снять последний чип — вся подборка, чипов нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "нет горизонтального скролла после действий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "заголовок",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "состав и порядок «новые → старые» (28)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "цены всех карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "кнопка сортировки показывает «Сначала новые» и шеврон",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "кнопка «Фильтры» и счётчик вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "есть категории для выбора",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "числа у категорий = числу вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "мультивыбор: кнопка «ПОКАЗАТЬ 8 ВЕЩЕЙ» = 8",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "мультивыбор: выдача = объединение двух категорий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "адрес хранит gender, style и обе категории",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "два чипа применённых фильтров",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "сортировка «дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "sort=price-asc в адресе, кнопка показывает «Сначала дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "сортировка «дороже»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "после перезагрузки: те же вещи в том же порядке",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "после перезагрузки: чипы, сортировка и адрес на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "«Сначала новые» убирает sort из адреса",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "«Сбросить всё» возвращает подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "снять один чип",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "снять последний чип — вся подборка, чипов нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "нет горизонтального скролла после действий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "заголовок",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "состав и порядок «новые → старые» (12)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "цены всех карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "кнопка сортировки показывает «Сначала новые» и шеврон",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "кнопка «Фильтры» и счётчик вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "есть категории для выбора",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "числа у категорий = числу вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "мультивыбор: кнопка «ПОКАЗАТЬ 4 ВЕЩИ» = 4",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "мультивыбор: выдача = объединение двух категорий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "адрес хранит gender, style и обе категории",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "два чипа применённых фильтров",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "сортировка «дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "sort=price-asc в адресе, кнопка показывает «Сначала дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "сортировка «дороже»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "после перезагрузки: те же вещи в том же порядке",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "после перезагрузки: чипы, сортировка и адрес на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "«Сначала новые» убирает sort из адреса",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "«Сбросить всё» возвращает подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "снять один чип",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "снять последний чип — вся подборка, чипов нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "нет горизонтального скролла после действий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "заголовок",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "состав и порядок «новые → старые» (3)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "цены всех карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "кнопка сортировки показывает «Сначала новые» и шеврон",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "кнопка «Фильтры» и счётчик вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "есть категории для выбора",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "числа у категорий = числу вещей",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "мультивыбор: кнопка «ПОКАЗАТЬ 3 ВЕЩИ» = 3",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "мультивыбор: выдача = объединение двух категорий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "адрес хранит gender, style и обе категории",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "два чипа применённых фильтров",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "сортировка «дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "sort=price-asc в адресе, кнопка показывает «Сначала дешевле»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "сортировка «дороже»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "после перезагрузки: те же вещи в том же порядке",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "после перезагрузки: чипы, сортировка и адрес на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "«Сначала новые» убирает sort из адреса",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "«Сбросить всё» возвращает подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "снять один чип",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "снять последний чип — вся подборка, чипов нет",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "нет горизонтального скролла после действий",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px ?gender=men&style=evening",
+  "name": "недопустимый адрес → «Подборка не найдена.»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px (пусто)",
+  "name": "недопустимый адрес → «Подборка не найдена.»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px ?gender=women",
+  "name": "недопустимый адрес → «Подборка не найдена.»",
+  "ok": true,
+  "detail": ""
+ }
+]
