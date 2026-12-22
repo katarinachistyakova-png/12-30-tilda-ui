@@ -8,7 +8,8 @@
 
   Интерфейс фильтров и сортировки — тот же, что на /collection (components/collection/):
   строка «Фильтры … Сначала новые ⌄», панель фильтров (снизу на телефоне, справа на компьютере),
-  мультивыбор категорий, кнопка «Показать N вещей», чипы применённых фильтров, «Сбросить всё».
+  размер и категории с мультивыбором, кнопка «Показать N вещей», чипы применённых фильтров,
+  «Сбросить всё». Правила размера описаны в components/collection/staging/collection.html.
   Код общий: правки интерфейса вносим в /collection и переносим скриптом
   dev/derive-from-collection.py, отдельной версии не ведём.
 
@@ -24,7 +25,7 @@
   «Порядок: сперва новые» (sort[created]=desc в запросе к Tilda Store). Не по дате редактирования,
   не по UID. Дальше «Сначала дешевле» / «Сначала дороже» — на клиенте, при равных ценах порядок Tilda.
 
-  Адрес: ?gender=women|men&category=<тип>&category=<ещё>&sort=price-asc|price-desc
+  Адрес: ?gender=women|men&size=S&size=shoe-eu-38&category=<тип>&sort=price-asc|price-desc
   (всё необязательно; незнакомые значения игнорируются; одиночный category старых ссылок работает).
   Фильтры сбрасываются, пол остаётся.
 
@@ -86,6 +87,9 @@
   .s1230-gs__note[hidden],
   .s1230-gs__layer[hidden],
   .s1230-gs__sheet[hidden],
+  .s1230-gs__size-set[hidden],
+  .s1230-gs__size-note[hidden],
+  .s1230-gs__tiles li[hidden],
   .s1230-gs__opt[hidden] {
     display: none;
   }
@@ -422,13 +426,28 @@
     overflow-wrap: anywhere;
   }
 
-  .s1230-gs__card-price {
-    display: block;
+  .s1230-gs__card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
     margin-top: 6px;
+  }
+
+  .s1230-gs__card-price {
     font-size: 15px;
     font-weight: 500;
     line-height: 1.35;
+    white-space: nowrap;
     color: var(--s1230-gs-text);
+  }
+
+  /* Размер — вторичное: мельче, приглушённо, без рамок */
+  .s1230-gs__card-size {
+    font-size: 13px;
+    line-height: 1.35;
+    white-space: nowrap;
+    color: var(--s1230-gs-muted);
   }
 
   /* Не найдено / пусто / не загрузилось: одна спокойная фраза и выход на главную */
@@ -704,6 +723,103 @@
     color: var(--s1230-gs-muted);
   }
 
+  /* ---------- Размер: компактные плитки, выбранная — залита ---------- */
+  /* Короткие группы встают в один ряд, чтобы «Категория» не уезжала далеко вниз */
+  .s1230-gs__sizes {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 24px;
+    border-top: 1px solid var(--s1230-gs-line);
+    padding: 0;
+  }
+
+  .s1230-gs__size-set {
+    max-width: 100%;
+    margin: 0;
+    padding: 12px 0 0;
+  }
+
+  .s1230-gs__size-name {
+    margin: 0 0 6px;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--s1230-gs-body);
+  }
+
+  .s1230-gs__tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .s1230-gs__tiles li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .s1230-gs__tile {
+    position: relative;
+    display: block;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .s1230-gs__tile-face {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid rgba(0, 0, 0, 0.24);
+    font-size: 14px;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--s1230-gs-text);
+    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
+  }
+
+  .s1230-gs__tile:hover .s1230-gs__tile-face {
+    border-color: var(--s1230-gs-text);
+  }
+
+  .s1230-gs__vh:checked + .s1230-gs__tile-face {
+    border-color: var(--s1230-gs-text);
+    background: var(--s1230-gs-text);
+    color: #ffffff;
+  }
+
+  .s1230-gs__vh:focus-visible + .s1230-gs__tile-face {
+    outline: 1px solid var(--s1230-gs-text);
+    outline-offset: 3px;
+  }
+
+  .s1230-gs__vh:disabled + .s1230-gs__tile-face {
+    border-color: var(--s1230-gs-line);
+    color: rgba(0, 0, 0, 0.3);
+    cursor: default;
+  }
+
+  .s1230-gs__size-note {
+    flex: 0 0 100%;
+    margin: 0;
+    padding: 12px 0 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--s1230-gs-muted);
+  }
+
+  .s1230-gs__size-note.is-blank {
+    visibility: hidden;
+  }
+
   .s1230-gs__sheet-foot {
     display: flex;
     flex: 0 0 auto;
@@ -850,6 +966,10 @@
     .s1230-gs__card-price {
       font-size: 14px;
     }
+
+    .s1230-gs__card-size {
+      font-size: 12px;
+    }
   }
 
   /* ---------- Компьютер: панель справа, сортировка списком под кнопкой ---------- */
@@ -954,6 +1074,7 @@
     .s1230-gs__opt,
     .s1230-gs__chev,
     .s1230-gs__chip,
+    .s1230-gs__tile-face,
     .s1230-gs__note-link,
     .s1230-gs__backdrop,
     .s1230-gs__sheet {
@@ -1093,6 +1214,174 @@
     var partOrder = {};      // порядок разделов как в Tilda
     var STUBS = 8;
 
+    // size-start — вся логика размеров. Чистые функции без DOM: этим же кодом считается аудит.
+    var SHOW_CARD_SIZE = true;     // размер на карточке в сетке
+    // Обувь, где записано только число («38»). '' — система не подтверждена, в фильтр не берём.
+    // После согласования с Лерой можно поставить 'EU' или 'RU'.
+    var BARE_SHOE_SYSTEM = '';
+
+    var LETTERS = ['XXS', 'XS', 'S', 'M', 'L', 'XL', 'XXL', '3XL'];
+    var SHOES_PART = 'Обувь';
+    var ACCESSORY_PART = 'Аксессуары';
+    var BOTTOMS_PART = 'Брюки, джинсы, шорты, комбинезоны';
+    var LT = '(xxs|xs|s|m|l|xxxl|xxl|xl|2 ?xl|3 ?xl)';
+
+    function letter(token) {
+      var t = token.replace(/\s/g, '').toUpperCase();
+      return t === '2XL' ? 'XXL' : t === 'XXXL' ? '3XL' : t;
+    }
+
+    function sizeKind(categories) {
+      if (categories.indexOf(SHOES_PART) !== -1) return 'shoes';
+      return categories.indexOf(ACCESSORY_PART) !== -1 ? 'accessory' : 'clothing';
+    }
+
+    // «М/L» с русской «М», «37,5», «EU 41 1/2» — к одному виду; смысл не меняется
+    function cleanSize(value) {
+      return String(value || '').toLowerCase()
+        .replace(/[\s  ]+/g, ' ')
+        .replace(/(^|[^а-яё])м(?![а-яё])/g, '$1m')
+        .replace(/(\d),(\d)/g, '$1.$2')
+        .replace(/(\d{2}) 1\/2/g, '$1.5')
+        .replace(/^ | $|\.$/g, '');
+    }
+
+    // Явно названные системы: «EU 39», «39 eur», «RU 42», «IT 48», «UK 8», «13US»
+    function namedSystems(v) {
+      var found = {};
+      [['eu', 'eur?'], ['ru', 'ru'], ['it', 'it'], ['fr', 'fr'], ['uk', 'uk'], ['us', 'us']].forEach(function (pair) {
+        var m = v.match(new RegExp('(?:^|[^a-z])' + pair[1] + ' ?[-:]? ?(\\d{1,2}(?:\\.5)?)')) ||
+                v.match(new RegExp('(\\d{1,2}(?:\\.5)?) ?' + pair[1] + '(?![a-z])'));
+        if (m) found[pair[0]] = String(parseFloat(m[1]));
+      });
+      return found;
+    }
+
+    // Одно значение → { own, match, label, issue }
+    //   own   — какие варианты вещь добавляет в фильтр; match — под какие подходит;
+    //   label — что показать на карточке; issue — почему не разобрали (для аудита).
+    function parseSize(value, categories) {
+      var v = cleanSize(value);
+      var kind = sizeKind(categories);
+      var m, i;
+
+      function ok(tokens, label, extra) {
+        return { own: tokens, match: tokens.concat(extra || []), label: label, issue: '' };
+      }
+      function no(issue) { return { own: [], match: [], label: '', issue: issue }; }
+
+      if (!v) return no('empty');
+      if (/^one ?size( ?\(.*\))?$/.test(v)) return ok(['one'], 'One size');
+
+      var systems = namedSystems(v);
+      var main = Object.keys(systems)[0] || '';   // порядок списка в namedSystems: EU первым
+      if (main && kind !== 'accessory') {
+        var prefix = kind === 'shoes' ? 'shoe-' : '';
+        var all = Object.keys(systems).map(function (name) { return prefix + name + '-' + systems[name]; });
+        return ok([prefix + main + '-' + systems[main]], main.toUpperCase() + ' ' + systems[main], all.filter(function (t) {
+          return t !== prefix + main + '-' + systems[main];
+        }));
+      }
+
+      if (kind === 'shoes') {
+        m = v.match(/^(\d{2}(?:\.5)?)(?!\d| ?см| ?cm)/) || v.match(/^\d{2}(?:\.\d)? ?(?:см|cm), ?(\d{2}(?:\.5)?)$/);
+        if (!m) return no(/см|cm/.test(v) ? 'cm-only' : 'unclear');
+        if (!BARE_SHOE_SYSTEM) return no('shoe-no-system');
+        return ok(['shoe-' + BARE_SHOE_SYSTEM.toLowerCase() + '-' + m[1]], BARE_SHOE_SYSTEM + ' ' + m[1]);
+      }
+
+      if (kind === 'accessory') {
+        // головные уборы: буква честная, но это не размер одежды — только на карточку
+        m = v.match(new RegExp('^' + LT + '(?: ?\\(\\d{2} ?см\\)| ?/ ?\\d{2})?$'));
+        return m ? { own: [], match: [], label: letter(m[1]), issue: 'accessory-letter' } : no('not-a-size');
+      }
+
+      // джинсы и брюки
+      m = v.match(/^w ?(\d{2}) ?\/ ?l ?(\d{2})$/) ||
+          (categories.indexOf(BOTTOMS_PART) !== -1 && v.match(/^(\d{2}) ?\/ ?(\d{2})$/));
+      if (m) return ok(['W' + m[1] + 'L' + m[2]], 'W' + m[1] + ' L' + m[2]);
+      m = v.match(/^w ?(\d{2})$/);
+      if (m) return ok(['W' + m[1]], 'W' + m[1]);
+
+      // буквы: только перечисленные формы записи
+      var one = [
+        '^' + LT + '$',                                   // S
+        '^\\d{2} ?\\(' + LT + '\\)$',                     // 42 (S)
+        '^' + LT + '(?:, ?| ?\\()\\d{2} ?- ?\\d{2}\\)?$', // S, 44-46 · M (39-40)
+        '^' + LT + ' ?\\(unisex\\).*$',                   // S (unisex) …
+        '^' + LT + ' ?\\(хорошо на ' + LT + '\\)$',       // S (хорошо на XS) — берём S
+        '^\\d{2} ?\\(на размер ' + LT + '\\)$',           // 34 (на размер XS)
+        '^маркировка ' + LT + ',.*подойд[её]т.*больш.*$', // Маркировка XS, подойдет и на больший
+        '^oversize ?\\(' + LT + '\\)$'                    // oversize (3xl)
+      ];
+      for (i = 0; i < one.length; i++) {
+        m = v.match(new RegExp(one[i]));
+        if (m) return ok([letter(m[1])], letter(m[1]));
+      }
+      m = v.match(new RegExp('^' + LT + ' ?/ ?' + LT + '$'));        // XS/S
+      if (m) return ok([letter(m[1]), letter(m[2])], letter(m[1]) + ' / ' + letter(m[2]));
+      m = v.match(new RegExp('^(?:единый|oversize ?\\(подойд[её]т на) ' + LT + ' ?- ?' + LT + '\\)?$'));  // S-L
+      if (m) {
+        var from = LETTERS.indexOf(letter(m[1])), to = LETTERS.indexOf(letter(m[2]));
+        if (from !== -1 && to > from) return ok(LETTERS.slice(from, to + 1), LETTERS[from] + '–' + LETTERS[to]);
+      }
+
+      if (/бирк|указан|на размер|хорошо на|хотя|по факту|маломер|большемер/.test(v)) return no('conflict');
+      return no(/^\d{2}$/.test(v) ? 'number-no-system' : 'unclear');
+    }
+
+    // Размеры вещи целиком. raw — товар Tilda, stock — проверка наличия варианта.
+    function readSize(raw, categories, stock) {
+      var editions = raw.editions || [];
+      var byVariant = editions.some(function (e) { return e['Размер']; });
+      var values = byVariant
+        ? editions.filter(function (e) { return e['Размер'] && stock(e.quantity); }).map(function (e) { return e['Размер']; })
+        : (raw.characteristics || []).filter(function (c) { return c.title === 'Размер'; }).map(function (c) { return c.value; });
+      var size = { own: [], match: [], label: '' };
+      var labels = [];
+      values.forEach(function (value) {
+        var parsed = parseSize(value, categories);
+        ['own', 'match'].forEach(function (key) {
+          parsed[key].forEach(function (token) { if (size[key].indexOf(token) === -1) size[key].push(token); });
+        });
+        if (parsed.label && labels.indexOf(parsed.label) === -1) labels.push(parsed.label);
+      });
+      size.label = labels.join(', ');
+      return size;
+    }
+
+    // Значение фильтра → группа, подпись на плитке, подпись над выдачей, место по порядку
+    function describeSize(token) {
+      var m;
+      var at = LETTERS.indexOf(token);
+      if (at !== -1) return { value: token, label: token, group: 'Одежда', chip: 'Размер ' + token, rank: [0, at] };
+      if (token === 'one') return { value: token, label: 'One size', group: 'Универсальный', chip: 'One size', rank: [9, 0] };
+      m = token.match(/^W(\d{2})(?:L(\d{2}))?$/);
+      if (m) {
+        var wl = 'W' + m[1] + (m[2] ? ' L' + m[2] : '');
+        return { value: token, label: wl, group: 'Джинсы · W / L', chip: wl, rank: [4, +m[1] * 100 + +(m[2] || 0)] };
+      }
+      m = token.match(/^(shoe-)?([a-z]{2})-([\d.]+)$/);
+      var system = m[2].toUpperCase();
+      var order = ['EU', 'RU', 'IT', 'FR', 'UK', 'US'].indexOf(system);
+      var thing = m[1] ? 'Обувь' : 'Одежда';
+      return {
+        value: token, label: m[3], group: thing + ' · ' + system,
+        chip: thing + ' ' + system + ' ' + m[3], rank: [(m[1] ? 5 : 1) + order / 10, parseFloat(m[3])]
+      };
+    }
+
+    function sizeOptions(list) {
+      var seen = {}, options = [];
+      list.forEach(function (item) {
+        item.size.own.forEach(function (token) {
+          if (!seen[token]) { seen[token] = true; options.push(describeSize(token)); }
+        });
+      });
+      return options.sort(function (a, b) { return a.rank[0] - b.rank[0] || a.rank[1] - b.rank[1]; });
+    }
+    // size-end
+
     // ---------- Фильтры: описание ----------
     // Чтобы добавить фильтр, дописать запись сюда. Всё остальное (панель, счётчики, чипы,
     // адрес) работает по этому списку.
@@ -1100,7 +1389,18 @@
     //   title   — заголовок группы в панели;
     //   options — из вещей подборки собирает варианты [{ value, label }] в нужном порядке;
     //   matches — подходит ли вещь под один выбранный вариант (внутри фильтра выбранные варианты — «или»).
+    //   tiles   — показывать компактными плитками, группами по option.group.
+    // Размер — первым: по нему выбирают раньше всего.
     var FILTER_DEFS = [
+      {
+        key: 'size',
+        title: 'Размер',
+        tiles: true,
+        options: sizeOptions,
+        matches: function (item, value) {
+          return item.size.match.indexOf(value) !== -1;
+        }
+      },
       {
         key: 'category',
         title: 'Категория',
@@ -1130,6 +1430,7 @@
     var draft = null;
     var optionCache = {};    // key → варианты, считаются один раз по items
     var countNodes = [];     // числа у вариантов в панели: { def, option, node }
+    var tileNodes = [];      // плитки: { def, option, item, input }
 
     function emptyFilters() {
       var f = {};
@@ -1154,6 +1455,14 @@
     function optionsOf(def) {
       if (!optionCache[def.key]) optionCache[def.key] = def.options(items);
       return optionCache[def.key];
+    }
+
+    // Есть ли из чего выбирать. Один размер тоже полезен, если он есть не у всех вещей
+    function isUseful(def) {
+      var options = optionsOf(def);
+      if (options.length > 1) return true;
+      return !!def.tiles && options.length === 1 &&
+        items.some(function (item) { return !def.matches(item, options[0].value); });
     }
 
     // Внутри одного фильтра — «или», между фильтрами — «и». skipKey — не учитывать этот фильтр
@@ -1216,13 +1525,15 @@
         var p = parsePrice(edition.price);
         if (!isNaN(p) && (isNaN(price) || p < price)) price = p;
       });
+      var categories = parseList(raw.partuids).map(function (uid) { return partNames[uid] || ''; });
       return {
         uid: String(raw.uid),
         title: decodeText(raw.title),
         price: price,
         image: (gallery[0] && gallery[0].img) || (editions[0] && editions[0].img) || '',
         url: String(raw.url || '').replace(/^http:/, 'https:'),
-        categories: parseList(raw.partuids).map(function (uid) { return partNames[uid] || ''; }),
+        categories: categories,
+        size: readSize(raw, categories, inStock),
         available: editions.length
           ? editions.some(function (edition) { return inStock(edition.quantity); })
           : inStock(raw.quantity)
@@ -1418,7 +1729,15 @@
         }
         link.appendChild(media);
         link.appendChild(el('span', 's1230-gs__card-name', item.title));
-        link.appendChild(el('span', 's1230-gs__card-price', formatPrice(item.price)));
+        var meta = el('span', 's1230-gs__card-meta');
+        meta.appendChild(el('span', 's1230-gs__card-price', formatPrice(item.price)));
+        if (SHOW_CARD_SIZE && item.size.label) {
+          var size = el('span', 's1230-gs__card-size');
+          size.appendChild(el('span', 's1230-gs__vh', 'Размер '));
+          size.appendChild(document.createTextNode(item.size.label));
+          meta.appendChild(size);
+        }
+        link.appendChild(meta);
 
         li.appendChild(link);
         gridEl.appendChild(li);
@@ -1467,8 +1786,8 @@
           chip.type = 'button';
           chip.setAttribute('data-chip-key', def.key);
           chip.setAttribute('data-chip-value', option.value);
-          chip.setAttribute('aria-label', 'Убрать фильтр: ' + option.label);
-          chip.appendChild(el('span', 's1230-gs__chip-text', option.label));
+          chip.setAttribute('aria-label', 'Убрать фильтр: ' + (option.chip || option.label));
+          chip.appendChild(el('span', 's1230-gs__chip-text', option.chip || option.label));
           chip.appendChild(crossIcon());
           li.appendChild(chip);
           chipsEl.appendChild(li);
@@ -1499,11 +1818,17 @@
     function renderGroups() {
       groupsEl.innerHTML = '';
       countNodes = [];
+      tileNodes = [];
       FILTER_DEFS.forEach(function (def) {
         var options = optionsOf(def);
-        if (options.length < 2) return;   // выбирать не из чего — группу не показываем
+        if (!isUseful(def)) return;   // выбирать не из чего — группу не показываем
         var group = el('fieldset', 's1230-gs__group');
         group.appendChild(el('legend', 's1230-gs__group-title', def.title));
+        if (def.tiles) {
+          group.appendChild(renderTiles(def, options));
+          groupsEl.appendChild(group);
+          return;
+        }
         var list = el('ul', 's1230-gs__group-list');
         options.forEach(function (option) {
           var li = document.createElement('li');
@@ -1526,6 +1851,63 @@
       });
     }
 
+    function renderTiles(def, options) {
+      var box = el('div', 's1230-gs__sizes');
+      var list = null, name = '';
+      options.forEach(function (option) {
+        if (option.group !== name) {
+          name = option.group;
+          var set = el('div', 's1230-gs__size-set');
+          set.setAttribute('role', 'group');
+          set.setAttribute('aria-label', name);
+          set.appendChild(el('p', 's1230-gs__size-name', name));
+          list = el('ul', 's1230-gs__tiles');
+          set.appendChild(list);
+          box.appendChild(set);
+        }
+        var li = document.createElement('li');
+        li.hidden = true;
+        var tile = el('label', 's1230-gs__tile');
+        var input = el('input', 's1230-gs__vh');
+        input.type = 'checkbox';
+        input.setAttribute('data-filter-key', def.key);
+        input.value = option.value;
+        tile.appendChild(input);
+        tile.appendChild(el('span', 's1230-gs__tile-face', option.label));
+        li.appendChild(tile);
+        list.appendChild(li);
+        tileNodes.push({ def: def, option: option, item: li, input: input });
+      });
+      var note = el('p', 's1230-gs__size-note', '');
+      note.setAttribute('data-size-note', '');
+      box.appendChild(note);
+      return box;
+    }
+
+    // Плитки показываем только те, под которые есть вещи (с учётом категории). Уже показанная
+    // плитка в открытой панели не исчезает, а бледнеет — список не прыгает под пальцем.
+    function syncTiles() {
+      if (!tileNodes.length) return;
+      tileNodes.forEach(function (entry) {
+        var chosen = draft[entry.def.key].indexOf(entry.option.value) !== -1;
+        var n = countOption(entry.def, entry.option, draft);
+        if (n || chosen) entry.item.hidden = false;
+        entry.input.disabled = !n && !chosen;
+      });
+      [].forEach.call(groupsEl.querySelectorAll('.s1230-gs__size-set'), function (set) {
+        set.hidden = !set.querySelector('li:not([hidden])');
+      });
+      var def = tileNodes[0].def;
+      var rest = filterItems(draft, def.key);
+      var unsized = rest.filter(function (item) { return !item.size.match.length; }).length;
+      var note = groupsEl.querySelector('[data-size-note]');
+      var none = !groupsEl.querySelector('.s1230-gs__size-set:not([hidden])');
+      note.textContent = none
+        ? 'Для этих вещей точный размер не указан.'
+        : 'Вещи без точного размера (' + unsized + ') видны, пока размер не выбран.';
+      note.classList.toggle('is-blank', !none && !unsized);
+    }
+
     // Галочки, числа у вариантов и текст кнопки — из текущего черновика
     function syncDraft() {
       [].forEach.call(groupsEl.querySelectorAll('input[data-filter-key]'), function (input) {
@@ -1534,6 +1916,7 @@
       countNodes.forEach(function (entry) {
         entry.node.textContent = countOption(entry.def, entry.option, draft);
       });
+      syncTiles();
       var n = filterItems(draft).length;
       applyBtn.textContent = n ? 'Показать ' + itemsLabel(n) : 'Ничего не нашлось';
       applyBtn.disabled = !n;
@@ -1695,7 +2078,10 @@
       draft[key] = optionsOf(FILTER_DEFS.filter(function (def) { return def.key === key; })[0])
         .map(function (option) { return option.value; })
         .filter(function (value) { return chosen.indexOf(value) !== -1; });
+      var row = input.parentNode;
+      var before = row.getBoundingClientRect().top;
       syncDraft();
+      groupsEl.scrollTop += row.getBoundingClientRect().top - before;
     });
 
     document.addEventListener('keydown', function (event) {
@@ -1764,7 +2150,7 @@
 
     // Что показывать в строке управления для текущих вещей: одна вещь и один тип — выбирать не из чего
     function syncControls() {
-      var canFilter = FILTER_DEFS.some(function (def) { return optionsOf(def).length > 1; });
+      var canFilter = FILTER_DEFS.some(isUseful);
       filtersBtn.hidden = !canFilter;
       sortBtn.hidden = items.length < 2;
       if (!canFilter) applied = emptyFilters();

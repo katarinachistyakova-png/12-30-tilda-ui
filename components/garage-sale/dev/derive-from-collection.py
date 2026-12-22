@@ -42,7 +42,8 @@ HEADER = """<!--
 
   Интерфейс фильтров и сортировки — тот же, что на /collection (components/collection/):
   строка «Фильтры … Сначала новые ⌄», панель фильтров (снизу на телефоне, справа на компьютере),
-  мультивыбор категорий, кнопка «Показать N вещей», чипы применённых фильтров, «Сбросить всё».
+  размер и категории с мультивыбором, кнопка «Показать N вещей», чипы применённых фильтров,
+  «Сбросить всё». Правила размера описаны в components/collection/staging/collection.html.
   Код общий: правки интерфейса вносим в /collection и переносим скриптом
   dev/derive-from-collection.py, отдельной версии не ведём.
 
@@ -58,7 +59,7 @@ HEADER = """<!--
   «Порядок: сперва новые» (sort[created]=desc в запросе к Tilda Store). Не по дате редактирования,
   не по UID. Дальше «Сначала дешевле» / «Сначала дороже» — на клиенте, при равных ценах порядок Tilda.
 
-  Адрес: ?gender=women|men&category=<тип>&category=<ещё>&sort=price-asc|price-desc
+  Адрес: ?gender=women|men&size=S&size=shoe-eu-38&category=<тип>&sort=price-asc|price-desc
   (всё необязательно; незнакомые значения игнорируются; одиночный category старых ссылок работает).
   Фильтры сбрасываются, пол остаётся.
 
@@ -258,7 +259,7 @@ out = out[:i] + """    // Пол сменился: пересобираем ве
 
     // Что показывать в строке управления для текущих вещей: одна вещь и один тип — выбирать не из чего
     function syncControls() {
-      var canFilter = FILTER_DEFS.some(function (def) { return optionsOf(def).length > 1; });
+      var canFilter = FILTER_DEFS.some(isUseful);
       filtersBtn.hidden = !canFilter;
       sortBtn.hidden = items.length < 2;
       if (!canFilter) applied = emptyFilters();

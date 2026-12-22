@@ -1,0 +1,2156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12:30 · home-hero · новогодний дождик · subtle (превью)</title>
+<style>
+  /* только для превью: место под шапку сайта; в Tilda этого нет */
+  html, body { margin: 0; background: #fff; }
+  .pv-top { height: 104px; }
+  @media (max-width: 899px) { .pv-top { height: 94px; } }
+</style>
+</head>
+<body>
+<div class="pv-top" aria-hidden="true"></div>
+<!-- превью: ?ny=off — то же без декора (для сравнения) -->
+<script>
+  if (/[?&]ny=off/.test(location.search)) {
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelector('[data-s1230-ny]').setAttribute('data-s1230-ny', 'off');
+    });
+  }
+</script>
+<style>
+  .s1230-hh {
+    /* Цвета. Фон hero — светлая бесшовная студия: чуть светлее сверху,
+       базовый серо-молочный в середине, чуть темнее у пола. */
+    --s1230-hh-bg-top: #f7f7f5;
+    --s1230-hh-bg: #f4f4f2;
+    --s1230-hh-bg-floor: #eeeeeb;
+    --s1230-hh-text: #000000;
+    --s1230-hh-muted: rgba(0, 0, 0, 0.58);
+    --s1230-hh-page: #ffffff;
+    --s1230-hh-body: #232323;
+
+    /* Шрифты — берутся из настроек Tilda, как в остальных компонентах */
+    --s1230-hh-font-headline: var(--t-headline-font, 'Oswald', Arial, sans-serif);
+    --s1230-hh-font-text: var(--t-text-font, 'Inter', Arial, sans-serif);
+
+    /* Высота шапки сайта над героем: экран = 100svh минус шапка.
+       72px / 60px — высота тестовой шапки прототипа (desktop / mobile). */
+    --s1230-hh-top-offset: 104px;        /* шапка 72 + служебная полоса 32 */
+    --s1230-hh-min-h: 560px;
+    --s1230-hh-h: clamp(var(--s1230-hh-min-h), calc(100vh - var(--s1230-hh-top-offset)), 1100px);
+
+    /* Сетка */
+    --s1230-hh-gutter: 40px;
+    --s1230-hh-max-width: 1240px;
+
+    /* Смена образа и раздела */
+    --s1230-hh-fade: 600ms;
+
+    font-family: var(--s1230-hh-font-text);
+    color: var(--s1230-hh-text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @supports (height: 100svh) {
+    .s1230-hh {
+      --s1230-hh-h: clamp(var(--s1230-hh-min-h), calc(100svh - var(--s1230-hh-top-offset)), 1100px);
+    }
+  }
+
+  .s1230-hh *,
+  .s1230-hh *::before,
+  .s1230-hh *::after {
+    box-sizing: border-box;
+  }
+
+  /* ---------- Hero ---------- */
+
+  /* Почти белая студия: тон меняется едва заметно и плавно, без линии горизонта */
+  .s1230-hh__hero {
+    position: relative;
+    height: var(--s1230-hh-h);
+    overflow: hidden;
+    background-color: var(--s1230-hh-bg);
+    background-image: linear-gradient(
+      to bottom,
+      var(--s1230-hh-bg-top) 0%,
+      var(--s1230-hh-bg) 50%,
+      var(--s1230-hh-bg-floor) 100%
+    );
+  }
+
+  .s1230-hh__stage {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Кадр = контактная тень + PNG. Всегда вписан по высоте: голова и ноги
+     не обрезаются никогда. Ширина обёртки = ширине картинки. */
+  .s1230-hh__look {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 100%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity var(--s1230-hh-fade) ease;
+  }
+
+  /* PNG показывается как есть — без фильтров, масок и теней на фигуре */
+  .s1230-hh__img {
+    position: relative;
+    display: block;
+    height: 100%;
+    width: auto;
+    max-width: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  /* Заземление фигуры — как на белой бесшовной циклораме, без правки PNG
+     и без тени на теле. Три слоя, снизу вверх:
+       ambient — одна низкая широкая рассеянная тень под обеими ногами;
+       sole    — мягкое пятно под каждой подошвой;
+       contact — узкая тёмная линия прямо в точке касания подошвы с полом.
+     Положение и размеры скрипт берёт из прозрачности PNG (где подошвы и какой
+     они ширины), поэтому тень подходит к любому кадру без ручной настройки.
+     Не удалось измерить — тени просто нет. */
+  .s1230-hh__shadow {
+    position: absolute;
+    left: var(--s1230-hh-shadow-x);
+    top: var(--s1230-hh-shadow-y);
+    width: var(--s1230-hh-shadow-w);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .s1230-hh__shadow--ambient {
+    aspect-ratio: 6 / 1;
+    transform: translate(-50%, -38%);
+    background: radial-gradient(
+      closest-side,
+      rgba(34, 32, 28, 0.22) 0%,
+      rgba(34, 32, 28, 0.10) 50%,
+      rgba(34, 32, 28, 0) 100%
+    );
+    filter: blur(10px);
+  }
+
+  .s1230-hh__shadow--sole {
+    aspect-ratio: 3.6 / 1;
+    transform: translate(-50%, -38%);
+    background: radial-gradient(
+      closest-side,
+      rgba(34, 32, 28, 0.36) 0%,
+      rgba(34, 32, 28, 0.16) 50%,
+      rgba(34, 32, 28, 0) 100%
+    );
+    filter: blur(3px);
+  }
+
+  .s1230-hh__shadow--contact {
+    aspect-ratio: 9 / 1;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+      closest-side,
+      rgba(24, 22, 20, 0.62) 0%,
+      rgba(24, 22, 20, 0.30) 55%,
+      rgba(24, 22, 20, 0) 100%
+    );
+    filter: blur(1px);
+  }
+
+  /* Crossfade: кадры прозрачные, поэтому прежний гаснет одновременно
+     с тем, как проявляется новый, — иначе он просвечивал бы сквозь новый. */
+  .s1230-hh__look.is-active {
+    opacity: 1;
+    z-index: 1;
+  }
+
+  .s1230-hh__title {
+    margin: 0;
+    font-family: var(--s1230-hh-font-headline);
+    font-weight: 500;
+    font-size: clamp(44px, 5.2vw, 80px);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--s1230-hh-text);
+  }
+
+  .s1230-hh__title-line {
+    display: block;
+  }
+
+  .s1230-hh__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--s1230-hh-font-text);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.3;
+    color: var(--s1230-hh-text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    transition: text-underline-offset 200ms ease;
+  }
+
+  .s1230-hh__link:hover {
+    color: var(--s1230-hh-text);
+    text-underline-offset: 8px;
+  }
+
+  /* ---------- Переключатели ----------
+     Оба уровня — просто слова. Неактивное — приглушено,
+     активное — полная яркость и тонкая линия снизу. */
+
+  .s1230-hh__section,
+  .s1230-hh__state {
+    position: relative;
+    -webkit-appearance: none;
+    appearance: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--s1230-hh-muted);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 250ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .s1230-hh__section::after,
+  .s1230-hh__state::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 6px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 300ms ease;
+  }
+
+  .s1230-hh__section:hover,
+  .s1230-hh__state:hover,
+  .s1230-hh__section.is-active,
+  .s1230-hh__state.is-active {
+    color: var(--s1230-hh-text);
+  }
+
+  .s1230-hh__section.is-active::after,
+  .s1230-hh__state.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .s1230-hh__section:focus-visible,
+  .s1230-hh__state:focus-visible,
+  .s1230-hh__link:focus-visible,
+  .s1230-hh__card-link:focus-visible {
+    outline: 1px solid var(--s1230-hh-text);
+    outline-offset: 4px;
+  }
+
+  /* Уровень 1 — раздел. Крупнее, шрифт заголовка. */
+  .s1230-hh__section {
+    display: inline-block;
+    padding: 14px 0;
+    font-family: var(--s1230-hh-font-headline);
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+
+  .s1230-hh__section::after {
+    right: 0.06em;
+    bottom: 7px;
+  }
+
+  /* Уровень 2 — образ. Мельче, текстовый шрифт. */
+  .s1230-hh__state {
+    padding: 14px 0;
+    font-family: var(--s1230-hh-font-text);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+  }
+
+  .s1230-hh__state::after {
+    right: 0.14em;
+    transition: transform 180ms ease, opacity 180ms ease;
+  }
+
+  /* Зона нажатия — не только буквы: до середины промежутка с соседями
+     и не меньше 44px по высоте. */
+  .s1230-hh__state::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    bottom: -2px;
+    left: calc(var(--s1230-hh-state-gap) / -2);
+    right: calc(var(--s1230-hh-state-gap) / -2);
+  }
+
+  /* Наведение на неактивный образ — та же тонкая линия, но бледнее активной */
+  @media (hover: hover) {
+    .s1230-hh__state:not(.is-active):hover::after {
+      transform: scaleX(1);
+      opacity: 0.35;
+    }
+  }
+
+  .s1230-hh__switch {
+    --s1230-hh-state-gap: 28px;
+    display: flex;
+    gap: var(--s1230-hh-state-gap);
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Подпись над образами: объясняет, что это выбор образа */
+  .s1230-hh__switch-label {
+    display: block;
+    margin: 0 0 -4px;
+    font-family: var(--s1230-hh-font-text);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.52);
+  }
+
+  /* Список образов меняется вместе с разделом — появляется мягко */
+  .s1230-hh__switch.is-entering {
+    animation: s1230-hh-appear 350ms ease both;
+  }
+
+  @keyframes s1230-hh-appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Desktop.
+     WOMEN / MEN — по центру hero, по обе стороны от фигуры: сама героиня
+     становится границей между двумя разделами. Расстояние считается от высоты
+     hero, потому что от неё зависит ширина фигуры.
+     Первый пункт — слева от фигуры, остальные — справа в ряд.
+     Заголовок — слева внизу, образы — справа внизу, как в варианте A. */
+  .s1230-hh__sections {
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    right: 0;
+    top: 47%;
+    display: grid;
+    grid-template-columns: 1fr calc(var(--s1230-hh-h) * 0.36 + 88px) 1fr;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .s1230-hh__section {
+    pointer-events: auto;
+  }
+
+  .s1230-hh__section:first-child {
+    grid-column: 1;
+    justify-self: end;
+  }
+
+  .s1230-hh__sections-rest {
+    grid-column: 3;
+    justify-self: start;
+    display: flex;
+    gap: 36px;
+  }
+
+  .s1230-hh__intro {
+    position: absolute;
+    z-index: 3;
+    left: var(--s1230-hh-gutter);
+    bottom: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .s1230-hh__controls {
+    position: absolute;
+    z-index: 3;
+    right: var(--s1230-hh-gutter);
+    bottom: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* ---------- Каталог под hero ----------
+     Hero работает как визуальный фильтр: выбранные раздел и образ
+     показывают свою подборку. Пока — моковые данные (CATALOG в скрипте). */
+
+  /* ---------- Кадры из жизни: короткий переход от hero к вещам ---------- */
+
+  /* Тот же герой, что в hero, в тех же образах — но в жизни. Без подписей и рамок.
+     Кадры задаются в CONFIG (life); у раздела без кадров полосы нет. */
+  .s1230-hh__life {
+    background: var(--s1230-hh-page);
+    padding: 56px var(--s1230-hh-gutter) 0;
+  }
+
+  .s1230-hh__life[hidden] {
+    display: none;
+  }
+
+  .s1230-hh__life-row {
+    display: grid;
+    grid-template-columns: 5fr 3fr 4fr;
+    align-items: end;
+    gap: 8px;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  .s1230-hh__frame {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: #ECECE9;
+  }
+
+  .s1230-hh__frame:nth-child(2) {
+    aspect-ratio: 3 / 4;
+  }
+
+  .s1230-hh__frame-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .s1230-hh__catalog {
+    background: var(--s1230-hh-page);
+    padding: 64px var(--s1230-hh-gutter) 72px;
+    scroll-margin-top: 0;
+  }
+
+  .s1230-hh__catalog-inner {
+    max-width: none;
+    margin: 0;
+  }
+
+  .s1230-hh__catalog-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  /* Заголовок повторяет выбор в hero: раздел — мелкой подписью, образ —
+     шрифтом заголовка, но заметно спокойнее «Свобода меняться». */
+  .s1230-hh__catalog-title {
+    margin: 0;
+    color: var(--s1230-hh-text);
+  }
+
+  .s1230-hh__catalog-gender {
+    display: block;
+    margin-bottom: 8px;
+    font-family: var(--s1230-hh-font-text);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--s1230-hh-muted);
+  }
+
+  .s1230-hh__catalog-style {
+    display: block;
+    font-family: var(--s1230-hh-font-headline);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .s1230-hh__catalog-all {
+    min-height: 32px;
+  }
+
+  .s1230-hh__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 48px 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Подборка меняется вместе с образом — появляется мягко */
+  .s1230-hh__grid.is-entering {
+    animation: s1230-hh-appear 400ms ease both;
+  }
+
+  .s1230-hh__card {
+    margin: 0;
+  }
+
+  /* ---------- Вставка в выдачу: одна вещь крупно ----------
+     После первых четырёх карточек — нестудийное фото вещи, слова продавца,
+     цена и переход на товар. Ломает ритм сетки, но остаётся частью выдачи.
+     Без рамок, плашек и заголовка: механику объясняет сам контент. */
+
+  .s1230-hh__story {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    column-gap: 56px;
+    align-items: end;
+    margin: 16px 0;
+  }
+
+  .s1230-hh__story-media {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 5 / 4;
+    background: var(--s1230-hh-bg);
+  }
+
+  /* Фото кадрируется по рамке, само изображение не меняется */
+  .s1230-hh__story-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--s1230-hh-story-focus, 50% 50%);
+    transition: opacity 200ms ease;
+  }
+
+  .s1230-hh__story-media:hover .s1230-hh__story-img {
+    opacity: 0.92;
+  }
+
+  .s1230-hh__story-brand {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--s1230-hh-muted);
+  }
+
+  .s1230-hh__story-title {
+    margin: 10px 0 20px;
+    font-family: var(--s1230-hh-font-headline);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .s1230-hh__story-title-link {
+    color: var(--s1230-hh-text);
+    text-decoration: none;
+  }
+
+  .s1230-hh__story-title-link:hover {
+    color: var(--s1230-hh-text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
+
+  /* Слова продавца — как есть, обычным текстом */
+  .s1230-hh__story-quote {
+    max-width: 440px;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--s1230-hh-body);
+  }
+
+  .s1230-hh__story-price {
+    display: block;
+    margin-top: 20px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .s1230-hh__story-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--s1230-hh-text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    transition: text-underline-offset 200ms ease;
+  }
+
+  .s1230-hh__story-cta:hover {
+    color: var(--s1230-hh-text);
+    text-underline-offset: 9px;
+  }
+
+  .s1230-hh__story-media:focus-visible,
+  .s1230-hh__story-title-link:focus-visible,
+  .s1230-hh__story-cta:focus-visible {
+    outline: 1px solid var(--s1230-hh-text);
+    outline-offset: 4px;
+  }
+
+  .s1230-hh__card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Фото товара 3:4, кадрируется по центру. Пока фото грузится (или если
+     его нет), виден светлый студийный фон; тон чуть меняется от карточки
+     к карточке, чтобы ряд не выглядел одной плашкой. */
+  .s1230-hh__card-media {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    background: linear-gradient(to bottom, #f5f5f3, #ededea);
+    transition: opacity 200ms ease;
+  }
+
+  .s1230-hh__card-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .s1230-hh__card:nth-child(4n + 2) .s1230-hh__card-media {
+    background: linear-gradient(to bottom, #f1f0ed, #e8e7e3);
+  }
+
+  .s1230-hh__card:nth-child(4n + 3) .s1230-hh__card-media {
+    background: linear-gradient(to bottom, #f3f3f1, #eaeae7);
+  }
+
+  .s1230-hh__card:nth-child(4n + 4) .s1230-hh__card-media {
+    background: linear-gradient(to bottom, #efefec, #e6e6e2);
+  }
+
+  .s1230-hh__card-link:hover .s1230-hh__card-media {
+    opacity: 0.85;
+  }
+
+  .s1230-hh__card-brand {
+    display: block;
+    margin-top: 14px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--s1230-hh-text);
+  }
+
+  .s1230-hh__card-name {
+    display: block;
+    margin-top: 4px;
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--s1230-hh-body);
+  }
+
+  .s1230-hh__card-price {
+    display: block;
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--s1230-hh-text);
+  }
+
+  /* ---------- Блогеры и стилисты ----------
+     Компактный editorial-блок под каталогом: вход на страницу витрин
+     /bloggersshowcase. Слева заголовок и общий CTA, справа два фото-превью.
+     Всё ведёт на /bloggersshowcase, а не в персональные каталоги. */
+
+  .s1230-hh__bloggers {
+    padding: 0 var(--s1230-hh-gutter) 96px;
+    background: var(--s1230-hh-page);
+  }
+
+  .s1230-hh__bloggers-inner {
+    padding-top: 64px;
+    border-top: 1px solid rgba(0, 0, 0, 0.14);
+  }
+
+  .s1230-hh__bloggers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    column-gap: 32px;
+  }
+
+  .s1230-hh__bloggers-head {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .s1230-hh__bloggers-title {
+    margin: 0;
+    font-family: var(--s1230-hh-font-headline);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--s1230-hh-text);
+  }
+
+  .s1230-hh__bloggers-lead {
+    margin: 12px 0 0;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--s1230-hh-body);
+  }
+
+  /* Человек и его вещи: фото и имя ведут в его персональный каталог,
+     под описанием — ряд маленьких фото вещей и «Все вещи …» */
+  .s1230-hh__person {
+    grid-row: 1 / span 2;
+    color: var(--s1230-hh-text);
+  }
+
+  .s1230-hh__person-photo {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: var(--s1230-hh-bg);
+  }
+
+  /* Фото кадрируется по рамке, само изображение не меняется */
+  .s1230-hh__person-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--s1230-hh-focus, 50% 50%);
+    transition: opacity 200ms ease;
+  }
+
+  .s1230-hh__person-photo:hover .s1230-hh__person-img {
+    opacity: 0.9;
+  }
+
+  .s1230-hh__person-name {
+    margin: 16px 0 6px;
+    font-family: var(--s1230-hh-font-headline);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .s1230-hh__person-name-link {
+    color: var(--s1230-hh-text);
+    text-decoration: none;
+  }
+
+  .s1230-hh__person-name-link:hover {
+    color: var(--s1230-hh-text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+
+  .s1230-hh__person-text {
+    max-width: 380px;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--s1230-hh-body);
+  }
+
+  /* Вещи человека — ряд маленьких фото-превью, не карточки:
+     без цен, подписей и рамок. Каждое ведёт на страницу своей вещи. */
+  .s1230-hh__previews {
+    display: grid;
+    grid-template-columns: repeat(4, 76px);
+    gap: 8px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .s1230-hh__preview {
+    margin: 0;
+  }
+
+  .s1230-hh__preview-link {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    background: #ffffff;
+    transition: opacity 200ms ease;
+  }
+
+  .s1230-hh__preview-link:hover {
+    opacity: 0.75;
+  }
+
+  .s1230-hh__preview-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .s1230-hh__person-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--s1230-hh-text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    transition: text-underline-offset 200ms ease;
+  }
+
+  .s1230-hh__person-cta:hover {
+    color: var(--s1230-hh-text);
+    text-underline-offset: 9px;
+  }
+
+  .s1230-hh__person-photo:focus-visible,
+  .s1230-hh__person-name-link:focus-visible,
+  .s1230-hh__preview-link:focus-visible,
+  .s1230-hh__person-cta:focus-visible {
+    outline: 1px solid var(--s1230-hh-text);
+    outline-offset: 4px;
+  }
+
+  /* Низ блока — вторичные ссылки: все участники и вход для блогера */
+  .s1230-hh__bloggers-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 40px;
+    margin-top: 40px;
+  }
+
+  .s1230-hh__collab {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 14px;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--s1230-hh-muted);
+  }
+
+  .s1230-hh__collab-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--s1230-hh-text);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    transition: text-underline-offset 200ms ease;
+  }
+
+  .s1230-hh__collab-link:hover {
+    color: var(--s1230-hh-text);
+    text-underline-offset: 8px;
+  }
+
+  .s1230-hh__collab-link:focus-visible {
+    outline: 1px solid var(--s1230-hh-text);
+    outline-offset: 4px;
+  }
+
+  /* ---------- Планшет и мобильный ----------
+     Ниже 1200px по бокам от фигуры не хватает места для четырёх образов,
+     поэтому работает раскладка первого mobile-прототипа:
+     заголовок сверху, фигура в центре, оба переключателя снизу стопкой —
+     сначала раздел, под ним образы. */
+
+  @media (max-width: 1199px) {
+    .s1230-hh__hero {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .s1230-hh__intro {
+      order: -1;
+      position: relative;
+      left: auto;
+      bottom: auto;
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px var(--s1230-hh-gutter) 0;
+    }
+
+    .s1230-hh__stage {
+      position: relative;
+      inset: auto;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    .s1230-hh__sections {
+      position: relative;
+      top: auto;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      transform: none;
+    }
+
+    .s1230-hh__sections-rest {
+      display: contents;
+    }
+
+    .s1230-hh__section {
+      padding: 10px 0 8px;
+    }
+
+    .s1230-hh__section::after {
+      bottom: 3px;
+    }
+
+    /* Зона нажатия WOMEN / MEN на touch — не меньше 44px, раскладка не меняется */
+    .s1230-hh__section::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      left: -12px;
+      right: -12px;
+    }
+
+    /* Подпись «Образ» встала в бывшие отступы — высота блока и размер фигуры
+       остаются прежними. */
+    .s1230-hh__controls {
+      position: relative;
+      right: auto;
+      bottom: auto;
+      align-items: center;
+      padding: 0 var(--s1230-hh-gutter) calc(6px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .s1230-hh__switch-label {
+      margin: 0 0 2px;
+      font-size: 10px;
+    }
+
+    .s1230-hh__switch {
+      --s1230-hh-state-gap: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 0;
+    }
+
+    .s1230-hh__state {
+      padding: 6px 0 14px;
+    }
+
+    .s1230-hh__state::before {
+      top: -8px;
+      bottom: -4px;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .s1230-hh {
+      --s1230-hh-gutter: 16px;
+      --s1230-hh-top-offset: 94px;   /* шапка 60 + служебная полоса 34 */
+      /* шапка + hero целиком помещаются даже в 320×568 */
+      --s1230-hh-min-h: 480px;
+    }
+
+    .s1230-hh__title {
+      font-size: clamp(30px, 9vw, 52px);
+    }
+
+    .s1230-hh__link {
+      flex-shrink: 0;
+      min-height: 32px;
+      font-size: 15px;
+      text-underline-offset: 4px;
+    }
+
+    .s1230-hh__section {
+      font-size: 20px;
+    }
+
+    .s1230-hh__sections {
+      gap: 36px;
+    }
+
+    .s1230-hh__state {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+    }
+
+    .s1230-hh__switch {
+      --s1230-hh-state-gap: 20px;
+    }
+
+    /* Телефон: «Образ» не нужен — образы и так читаются отдельной строкой под
+       WOMEN / MEN. Подпись скрыта визуально, но остаётся именем группы для
+       экранных читалок (aria-labelledby). Между строками — воздух. */
+    .s1230-hh__switch-label {
+      display: none;
+    }
+
+    .s1230-hh__controls {
+      padding-top: 18px;
+    }
+
+    /* Все образы — одной строкой по центру. Не помещаются — строка листается
+       пальцем внутри себя, страница не уезжает вбок. Верхний отступ с
+       отрицательным margin сохраняет зону нажатия образов. */
+    .s1230-hh__switch {
+      flex-wrap: nowrap;
+      width: max-content;
+      max-width: 100%;
+      margin: -8px auto 0;
+      padding-top: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .s1230-hh__switch::-webkit-scrollbar {
+      display: none;
+    }
+
+    .s1230-hh__state {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+
+    /* Зона нажатия образа — по высоте как раньше, по ширине ровно слово:
+       иначе она выступает за край строки и дала бы лишнюю прокрутку. */
+    .s1230-hh__state::before {
+      left: 0;
+      right: 0;
+    }
+
+    /* Кадры из жизни: в ряд, два видны целиком, третий выглядывает; листаются пальцем */
+    .s1230-hh__life {
+      padding: 32px 0 0;
+    }
+
+    .s1230-hh__life-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      max-width: none;
+      padding: 0 var(--s1230-hh-gutter);
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .s1230-hh__life-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .s1230-hh__frame {
+      flex: 0 0 auto;
+      height: min(58vw, 300px);
+    }
+
+    .s1230-hh__catalog {
+      padding: 40px var(--s1230-hh-gutter) 64px;
+    }
+
+    .s1230-hh__catalog-gender {
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+
+    .s1230-hh__catalog-style {
+      font-size: 26px;
+    }
+
+    .s1230-hh__catalog-head {
+      margin-bottom: 20px;
+    }
+
+    .s1230-hh__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 12px;
+    }
+
+    .s1230-hh__card-brand {
+      margin-top: 10px;
+      font-size: 11px;
+    }
+
+    /* Вставка: фото → текст → цена → ссылка, одной колонкой */
+    .s1230-hh__story {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 18px;
+      margin: 8px 0;
+    }
+
+    .s1230-hh__story-media {
+      aspect-ratio: 1 / 1;
+    }
+
+    .s1230-hh__story-brand {
+      font-size: 11px;
+    }
+
+    .s1230-hh__story-title {
+      margin: 8px 0 12px;
+      font-size: 26px;
+    }
+
+    .s1230-hh__story-title-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    .s1230-hh__story-quote {
+      font-size: 16px;
+    }
+
+    .s1230-hh__story-price {
+      margin-top: 14px;
+    }
+
+    .s1230-hh__card-name,
+    .s1230-hh__card-price {
+      font-size: 14px;
+    }
+
+    .s1230-hh__catalog {
+      padding-bottom: 48px;
+    }
+
+    .s1230-hh__bloggers {
+      padding-bottom: 64px;
+    }
+
+    .s1230-hh__bloggers-inner {
+      padding-top: 40px;
+    }
+
+    /* Друг под другом: заголовок, два превью, общий CTA */
+    .s1230-hh__bloggers-grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      row-gap: 28px;
+    }
+
+    .s1230-hh__bloggers-head,
+    .s1230-hh__person {
+      grid-column: 1;
+      grid-row: auto;
+    }
+
+    /* Превью — компактная сетка в одну строку на всю ширину */
+    .s1230-hh__previews {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 14px;
+    }
+
+    .s1230-hh__person-cta {
+      margin-top: 6px;
+    }
+
+    .s1230-hh__bloggers-foot {
+      margin-top: 24px;
+    }
+
+    .s1230-hh__bloggers-title {
+      font-size: 26px;
+    }
+
+    .s1230-hh__bloggers-lead {
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    /* На телефоне фото квадратные — блок не разрастается */
+    .s1230-hh__person-photo {
+      aspect-ratio: 1 / 1;
+    }
+
+    /* Имя — ссылка с зоной нажатия 44px; отступы уменьшены, чтобы ритм не изменился */
+    .s1230-hh__person-name {
+      margin: 4px 0 0;
+      font-size: 22px;
+    }
+
+    .s1230-hh__person-name-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    .s1230-hh__collab {
+      margin-top: 0;
+      font-size: 11px;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .s1230-hh__section {
+      font-size: 18px;
+    }
+
+    .s1230-hh__sections {
+      gap: 24px;
+    }
+
+    .s1230-hh__switch {
+      --s1230-hh-state-gap: 14px;
+    }
+
+    .s1230-hh__controls {
+      padding-top: 14px;
+    }
+
+    .s1230-hh__state {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+    }
+
+    .s1230-hh__state::before {
+      bottom: -5px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .s1230-hh__look,
+    .s1230-hh__section,
+    .s1230-hh__section::after,
+    .s1230-hh__state,
+    .s1230-hh__state::after {
+      transition: none;
+    }
+
+    .s1230-hh__switch.is-entering,
+    .s1230-hh__grid.is-entering {
+      animation: none;
+    }
+  }
+
+  /* ---------- Новогодний дождик (сезонный декор, вариант «subtle») ----------
+     Живёт внутри hero, на его раскладку не влияет: absolute, pointer-events: none,
+     ниже заголовка, переключателей и ссылки (у них z-index: 3).
+     Флаг: <div class="s1230-hh" data-s1230-hh data-s1230-ny="on"> — включён;
+     "off" или нет атрибута — выключен (display: none), код остаётся.
+     Desktop: размер считается от высоты hero. Планшет и мобильный (< 1200px):
+     вверху справа стоит «Смотреть вещи →», поэтому над ней — короткий пучок,
+     а длинные нити свисают в боковом поле рядом с ней. */
+  .s1230-hh__ny {
+    display: none;
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .s1230-hh[data-s1230-ny="on"] .s1230-hh__ny {
+    display: block;
+    left: 0;
+  }
+
+  .s1230-hh__ny-wide {
+    position: absolute;
+    top: 0;
+    right: clamp(6px, 1.6vw, 28px);
+    height: calc(var(--s1230-hh-h) * 0.36);
+    aspect-ratio: 300 / 520;
+  }
+
+  .s1230-hh__ny-narrow {
+    display: none;
+  }
+
+  .s1230-hh__ny-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    transform-origin: 86% 0;
+    will-change: transform;
+    animation: s1230-hh-ny-sway 11s ease-in-out infinite alternate;
+  }
+
+  .s1230-hh__ny-layer--2 {
+    animation-duration: 15s;
+    animation-delay: -6s;
+  }
+
+  @keyframes s1230-hh-ny-sway {
+    from { transform: rotate(-0.35deg); }
+    to   { transform: rotate(0.35deg); }
+  }
+
+  @media (max-width: 1199px) {
+    .s1230-hh__ny-wide {
+      display: none;
+    }
+
+    .s1230-hh__ny-narrow {
+      display: block;
+    }
+
+    .s1230-hh__ny-layer--tuft {
+      inset: 0 0 auto auto;
+      width: 130px;
+      height: 50px;
+      transform-origin: 88% 0;
+      animation-duration: 9s;
+    }
+
+    .s1230-hh__ny-layer--strands {
+      inset: 0 0 auto auto;
+      width: 40px;
+      height: 190px;
+      max-height: calc(var(--s1230-hh-h) * 0.5);
+      transform-origin: 70% 0;
+      animation-duration: 13s;
+      animation-delay: -4s;
+    }
+  }
+
+  /* 320px: ссылка «Смотреть вещи →» у самого края экрана, боковым нитям места нет */
+  @media (max-width: 359px) {
+    .s1230-hh__ny-layer--strands {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .s1230-hh__ny-layer {
+      animation: none;
+    }
+  }
+</style>
+
+<div class="s1230-hh" data-s1230-hh data-s1230-ny="on">
+  <section class="s1230-hh__hero" aria-label="12:30 — главный экран">
+
+    <!-- Кадры добавляет скрипт по CONFIG -->
+    <div class="s1230-hh__stage"></div>
+    <!-- Новогодний дождик (сезонный декор, вариант «subtle»). Включается флагом data-s1230-ny="on" на корне .s1230-hh, выключается "off" — код удалять не нужно. -->
+<div class="s1230-hh__ny" aria-hidden="true"><div class="s1230-hh__ny-wide"><svg class="s1230-hh__ny-layer s1230-hh__ny-layer--1" viewBox="0 0 300 520" preserveAspectRatio="xMaxYMin slice" focusable="false"><defs><filter id="s1230-ny-sa-blur" x="-30%" y="-5%" width="160%" height="115%"><feGaussianBlur stdDeviation="2.2"/></filter><linearGradient id="s1230-ny-sa-g0" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="61" spreadMethod="repeat"><stop offset="0" stop-color="#585d64"/><stop offset=".16" stop-color="#aab0b7"/><stop offset=".28" stop-color="#ffffff"/><stop offset=".42" stop-color="#c2c7cd"/><stop offset=".6" stop-color="#7a8087"/><stop offset=".78" stop-color="#e9ecef"/><stop offset="1" stop-color="#585d64"/></linearGradient><linearGradient id="s1230-ny-sa-g1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="97" spreadMethod="repeat"><stop offset="0" stop-color="#8d9299"/><stop offset=".2" stop-color="#eef0f2"/><stop offset=".34" stop-color="#9ca2a9"/><stop offset=".5" stop-color="#4f545b"/><stop offset=".66" stop-color="#bfc4ca"/><stop offset=".84" stop-color="#ffffff"/><stop offset="1" stop-color="#8d9299"/></linearGradient><linearGradient id="s1230-ny-sa-g2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="139" spreadMethod="repeat"><stop offset="0" stop-color="#6a7077"/><stop offset=".12" stop-color="#d5d9de"/><stop offset=".3" stop-color="#f8f9fa"/><stop offset=".46" stop-color="#8b9199"/><stop offset=".7" stop-color="#c9cdd2"/><stop offset=".88" stop-color="#6a7077"/><stop offset="1" stop-color="#6a7077"/></linearGradient><linearGradient id="s1230-ny-sa-g3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="211" spreadMethod="repeat"><stop offset="0" stop-color="#a3a8af"/><stop offset=".22" stop-color="#5b6067"/><stop offset=".38" stop-color="#dde0e4"/><stop offset=".55" stop-color="#ffffff"/><stop offset=".72" stop-color="#aab0b7"/><stop offset=".9" stop-color="#656b72"/><stop offset="1" stop-color="#a3a8af"/></linearGradient><path id="s1230-ny-sa-t0" d="M235.1 0.0C234.9 3.9 234.5 15.7 234.2 23.6C233.8 31.5 233.6 39.3 233.0 47.2C232.5 55.0 231.7 62.9 230.9 70.8C230.0 78.6 228.7 86.5 227.9 94.4C227.0 102.2 226.5 110.1 225.8 118.0C225.1 125.8 224.7 133.7 223.6 141.5C222.5 149.4 220.7 157.3 219.3 165.1C217.9 173.0 216.0 184.8 215.4 188.7"/><path id="s1230-ny-sa-t1" d="M239.3 0.0C239.2 1.9 238.8 7.6 238.8 11.4C238.7 15.2 238.9 19.0 238.9 22.8C238.9 26.5 239.1 30.3 238.8 34.1C238.5 37.9 237.9 41.7 237.1 45.5C236.3 49.3 235.0 53.1 234.1 56.9C233.2 60.7 232.2 64.5 231.7 68.3C231.3 72.1 231.4 75.9 231.6 79.6C231.8 83.4 232.7 89.1 233.0 91.0"/><path id="s1230-ny-sa-t2" d="M214.6 0.0C214.4 3.9 214.0 15.5 213.4 23.3C212.7 31.1 211.8 38.9 210.8 46.6C209.8 54.4 208.5 62.2 207.4 69.9C206.3 77.7 205.3 85.5 204.1 93.2C202.8 101.0 201.4 108.8 199.8 116.6C198.2 124.3 196.1 132.1 194.4 139.9C192.7 147.6 191.2 155.4 189.6 163.2C188.0 170.9 185.6 182.6 184.8 186.5"/><path id="s1230-ny-sa-t3" d="M268.7 0.0C268.7 2.1 268.9 8.3 269.0 12.4C269.1 16.6 269.2 20.7 269.3 24.9C269.3 29.0 269.3 33.2 269.3 37.3C269.3 41.5 269.2 45.6 269.3 49.8C269.3 53.9 269.4 58.1 269.7 62.2C269.9 66.4 270.3 70.5 270.7 74.7C271.1 78.8 271.6 83.0 272.0 87.1C272.3 91.3 272.7 97.5 272.8 99.6"/><path id="s1230-ny-sa-t4" d="M267.3 0.0C267.4 2.1 267.7 8.5 267.9 12.8C268.1 17.0 268.3 21.3 268.5 25.5C268.7 29.8 268.8 34.0 269.1 38.3C269.3 42.5 269.5 46.8 269.8 51.1C270.2 55.3 270.7 59.6 271.2 63.8C271.8 68.1 272.5 72.3 273.2 76.6C273.9 80.8 274.7 85.1 275.3 89.4C276.0 93.6 276.7 100.0 277.0 102.1"/><path id="s1230-ny-sa-t5" d="M267.8 0.0C267.9 3.7 268.0 14.7 268.1 22.0C268.2 29.4 268.4 36.7 268.5 44.1C268.6 51.4 268.6 58.8 268.7 66.1C268.8 73.4 268.8 80.8 268.9 88.1C269.0 95.5 269.1 102.8 269.3 110.2C269.4 117.5 269.7 124.8 270.0 132.2C270.3 139.5 270.7 146.9 271.1 154.2C271.5 161.6 272.0 168.9 272.4 176.3C272.8 183.6 273.3 190.9 273.6 198.3C273.9 205.6 274.3 216.7 274.4 220.3"/><path id="s1230-ny-sa-t6" d="M270.5 0.0C270.6 2.8 270.9 11.1 271.1 16.6C271.3 22.1 271.6 27.6 271.8 33.2C272.1 38.7 272.3 44.2 272.6 49.7C272.8 55.3 273.1 60.8 273.6 66.3C274.0 71.8 274.6 77.4 275.2 82.9C275.9 88.4 276.7 93.9 277.5 99.5C278.3 105.0 279.1 110.5 279.8 116.1C280.5 121.6 282.0 128.7 281.6 132.6C281.3 136.6 279.1 138.1 277.6 139.6C276.1 141.1 273.5 141.3 272.6 141.6"/><path id="s1230-ny-sa-t7" d="M262.6 0.0C262.3 3.9 261.7 15.6 261.0 23.3C260.3 31.1 259.3 38.9 258.3 46.7C257.2 54.5 256.0 62.2 254.6 70.0C253.3 77.8 251.7 85.6 250.1 93.4C248.5 101.1 246.7 108.9 244.8 116.7C243.0 124.5 241.0 132.3 238.9 140.0C236.9 147.8 234.8 155.6 232.7 163.4C230.6 171.2 228.5 178.9 226.4 186.7C224.2 194.5 221.0 206.2 219.9 210.1"/><path id="s1230-ny-sa-t8" d="M223.9 0.0C223.9 3.7 223.8 14.8 223.6 22.2C223.5 29.6 223.3 37.0 223.0 44.5C222.8 51.9 222.5 59.3 222.1 66.7C221.8 74.1 221.4 81.5 221.0 88.9C220.6 96.3 220.2 103.7 219.7 111.1C219.2 118.6 218.7 126.0 218.2 133.4C217.7 140.8 217.1 148.2 216.6 155.6C216.0 163.0 215.4 170.4 214.8 177.8C214.3 185.2 213.7 192.6 213.1 200.1C212.5 207.5 212.0 214.9 211.4 222.3C210.8 229.7 210.0 240.8 209.7 244.5"/><path id="s1230-ny-sa-t9" d="M262.0 0.0C262.1 3.7 262.4 14.7 262.3 22.0C262.3 29.3 262.1 36.7 261.8 44.0C261.4 51.3 260.4 58.7 260.4 66.0C260.4 73.3 261.5 80.7 261.7 88.0C262.0 95.4 262.3 102.7 261.8 110.0C261.4 117.4 259.2 124.7 258.8 132.0C258.3 139.4 258.9 146.7 259.4 154.0C259.9 161.4 261.3 172.4 261.7 176.0"/><path id="s1230-ny-sa-t10" d="M236.5 0.0C236.6 3.7 236.9 14.6 237.1 21.9C237.3 29.2 237.5 36.5 237.8 43.8C238.1 51.1 238.4 58.4 238.9 65.8C239.4 73.1 240.2 80.4 240.8 87.7C241.4 95.0 241.9 102.3 242.3 109.6C242.7 116.9 242.8 124.2 243.3 131.5C243.8 138.8 244.6 146.1 245.5 153.4C246.3 160.7 248.4 170.5 248.4 175.3C248.5 180.2 246.7 180.8 245.7 182.3C244.7 183.8 243.0 184.0 242.4 184.3"/></defs><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g filter="url(#s1230-ny-sa-blur)" stroke="#2a2a26" opacity="0.1" transform="translate(7 4)"><use href="#s1230-ny-sa-t0" stroke-width="1.75"/><use href="#s1230-ny-sa-t1" stroke-width="2.09"/><use href="#s1230-ny-sa-t2" stroke-width="2.45"/><use href="#s1230-ny-sa-t3" stroke-width="2.04"/><use href="#s1230-ny-sa-t4" stroke-width="2.52"/><use href="#s1230-ny-sa-t5" stroke-width="2.18"/><use href="#s1230-ny-sa-t6" stroke-width="1.66"/><use href="#s1230-ny-sa-t7" stroke-width="1.99"/><use href="#s1230-ny-sa-t8" stroke-width="2.25"/><use href="#s1230-ny-sa-t9" stroke-width="2.40"/><use href="#s1230-ny-sa-t10" stroke-width="1.70"/></g><g><use href="#s1230-ny-sa-t0" stroke="url(#s1230-ny-sa-g0)" stroke-width="0.97"/><use href="#s1230-ny-sa-t1" stroke="url(#s1230-ny-sa-g2)" stroke-width="1.16"/><use href="#s1230-ny-sa-t2" stroke="url(#s1230-ny-sa-g0)" stroke-width="1.36"/><use href="#s1230-ny-sa-t3" stroke="url(#s1230-ny-sa-g3)" stroke-width="1.13"/><use href="#s1230-ny-sa-t4" stroke="url(#s1230-ny-sa-g0)" stroke-width="1.40"/><use href="#s1230-ny-sa-t5" stroke="url(#s1230-ny-sa-g1)" stroke-width="1.21"/><use href="#s1230-ny-sa-t6" stroke="url(#s1230-ny-sa-g0)" stroke-width="0.92"/><use href="#s1230-ny-sa-t7" stroke="url(#s1230-ny-sa-g1)" stroke-width="1.11"/><use href="#s1230-ny-sa-t8" stroke="url(#s1230-ny-sa-g0)" stroke-width="1.25"/><use href="#s1230-ny-sa-t9" stroke="url(#s1230-ny-sa-g0)" stroke-width="1.33"/><use href="#s1230-ny-sa-t10" stroke="url(#s1230-ny-sa-g0)" stroke-width="0.94"/></g><g opacity="0.55"><use href="#s1230-ny-sa-t0" stroke="#fff" stroke-width="0.41" stroke-dasharray="2.4 18.7 2.0 29.6 2.6 25.9" stroke-dashoffset="50" transform="translate(-0.27 0)"/><use href="#s1230-ny-sa-t1" stroke="#fff" stroke-width="0.49" stroke-dasharray="2.1 27.2 2.0 14.9 3.5 37.9" stroke-dashoffset="50" transform="translate(-0.32 0)"/><use href="#s1230-ny-sa-t2" stroke="#fff" stroke-width="0.57" stroke-dasharray="2.1 37.4 1.9 8.3 2.5 30.9" stroke-dashoffset="16" transform="translate(-0.38 0)"/><use href="#s1230-ny-sa-t3" stroke="#fff" stroke-width="0.48" stroke-dasharray="1.3 23.9 2.0 12.1 2.8 10.2" stroke-dashoffset="39" transform="translate(-0.32 0)"/><use href="#s1230-ny-sa-t4" stroke="#fff" stroke-width="0.59" stroke-dasharray="1.4 18.6 3.1 26.5 1.1 37.7" stroke-dashoffset="13" transform="translate(-0.39 0)"/><use href="#s1230-ny-sa-t5" stroke="#fff" stroke-width="0.51" stroke-dasharray="3.4 21.5 2.4 33.7 1.3 10.9" stroke-dashoffset="55" transform="translate(-0.34 0)"/><use href="#s1230-ny-sa-t6" stroke="#fff" stroke-width="0.39" stroke-dasharray="0.9 36.8 1.4 28.5 1.5 32.4" stroke-dashoffset="36" transform="translate(-0.26 0)"/><use href="#s1230-ny-sa-t7" stroke="#fff" stroke-width="0.46" stroke-dasharray="1.0 11.6 1.8 24.3 1.2 17.6" stroke-dashoffset="53" transform="translate(-0.31 0)"/><use href="#s1230-ny-sa-t8" stroke="#fff" stroke-width="0.53" stroke-dasharray="0.9 26.4 2.1 29.4 1.7 38.0" stroke-dashoffset="5" transform="translate(-0.35 0)"/><use href="#s1230-ny-sa-t9" stroke="#fff" stroke-width="0.56" stroke-dasharray="2.5 18.2 2.4 25.5 1.0 26.5" stroke-dashoffset="60" transform="translate(-0.37 0)"/><use href="#s1230-ny-sa-t10" stroke="#fff" stroke-width="0.40" stroke-dasharray="1.4 28.3 2.1 25.7 3.3 14.2" stroke-dashoffset="1" transform="translate(-0.26 0)"/></g><g><path d="M254.4 -4Q255.5 4 248.6 8.0" stroke="url(#s1230-ny-sa-g0)" stroke-width="3.5" stroke-linecap="round"/><path d="M260.9 -4Q260.5 4 262.7 9.0" stroke="url(#s1230-ny-sa-g1)" stroke-width="3.1" stroke-linecap="round"/><path d="M252.6 -4Q252.2 4 253.4 12.5" stroke="url(#s1230-ny-sa-g2)" stroke-width="3.4" stroke-linecap="round"/><path d="M255.9 -4Q256.4 4 251.4 7.8" stroke="url(#s1230-ny-sa-g3)" stroke-width="2.9" stroke-linecap="round"/><path d="M264.1 -4Q266.2 4 263.9 12.7" stroke="url(#s1230-ny-sa-g0)" stroke-width="2.6" stroke-linecap="round"/></g></g></svg><svg class="s1230-hh__ny-layer s1230-hh__ny-layer--2" viewBox="0 0 300 520" preserveAspectRatio="xMaxYMin slice" focusable="false"><defs><filter id="s1230-ny-sb-blur" x="-30%" y="-5%" width="160%" height="115%"><feGaussianBlur stdDeviation="2.2"/></filter><linearGradient id="s1230-ny-sb-g0" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="61" spreadMethod="repeat"><stop offset="0" stop-color="#585d64"/><stop offset=".16" stop-color="#aab0b7"/><stop offset=".28" stop-color="#ffffff"/><stop offset=".42" stop-color="#c2c7cd"/><stop offset=".6" stop-color="#7a8087"/><stop offset=".78" stop-color="#e9ecef"/><stop offset="1" stop-color="#585d64"/></linearGradient><linearGradient id="s1230-ny-sb-g1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="97" spreadMethod="repeat"><stop offset="0" stop-color="#8d9299"/><stop offset=".2" stop-color="#eef0f2"/><stop offset=".34" stop-color="#9ca2a9"/><stop offset=".5" stop-color="#4f545b"/><stop offset=".66" stop-color="#bfc4ca"/><stop offset=".84" stop-color="#ffffff"/><stop offset="1" stop-color="#8d9299"/></linearGradient><linearGradient id="s1230-ny-sb-g2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="139" spreadMethod="repeat"><stop offset="0" stop-color="#6a7077"/><stop offset=".12" stop-color="#d5d9de"/><stop offset=".3" stop-color="#f8f9fa"/><stop offset=".46" stop-color="#8b9199"/><stop offset=".7" stop-color="#c9cdd2"/><stop offset=".88" stop-color="#6a7077"/><stop offset="1" stop-color="#6a7077"/></linearGradient><linearGradient id="s1230-ny-sb-g3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="211" spreadMethod="repeat"><stop offset="0" stop-color="#a3a8af"/><stop offset=".22" stop-color="#5b6067"/><stop offset=".38" stop-color="#dde0e4"/><stop offset=".55" stop-color="#ffffff"/><stop offset=".72" stop-color="#aab0b7"/><stop offset=".9" stop-color="#656b72"/><stop offset="1" stop-color="#a3a8af"/></linearGradient><path id="s1230-ny-sb-t0" d="M252.0 0.0C251.8 3.9 251.6 15.8 251.2 23.7C250.9 31.6 250.4 39.4 250.0 47.3C249.7 55.2 249.5 63.1 249.1 71.0C248.8 78.9 248.6 86.8 248.0 94.7C247.3 102.6 246.4 110.4 245.5 118.3C244.6 126.2 243.4 134.1 242.6 142.0C241.8 149.9 241.2 157.8 240.7 165.7C240.2 173.6 239.8 185.4 239.6 189.3"/><path id="s1230-ny-sb-t1" d="M239.1 0.0C239.1 2.0 239.2 8.2 239.3 12.2C239.3 16.3 239.5 20.4 239.2 24.5C238.9 28.6 238.2 32.7 237.4 36.7C236.7 40.8 235.3 44.9 234.6 49.0C233.9 53.1 233.3 57.1 233.3 61.2C233.3 65.3 234.0 69.4 234.5 73.5C234.9 77.6 236.0 81.6 236.0 85.7C236.0 89.8 234.7 95.9 234.5 98.0"/><path id="s1230-ny-sb-t2" d="M236.7 0.0C236.7 2.5 236.6 10.2 236.6 15.3C236.5 20.4 236.7 25.5 236.4 30.6C236.1 35.7 235.5 40.8 234.6 45.9C233.7 51.0 232.2 56.1 231.1 61.2C230.1 66.3 228.8 71.4 228.2 76.5C227.7 81.6 227.8 86.7 228.0 91.8C228.1 96.9 229.1 102.0 229.1 107.1C229.1 112.2 228.2 119.8 228.0 122.4"/><path id="s1230-ny-sb-t3" d="M237.0 0.0C237.0 1.8 237.0 7.0 237.1 10.6C237.1 14.1 237.5 17.6 237.3 21.1C237.1 24.6 236.6 28.2 235.9 31.7C235.2 35.2 233.9 38.7 233.1 42.2C232.2 45.8 231.3 49.3 231.0 52.8C230.8 56.3 231.3 59.8 231.7 63.4C232.2 66.9 233.4 70.4 233.6 73.9C233.9 77.4 233.3 82.7 233.2 84.5"/><path id="s1230-ny-sb-t4" d="M245.6 0.0C245.3 3.8 245.1 15.4 244.2 23.0C243.2 30.7 241.5 38.4 239.8 46.1C238.1 53.7 235.6 61.4 233.9 69.1C232.2 76.8 230.9 84.5 229.5 92.1C228.2 99.8 227.6 107.5 225.7 115.2C223.8 122.8 221.2 130.5 218.1 138.2C215.0 145.9 210.4 153.5 207.1 161.2C203.9 168.9 199.4 179.3 198.6 184.3C197.7 189.3 200.8 189.8 202.2 191.3C203.5 192.8 205.8 192.9 206.6 193.3"/><path id="s1230-ny-sb-t5" d="M220.4 0.0C220.1 2.7 219.7 10.9 218.6 16.3C217.6 21.7 215.6 27.1 214.1 32.6C212.5 38.0 210.7 43.4 209.3 48.8C207.9 54.3 207.1 59.7 205.9 65.1C204.6 70.5 203.8 76.0 201.9 81.4C200.0 86.8 197.5 92.2 194.5 97.7C191.5 103.1 187.3 108.5 183.9 113.9C180.5 119.4 176.3 126.3 174.3 130.2C172.2 134.1 172.6 135.7 171.6 137.2C170.6 138.7 168.8 138.9 168.3 139.2"/><path id="s1230-ny-sb-t6" d="M229.2 0.0C229.0 3.7 228.5 14.8 228.0 22.3C227.5 29.7 226.7 37.1 226.4 44.5C226.1 51.9 226.2 59.3 226.1 66.8C226.0 74.2 226.2 81.6 225.6 89.0C224.9 96.4 223.7 103.8 222.2 111.3C220.7 118.7 218.2 126.1 216.8 133.5C215.3 140.9 213.9 148.4 213.4 155.8C212.9 163.2 213.8 174.3 213.8 178.0"/><path id="s1230-ny-sb-t7" d="M240.6 0.0C240.4 2.0 239.8 7.9 239.3 11.9C238.9 15.8 238.2 19.8 237.9 23.7C237.6 27.7 237.7 31.6 237.8 35.6C237.8 39.5 238.4 43.5 238.3 47.5C238.1 51.4 238.0 55.4 237.1 59.3C236.2 63.3 234.6 67.2 233.1 71.2C231.5 75.1 229.1 79.1 227.6 83.0C226.2 87.0 224.7 92.9 224.2 94.9"/></defs><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g filter="url(#s1230-ny-sb-blur)" stroke="#2a2a26" opacity="0.09" transform="translate(7 4)"><use href="#s1230-ny-sb-t0" stroke-width="1.63"/><use href="#s1230-ny-sb-t1" stroke-width="2.14"/><use href="#s1230-ny-sb-t2" stroke-width="2.12"/><use href="#s1230-ny-sb-t3" stroke-width="2.12"/><use href="#s1230-ny-sb-t4" stroke-width="1.83"/><use href="#s1230-ny-sb-t5" stroke-width="1.88"/><use href="#s1230-ny-sb-t6" stroke-width="1.68"/><use href="#s1230-ny-sb-t7" stroke-width="1.60"/></g><g><use href="#s1230-ny-sb-t0" stroke="url(#s1230-ny-sb-g0)" stroke-width="0.91"/><use href="#s1230-ny-sb-t1" stroke="url(#s1230-ny-sb-g2)" stroke-width="1.19"/><use href="#s1230-ny-sb-t2" stroke="url(#s1230-ny-sb-g2)" stroke-width="1.18"/><use href="#s1230-ny-sb-t3" stroke="url(#s1230-ny-sb-g1)" stroke-width="1.18"/><use href="#s1230-ny-sb-t4" stroke="url(#s1230-ny-sb-g1)" stroke-width="1.02"/><use href="#s1230-ny-sb-t5" stroke="url(#s1230-ny-sb-g0)" stroke-width="1.04"/><use href="#s1230-ny-sb-t6" stroke="url(#s1230-ny-sb-g0)" stroke-width="0.94"/><use href="#s1230-ny-sb-t7" stroke="url(#s1230-ny-sb-g0)" stroke-width="0.89"/></g><g opacity="0.5"><use href="#s1230-ny-sb-t0" stroke="#fff" stroke-width="0.38" stroke-dasharray="1.4 20.6 0.9 8.7 2.7 19.5" stroke-dashoffset="31" transform="translate(-0.25 0)"/><use href="#s1230-ny-sb-t1" stroke="#fff" stroke-width="0.50" stroke-dasharray="2.6 16.1 1.0 21.2 2.7 24.9" stroke-dashoffset="27" transform="translate(-0.33 0)"/><use href="#s1230-ny-sb-t2" stroke="#fff" stroke-width="0.49" stroke-dasharray="3.0 16.6 1.8 15.2 1.6 30.9" stroke-dashoffset="33" transform="translate(-0.33 0)"/><use href="#s1230-ny-sb-t3" stroke="#fff" stroke-width="0.49" stroke-dasharray="2.0 7.1 2.5 18.6 1.2 13.2" stroke-dashoffset="1" transform="translate(-0.33 0)"/><use href="#s1230-ny-sb-t4" stroke="#fff" stroke-width="0.43" stroke-dasharray="1.5 19.5 3.2 20.2 1.7 34.6" stroke-dashoffset="49" transform="translate(-0.28 0)"/><use href="#s1230-ny-sb-t5" stroke="#fff" stroke-width="0.44" stroke-dasharray="3.0 9.5 2.5 16.6 2.3 32.7" stroke-dashoffset="15" transform="translate(-0.29 0)"/><use href="#s1230-ny-sb-t6" stroke="#fff" stroke-width="0.39" stroke-dasharray="2.9 10.5 3.1 12.5 2.6 11.5" stroke-dashoffset="27" transform="translate(-0.26 0)"/><use href="#s1230-ny-sb-t7" stroke="#fff" stroke-width="0.37" stroke-dasharray="3.1 21.9 2.9 27.5 2.4 15.3" stroke-dashoffset="19" transform="translate(-0.25 0)"/></g><g><path d="M255.3 -4Q254.1 4 257.8 9.0" stroke="url(#s1230-ny-sb-g0)" stroke-width="2.7" stroke-linecap="round"/><path d="M256.6 -4Q258.5 4 253.8 10.3" stroke="url(#s1230-ny-sb-g1)" stroke-width="2.6" stroke-linecap="round"/><path d="M254.0 -4Q251.5 4 248.4 8.6" stroke="url(#s1230-ny-sb-g2)" stroke-width="3.4" stroke-linecap="round"/><path d="M258.0 -4Q255.7 4 255.1 7.7" stroke="url(#s1230-ny-sb-g3)" stroke-width="3.0" stroke-linecap="round"/><path d="M257.0 -4Q259.1 4 251.8 12.1" stroke="url(#s1230-ny-sb-g0)" stroke-width="2.5" stroke-linecap="round"/></g></g></svg></div><div class="s1230-hh__ny-narrow"><svg class="s1230-hh__ny-layer s1230-hh__ny-layer--tuft" viewBox="0 0 130 50" preserveAspectRatio="xMaxYMin slice" focusable="false"><defs><filter id="s1230-ny-sm-blur" x="-30%" y="-5%" width="160%" height="115%"><feGaussianBlur stdDeviation="1"/></filter><linearGradient id="s1230-ny-sm-g0" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="61" spreadMethod="repeat"><stop offset="0" stop-color="#585d64"/><stop offset=".16" stop-color="#aab0b7"/><stop offset=".28" stop-color="#ffffff"/><stop offset=".42" stop-color="#c2c7cd"/><stop offset=".6" stop-color="#7a8087"/><stop offset=".78" stop-color="#e9ecef"/><stop offset="1" stop-color="#585d64"/></linearGradient><linearGradient id="s1230-ny-sm-g1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="97" spreadMethod="repeat"><stop offset="0" stop-color="#8d9299"/><stop offset=".2" stop-color="#eef0f2"/><stop offset=".34" stop-color="#9ca2a9"/><stop offset=".5" stop-color="#4f545b"/><stop offset=".66" stop-color="#bfc4ca"/><stop offset=".84" stop-color="#ffffff"/><stop offset="1" stop-color="#8d9299"/></linearGradient><linearGradient id="s1230-ny-sm-g2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="139" spreadMethod="repeat"><stop offset="0" stop-color="#6a7077"/><stop offset=".12" stop-color="#d5d9de"/><stop offset=".3" stop-color="#f8f9fa"/><stop offset=".46" stop-color="#8b9199"/><stop offset=".7" stop-color="#c9cdd2"/><stop offset=".88" stop-color="#6a7077"/><stop offset="1" stop-color="#6a7077"/></linearGradient><linearGradient id="s1230-ny-sm-g3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="211" spreadMethod="repeat"><stop offset="0" stop-color="#a3a8af"/><stop offset=".22" stop-color="#5b6067"/><stop offset=".38" stop-color="#dde0e4"/><stop offset=".55" stop-color="#ffffff"/><stop offset=".72" stop-color="#aab0b7"/><stop offset=".9" stop-color="#656b72"/><stop offset="1" stop-color="#a3a8af"/></linearGradient><path id="s1230-ny-sm-t0" d="M87.4 0.0C87.3 0.3 87.2 1.2 86.8 1.8C86.4 2.4 85.9 3.0 85.2 3.6C84.5 4.2 83.6 4.9 82.7 5.5C81.8 6.1 80.7 6.7 79.7 7.3C78.7 7.9 77.7 8.5 76.8 9.1C75.9 9.7 75.1 10.3 74.3 10.9C73.4 11.5 72.7 12.1 71.8 12.7C70.9 13.4 69.3 14.3 68.8 14.6"/><path id="s1230-ny-sm-t1" d="M121.5 0.0C121.4 0.4 121.1 1.6 120.7 2.3C120.2 3.1 119.3 3.9 118.6 4.7C117.9 5.5 117.1 6.2 116.5 7.0C115.8 7.8 115.3 8.6 114.7 9.4C114.1 10.1 113.7 10.9 112.8 11.7C112.0 12.5 110.9 13.3 109.6 14.1C108.3 14.8 106.5 15.6 105.0 16.4C103.4 17.2 101.1 18.3 100.3 18.7"/><path id="s1230-ny-sm-t2" d="M110.9 0.0C110.7 0.6 110.4 2.3 110.0 3.4C109.6 4.6 109.0 5.7 108.6 6.8C108.2 8.0 108.0 9.1 107.5 10.2C106.9 11.4 106.1 12.5 105.2 13.7C104.3 14.8 102.9 15.9 102.1 17.1C101.2 18.2 100.9 19.4 100.2 20.5C99.6 21.6 99.2 22.8 98.1 23.9C97.1 25.0 94.6 26.8 93.9 27.3"/><path id="s1230-ny-sm-t3" d="M122.0 0.0C121.8 0.5 121.5 2.0 120.9 3.1C120.3 4.1 119.2 5.1 118.5 6.1C117.7 7.1 117.3 8.2 116.4 9.2C115.6 10.2 114.6 11.2 113.3 12.2C112.0 13.3 109.9 14.3 108.6 15.3C107.4 16.3 106.7 17.3 105.6 18.4C104.4 19.4 103.6 20.4 101.9 21.4C100.3 22.5 96.6 24.0 95.6 24.5"/><path id="s1230-ny-sm-t4" d="M79.9 0.0C79.7 0.5 79.4 2.0 78.9 3.0C78.5 4.0 77.7 5.1 77.0 6.1C76.4 7.1 75.9 8.1 75.1 9.1C74.3 10.1 73.4 11.1 72.3 12.1C71.3 13.1 69.9 14.2 68.9 15.2C67.8 16.2 67.1 17.2 66.1 18.2C65.0 19.2 63.8 20.2 62.4 21.2C61.0 22.2 58.5 23.8 57.7 24.3"/><path id="s1230-ny-sm-t5" d="M75.5 0.0C75.4 0.8 75.3 3.3 75.0 5.0C74.7 6.7 74.2 8.4 73.7 10.0C73.1 11.7 72.5 13.4 71.8 15.0C71.1 16.7 70.3 18.4 69.5 20.1C68.8 21.7 68.0 23.4 67.2 25.1C66.5 26.7 65.8 28.4 65.1 30.1C64.4 31.8 63.7 33.4 63.0 35.1C62.3 36.8 61.3 39.3 60.9 40.1"/><path id="s1230-ny-sm-t6" d="M94.9 0.0C94.7 0.7 94.1 2.6 93.6 4.0C93.0 5.3 92.3 6.6 91.7 7.9C91.0 9.2 90.4 10.6 89.6 11.9C88.9 13.2 88.1 14.5 87.0 15.8C85.9 17.2 84.7 18.5 83.2 19.8C81.8 21.1 80.0 22.4 78.4 23.8C76.8 25.1 75.0 26.4 73.6 27.7C72.1 29.0 70.2 31.0 69.5 31.7"/><path id="s1230-ny-sm-t7" d="M106.2 0.0C106.0 0.6 105.7 2.5 105.4 3.8C105.1 5.1 104.8 6.3 104.4 7.6C104.0 8.9 103.5 10.1 102.9 11.4C102.3 12.6 101.4 13.9 100.7 15.2C99.9 16.4 99.0 17.7 98.3 19.0C97.6 20.2 97.1 21.5 96.4 22.8C95.7 24.0 95.2 25.3 94.4 26.6C93.5 27.8 91.8 29.7 91.3 30.4"/><path id="s1230-ny-sm-t8" d="M101.5 0.0C101.5 0.8 101.6 3.2 101.6 4.8C101.6 6.4 101.6 8.0 101.5 9.6C101.4 11.3 101.3 12.9 101.1 14.5C100.9 16.1 100.5 17.7 100.3 19.3C100.2 20.9 99.9 22.5 99.9 24.1C99.9 25.7 99.9 27.3 100.1 28.9C100.2 30.5 100.5 32.2 100.6 33.8C100.8 35.4 100.8 37.8 100.9 38.6"/></defs><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g filter="url(#s1230-ny-sm-blur)" stroke="#2a2a26" opacity="0.12" transform="translate(2 1.5)"><use href="#s1230-ny-sm-t0" stroke-width="1.52"/><use href="#s1230-ny-sm-t1" stroke-width="1.55"/><use href="#s1230-ny-sm-t2" stroke-width="1.58"/><use href="#s1230-ny-sm-t3" stroke-width="1.82"/><use href="#s1230-ny-sm-t4" stroke-width="1.47"/><use href="#s1230-ny-sm-t5" stroke-width="1.68"/><use href="#s1230-ny-sm-t6" stroke-width="1.62"/><use href="#s1230-ny-sm-t7" stroke-width="1.86"/><use href="#s1230-ny-sm-t8" stroke-width="1.70"/></g><g><use href="#s1230-ny-sm-t0" stroke="url(#s1230-ny-sm-g0)" stroke-width="0.84"/><use href="#s1230-ny-sm-t1" stroke="url(#s1230-ny-sm-g1)" stroke-width="0.86"/><use href="#s1230-ny-sm-t2" stroke="url(#s1230-ny-sm-g2)" stroke-width="0.88"/><use href="#s1230-ny-sm-t3" stroke="url(#s1230-ny-sm-g0)" stroke-width="1.01"/><use href="#s1230-ny-sm-t4" stroke="url(#s1230-ny-sm-g2)" stroke-width="0.82"/><use href="#s1230-ny-sm-t5" stroke="url(#s1230-ny-sm-g0)" stroke-width="0.93"/><use href="#s1230-ny-sm-t6" stroke="url(#s1230-ny-sm-g2)" stroke-width="0.90"/><use href="#s1230-ny-sm-t7" stroke="url(#s1230-ny-sm-g0)" stroke-width="1.03"/><use href="#s1230-ny-sm-t8" stroke="url(#s1230-ny-sm-g3)" stroke-width="0.94"/></g><g opacity="0.8"><use href="#s1230-ny-sm-t0" stroke="#fff" stroke-width="0.35" stroke-dasharray="2.6 10.4 2.2 20.3 1.9 37.9" stroke-dashoffset="6" transform="translate(-0.24 0)"/><use href="#s1230-ny-sm-t1" stroke="#fff" stroke-width="0.36" stroke-dasharray="1.9 27.2 1.0 7.7 1.3 10.3" stroke-dashoffset="9" transform="translate(-0.24 0)"/><use href="#s1230-ny-sm-t2" stroke="#fff" stroke-width="0.37" stroke-dasharray="1.7 18.7 2.5 32.8 3.4 37.2" stroke-dashoffset="60" transform="translate(-0.25 0)"/><use href="#s1230-ny-sm-t3" stroke="#fff" stroke-width="0.42" stroke-dasharray="2.6 15.1 1.6 32.9 3.2 9.6" stroke-dashoffset="12" transform="translate(-0.28 0)"/><use href="#s1230-ny-sm-t4" stroke="#fff" stroke-width="0.34" stroke-dasharray="3.1 37.4 2.1 24.9 3.1 21.5" stroke-dashoffset="48" transform="translate(-0.23 0)"/><use href="#s1230-ny-sm-t5" stroke="#fff" stroke-width="0.39" stroke-dasharray="1.2 24.1 2.5 35.5 3.2 31.2" stroke-dashoffset="57" transform="translate(-0.26 0)"/><use href="#s1230-ny-sm-t6" stroke="#fff" stroke-width="0.38" stroke-dasharray="1.1 31.1 2.8 36.2 2.7 24.6" stroke-dashoffset="10" transform="translate(-0.25 0)"/><use href="#s1230-ny-sm-t7" stroke="#fff" stroke-width="0.43" stroke-dasharray="0.9 25.7 3.2 14.3 1.3 32.0" stroke-dashoffset="22" transform="translate(-0.29 0)"/><use href="#s1230-ny-sm-t8" stroke="#fff" stroke-width="0.40" stroke-dasharray="2.0 26.9 2.6 19.4 1.0 10.9" stroke-dashoffset="48" transform="translate(-0.26 0)"/></g><g><path d="M119.3 -4Q122.2 4 114.4 8.6" stroke="url(#s1230-ny-sm-g0)" stroke-width="1.6" stroke-linecap="round"/><path d="M119.9 -4Q118.4 4 115.3 12.4" stroke="url(#s1230-ny-sm-g1)" stroke-width="2.2" stroke-linecap="round"/><path d="M113.4 -4Q111.2 4 112.3 11.6" stroke="url(#s1230-ny-sm-g2)" stroke-width="2.1" stroke-linecap="round"/><path d="M117.7 -4Q119.0 4 109.9 12.4" stroke="url(#s1230-ny-sm-g3)" stroke-width="1.8" stroke-linecap="round"/></g></g></svg><svg class="s1230-hh__ny-layer s1230-hh__ny-layer--strands" viewBox="0 0 40 190" preserveAspectRatio="xMaxYMin slice" focusable="false"><defs><filter id="s1230-ny-ss-blur" x="-30%" y="-5%" width="160%" height="115%"><feGaussianBlur stdDeviation="0.8"/></filter><linearGradient id="s1230-ny-ss-g0" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="61" spreadMethod="repeat"><stop offset="0" stop-color="#585d64"/><stop offset=".16" stop-color="#aab0b7"/><stop offset=".28" stop-color="#ffffff"/><stop offset=".42" stop-color="#c2c7cd"/><stop offset=".6" stop-color="#7a8087"/><stop offset=".78" stop-color="#e9ecef"/><stop offset="1" stop-color="#585d64"/></linearGradient><linearGradient id="s1230-ny-ss-g1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="97" spreadMethod="repeat"><stop offset="0" stop-color="#8d9299"/><stop offset=".2" stop-color="#eef0f2"/><stop offset=".34" stop-color="#9ca2a9"/><stop offset=".5" stop-color="#4f545b"/><stop offset=".66" stop-color="#bfc4ca"/><stop offset=".84" stop-color="#ffffff"/><stop offset="1" stop-color="#8d9299"/></linearGradient><linearGradient id="s1230-ny-ss-g2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="139" spreadMethod="repeat"><stop offset="0" stop-color="#6a7077"/><stop offset=".12" stop-color="#d5d9de"/><stop offset=".3" stop-color="#f8f9fa"/><stop offset=".46" stop-color="#8b9199"/><stop offset=".7" stop-color="#c9cdd2"/><stop offset=".88" stop-color="#6a7077"/><stop offset="1" stop-color="#6a7077"/></linearGradient><linearGradient id="s1230-ny-ss-g3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="211" spreadMethod="repeat"><stop offset="0" stop-color="#a3a8af"/><stop offset=".22" stop-color="#5b6067"/><stop offset=".38" stop-color="#dde0e4"/><stop offset=".55" stop-color="#ffffff"/><stop offset=".72" stop-color="#aab0b7"/><stop offset=".9" stop-color="#656b72"/><stop offset="1" stop-color="#a3a8af"/></linearGradient><path id="s1230-ny-ss-t0" d="M31.0 0.0C30.9 2.9 30.8 11.7 30.7 17.5C30.6 23.3 30.7 29.2 30.4 35.0C30.2 40.9 29.6 46.7 29.0 52.5C28.5 58.4 27.6 64.2 27.3 70.0C26.9 75.9 27.0 81.7 26.9 87.5C26.9 93.4 27.2 99.2 26.7 105.0C26.3 110.9 25.2 116.7 24.3 122.6C23.4 128.4 21.8 137.1 21.3 140.1"/><path id="s1230-ny-ss-t1" d="M37.0 0.0C36.9 3.4 36.8 13.6 36.5 20.4C36.2 27.2 35.7 34.0 35.2 40.8C34.6 47.6 33.9 54.4 33.0 61.2C32.2 68.0 31.2 74.8 30.2 81.6C29.2 88.4 28.1 95.2 27.1 102.0C26.1 108.8 25.2 115.6 24.3 122.5C23.4 129.3 22.6 136.1 21.9 142.9C21.1 149.7 20.0 159.9 19.7 163.3"/></defs><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g filter="url(#s1230-ny-ss-blur)" stroke="#2a2a26" opacity="0.1" transform="translate(1.5 1)"><use href="#s1230-ny-ss-t0" stroke-width="1.78"/><use href="#s1230-ny-ss-t1" stroke-width="1.68"/></g><g><use href="#s1230-ny-ss-t0" stroke="url(#s1230-ny-ss-g1)" stroke-width="0.99"/><use href="#s1230-ny-ss-t1" stroke="url(#s1230-ny-ss-g2)" stroke-width="0.94"/></g><g opacity="0.9"><use href="#s1230-ny-ss-t0" stroke="#fff" stroke-width="0.41" stroke-dasharray="3.5 37.4 1.7 14.2 2.7 24.7" stroke-dashoffset="7" transform="translate(-0.28 0)"/><use href="#s1230-ny-ss-t1" stroke="#fff" stroke-width="0.39" stroke-dasharray="1.7 25.8 2.4 11.8 3.2 33.1" stroke-dashoffset="18" transform="translate(-0.26 0)"/></g><g><path d="M34.9 -4Q35.9 4 31.4 11.0" stroke="url(#s1230-ny-ss-g0)" stroke-width="1.4" stroke-linecap="round"/><path d="M35.7 -4Q32.8 4 29.2 9.8" stroke="url(#s1230-ny-ss-g1)" stroke-width="1.5" stroke-linecap="round"/></g></g></svg></div></div>
+
+    <div class="s1230-hh__intro">
+      <h1 class="s1230-hh__title">
+        <span class="s1230-hh__title-line">Свобода</span>
+        <span class="s1230-hh__title-line">меняться</span>
+      </h1>
+      <a class="s1230-hh__link s1230-hh__to-catalog" href="#s1230-hh-catalog">Смотреть вещи →</a>
+    </div>
+
+    <!-- Кнопки разделов и образов добавляет скрипт по CONFIG -->
+    <div class="s1230-hh__sections" role="group" aria-label="Раздел"></div>
+
+    <div class="s1230-hh__controls">
+      <span class="s1230-hh__switch-label" id="s1230-hh-looks-label">Образ</span>
+      <div class="s1230-hh__switch" role="group" aria-labelledby="s1230-hh-looks-label"></div>
+    </div>
+
+  </section>
+
+  <!-- Кадры из жизни: тот же герой в тех же образах. Кадры добавляет скрипт по CONFIG (life) -->
+  <section class="s1230-hh__life" aria-label="Те же образы в жизни" hidden>
+    <div class="s1230-hh__life-row"></div>
+  </section>
+
+  <!-- Каталог под hero: подборку для выбранных раздела и образа рисует скрипт -->
+  <section class="s1230-hh__catalog" id="s1230-hh-catalog" aria-label="Вещи выбранного образа">
+    <div class="s1230-hh__catalog-inner">
+      <div class="s1230-hh__catalog-head">
+        <h2 class="s1230-hh__catalog-title" aria-live="polite">
+          <span class="s1230-hh__catalog-gender"></span>
+          <span class="s1230-hh__catalog-style"></span>
+        </h2>
+        <a class="s1230-hh__link s1230-hh__catalog-all" href="/collection?gender=women&amp;style=casual">Смотреть все →</a>
+      </div>
+      <ul class="s1230-hh__grid"></ul>
+    </div>
+  </section>
+
+  <!-- ============ БЛОГЕРЫ И СТИЛИСТЫ ============
+       Профили берутся из общего контента: components/site-content/content.js,
+       массив bloggers (тот же источник — для /bloggersshowcase).
+       Покупатель может открыть конкретную вещь, все вещи одного человека
+       или страницу со всеми участниками. -->
+  <section class="s1230-hh__bloggers" aria-labelledby="s1230-hh-bloggers-title">
+    <div class="s1230-hh__bloggers-inner">
+      <div class="s1230-hh__bloggers-grid">
+        <div class="s1230-hh__bloggers-head">
+          <h2 class="s1230-hh__bloggers-title" id="s1230-hh-bloggers-title">Блогеры и стилисты</h2>
+          <p class="s1230-hh__bloggers-lead">Вещи людей, чей стиль нам интересен.</p>
+        </div>
+        <!-- Профили добавляет скрипт из s1230Content.bloggers (showOnHome, homeOrder) -->
+      </div>
+      <div class="s1230-hh__bloggers-foot">
+        <a class="s1230-hh__collab-link s1230-hh__bloggers-all" href="/bloggersshowcase">Все блогеры и стилисты →</a>
+        <p class="s1230-hh__collab">
+          <span>Блогер или стилист?</span>
+          <a class="s1230-hh__collab-link" href="/collaboration">Сотрудничать с 12:30 →</a>
+        </p>
+      </div>
+    </div>
+  </section>
+  <!-- ============ /БЛОГЕРЫ И СТИЛИСТЫ ============ -->
+</div>
+
+<script>
+  (function () {
+    // ======================= НАСТРОЙКА =======================
+    // Всё, что может меняться, — здесь.
+    //
+    // Разделы и образы показываются в том порядке, в котором записаны.
+    // Первый раздел и первый образ в разделе открываются по умолчанию;
+    // при переключении раздела открывается его первый образ.
+    // Регистр в label не важен: на экране всё прописными.
+    //
+    // label      — название на экране (рабочее, можно менять);
+    // category   — точное название раздела товаров в Tilda (как в каталоге,
+    //              с тем же регистром): по нему подбирается выдача под hero;
+    // image      — файл картинки в IMAGE_PATH или полный адрес (https://static.tildacdn.com/…);
+    // alt        — описание кадра для экранного диктора;
+    //
+    // life       — (у раздела, необязательно) кадры из жизни под hero: тот же герой
+    //              в тех же образах. СЕЙЧАС ОТКЛЮЧЕНО: ключа life нет, полоса не рисуется,
+    //              места не занимает. Включить — добавить разделу, когда будут настоящие кадры:
+    //              life: [ { image: 'life/men-casual.jpg', alt: '…' }, … ]
+    //              (файл — в IMAGE_PATH или полный адрес). Не загрузился кадр — полосы нет.
+    //
+    // SPORT — вещи для реального спорта (бег, трейл, велосипед, экипировка).
+    // SPORT STYLE — повседневная одежда со спортивной эстетикой.
+
+    var IMAGE_PATH = '';                // все картинки hero — полные адреса Tilda CDN (см. CONFIG)
+
+    var CONFIG = [
+      {
+        id: 'women',
+        label: 'Women',
+        category: 'Женское',
+        looks: [
+          { id: 'casual',      category: 'Casual', label: 'Casual',      image: 'https://static.tildacdn.com/tild6433-6666-4138-b363-366537666663/wm-casual.png',      alt: 'Героиня 12:30 в повседневном образе' },
+          { id: 'evening',     category: 'Evening', label: 'Evening',     image: 'https://static.tildacdn.com/tild3065-3635-4463-b662-346236633032/wm-evening.png',     alt: 'Героиня 12:30 в вечернем образе' },
+          { id: 'sport-style', category: 'Sport style', label: 'Sport style', image: 'https://static.tildacdn.com/tild6539-3937-4731-b966-373933343630/wm-sport-style.png', alt: 'Героиня 12:30 в повседневном образе со спортивными вещами' },
+          { id: 'sport',       category: 'Sport', label: 'Sport',       image: 'https://static.tildacdn.com/tild3033-3463-4133-a664-633165396334/wm-sport.png',       alt: 'Героиня 12:30 в экипировке для спорта' }
+        ]
+      },
+      {
+        id: 'men',
+        label: 'Men',
+        category: 'Мужское',
+        looks: [
+          { id: 'casual',      category: 'Casual', label: 'Casual',      image: 'https://static.tildacdn.com/tild6236-3161-4030-b530-613263623333/men-casual.png',      alt: 'Герой 12:30 в повседневном образе' },
+          { id: 'sport-style', category: 'Sport style', label: 'Sport style', image: 'https://static.tildacdn.com/tild6437-3166-4336-a562-653763323565/men-sport-style.png', alt: 'Герой 12:30 в повседневном образе со спортивными вещами' },
+          { id: 'sport',       category: 'Sport', label: 'Sport',       image: 'https://static.tildacdn.com/tild6630-6439-4530-a535-323931336264/men-sport.png',       alt: 'Герой 12:30 в экипировке для спорта' }
+        ]
+      }
+    ];
+    // ---------- Товары под hero: только из Tilda ----------
+    // Выдача строится из живого каталога Tilda Store — тем же запросом, которым
+    // каталог сайта получает товары сам. Здесь товары не хранятся: название, цена,
+    // фото, наличие, разделы и ссылка приходят из Tilda при каждом открытии страницы.
+    // Лера ведёт товары в Tilda — главная показывает актуальное.
+    //
+    // Правило подборки «раздел / образ»:
+    //   товар в наличии
+    //   + у него есть раздел пола (category раздела) и раздел стиля (category образа)
+    //   + у него НЕТ раздела EXCLUDED_CATEGORY.
+    // Garage sale — запрет для основной выдачи главной при любых других разделах.
+    // Порядок — как в каталоге Tilda, показываются первые CARDS_PER_SELECTION.
+    // Не удалось получить каталог — сетки нет, заголовок и «Смотреть все →» остаются.
+    // Tilda отвечает только страницам на домене сайта (12-30.ru).
+    var CATALOG_URL = '/catalogy';      // запасной адрес для вещи без ссылки
+    // «Смотреть все →» ведёт на /collection с текущими разделом и образом.
+    // id раздела и образа в CONFIG совпадают со значениями адреса (women|men, casual|…|sport-style|sport).
+    var COLLECTION_URL = '/collection';
+    var TILDA_STORE = {
+      api: 'https://store.tildaapi.com/api/getproductslist/',
+      storepartuid: '909723291111',   // весь каталог магазина 12:30
+      recid: '797040197'              // блок каталога на странице /catalogy
+    };
+    var EXCLUDED_CATEGORY = 'Garage sale';
+
+    // ---------- Редакционный контент: история в выдаче и блогеры ----------
+    // Вёрстка не знает, откуда пришли данные. Сейчас источник — content.js
+    // (components/site-content/). Позже — CRM: достаточно указать адрес в CONTENT_URL,
+    // и те же данные в том же виде придут по сети. Нет данных — блоков просто нет.
+    var CONTENT_URL = root0().getAttribute('data-s1230-content-url') || '';
+    var ASSET_BASE = '';                // картинки блогеров и истории — полные адреса Tilda CDN
+    var STORY_AFTER_CARD = 4;           // после какой карточки стоит вставка
+    var PLACEMENT = 'homepage_bloggers'; // где стоит блок — для сравнения мест в аналитике
+    var HOME_BLOGGERS_MAX = 2;          // текущая композиция блока рассчитана на двоих
+    var CARDS_PER_SELECTION = 8;
+    var STORY = null;                   // заполняется в applyContent
+
+    function root0() {
+      return document.querySelector('[data-s1230-hh]') || document.documentElement;
+    }
+
+    function loadContent() {
+      if (CONTENT_URL && window.fetch) {
+        return fetch(CONTENT_URL)
+          .then(function (response) { return response.ok ? response.json() : null; })
+          .catch(function () { return null; });
+      }
+      return Promise.resolve(window.s1230Content || null);
+    }
+
+    function asset(src) {
+      return /^https?:/.test(src) ? src : ASSET_BASE + src;
+    }
+
+    // Название как в Tilda часто заканчивается брендом. Бренд уже стоит подписью
+    // над названием, поэтому в заголовке вставки он не повторяется.
+    function titleWithoutBrand(title, brand) {
+      if (!brand) return title;
+      var t = title.trim(), tail = t.slice(-brand.length);
+      return tail.toLowerCase() === brand.toLowerCase() ? t.slice(0, -brand.length).trim() : t;
+    }
+
+    // =========================================================
+
+    var root = document.querySelector('[data-s1230-hh]');
+    if (!root || root.getAttribute('data-s1230-hh-ready')) return;
+    root.setAttribute('data-s1230-hh-ready', '1');
+
+    var stage = root.querySelector('.s1230-hh__stage');
+    var sectionsEl = root.querySelector('.s1230-hh__sections');
+    var looksEl = root.querySelector('.s1230-hh__switch');
+    var catalogEl = root.querySelector('.s1230-hh__catalog');
+    var catalogGender = root.querySelector('.s1230-hh__catalog-gender');
+    var catalogStyle = root.querySelector('.s1230-hh__catalog-style');
+    var catalogAll = root.querySelector('.s1230-hh__catalog-all');
+    var gridEl = root.querySelector('.s1230-hh__grid');
+    var lifeEl = root.querySelector('.s1230-hh__life');
+    var lifeRow = root.querySelector('.s1230-hh__life-row');
+
+    var images = {};
+    var sectionButtons = [];
+    // Единое состояние страницы: раздел (gender) + образ (style).
+    // Hero и каталог только отображают его.
+    var state = { gender: null, style: null };
+    var revealToken = 0;
+
+    function key(section, look) {
+      return section.id + '/' + look.id;
+    }
+
+    function makeButton(className, label) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = className;
+      button.textContent = label;
+      button.setAttribute('aria-pressed', 'false');
+      return button;
+    }
+
+    function setPressed(button, on) {
+      button.classList.toggle('is-active', on);
+      button.setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+
+    function load(img) {
+      if (!img.getAttribute('src')) img.src = img.getAttribute('data-src');
+    }
+
+    function whenReady(img, callback) {
+      load(img);
+      if (img.complete && img.naturalWidth) return callback();
+      if (img.decode) img.decode().then(callback, callback);
+      else img.addEventListener('load', callback);
+    }
+
+    // Заземление: по альфа-каналу PNG находим подошвы — нижний край и две
+    // отдельные стопы (разрыв между ботинками по столбцам). Картинка
+    // уменьшается до 512px по ширине — это быстро.
+    function placeShadows(img, el) {
+      try {
+        var w = 512;
+        var h = Math.round(w * img.naturalHeight / img.naturalWidth);
+        var canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        var ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        var data = ctx.getImageData(0, 0, w, h).data;
+        var opaque = function (x, y) { return data[(y * w + x) * 4 + 3] > 200; };
+        var x, y;
+
+        var bottom = -1;
+        for (y = h - 1; y >= 0 && bottom < 0; y--) {
+          for (x = 0; x < w; x++) {
+            if (opaque(x, y)) { bottom = y; break; }
+          }
+        }
+        if (bottom < 0) return;
+
+        // Столбцы, занятые обувью в нижней полосе, → отдельные стопы
+        var band = Math.max(3, Math.round(h * 0.03));
+        var runs = [], start = -1;
+        for (x = 0; x <= w; x++) {
+          var busy = false;
+          if (x < w) {
+            for (y = bottom - band; y <= bottom; y++) {
+              if (opaque(x, y)) { busy = true; break; }
+            }
+          }
+          if (busy && start < 0) start = x;
+          if (!busy && start >= 0) {
+            var last = runs[runs.length - 1];
+            if (last && start - last.right <= 3) last.right = x - 1;
+            else runs.push({ left: start, right: x - 1 });
+            start = -1;
+          }
+        }
+        if (!runs.length) return;
+        var feet = runs.length > 1 ? [runs[0], runs[runs.length - 1]] : [runs[0]];
+
+        var pct = function (v, total) { return (v / total * 100) + '%'; };
+        var add = function (type, cx, cy, width) {
+          var shadow = document.createElement('span');
+          shadow.className = 's1230-hh__shadow s1230-hh__shadow--' + type;
+          shadow.setAttribute('aria-hidden', 'true');
+          shadow.style.setProperty('--s1230-hh-shadow-x', pct(cx, w));
+          shadow.style.setProperty('--s1230-hh-shadow-y', pct(cy, h));
+          shadow.style.setProperty('--s1230-hh-shadow-w', pct(width, w));
+          el.insertBefore(shadow, img);
+        };
+
+        // Широкая рассеянная — под обеими ногами
+        var left = feet[0].left, right = feet[feet.length - 1].right;
+        add('ambient', (left + right) / 2, bottom + 1, (right - left) * 1.9);
+
+        // Под каждой подошвой, по её нижнему краю: мягкое пятно + линия касания
+        feet.forEach(function (foot) {
+          var footBottom = -1;
+          for (y = bottom; y >= bottom - band * 2 && footBottom < 0; y--) {
+            for (x = foot.left; x <= foot.right; x++) {
+              if (opaque(x, y)) { footBottom = y; break; }
+            }
+          }
+          var cx = (foot.left + foot.right) / 2, fw = foot.right - foot.left + 1;
+          add('sole', cx, footBottom + 1, fw * 1.6);
+          add('contact', cx, footBottom + 1, fw * 1.05);
+        });
+      } catch (e) {
+        // Картинку нельзя прочитать (например, чужой домен без CORS) — без тени
+      }
+    }
+
+    // Прежний кадр гаснет, новый проявляется; если новый ещё грузится —
+    // текущий остаётся на месте, пока новый не будет готов.
+    function reveal(entry) {
+      var next = entry.el;
+      var active = stage.querySelector('.s1230-hh__look.is-active');
+      if (next === active) return;
+      var token = ++revealToken;
+
+      whenReady(entry.img, function () {
+        if (token !== revealToken) return;
+        var shown = stage.querySelectorAll('.s1230-hh__look.is-active');
+        for (var i = 0; i < shown.length; i++) {
+          shown[i].classList.remove('is-active');
+          shown[i].setAttribute('aria-hidden', 'true');
+        }
+        next.classList.add('is-active');
+        next.removeAttribute('aria-hidden');
+      });
+    }
+
+    function renderLooks(section, animate) {
+      looksEl.innerHTML = '';
+      section.looks.forEach(function (look) {
+        var button = makeButton('s1230-hh__state', look.label);
+        button.setAttribute('data-look', look.id);
+        button.addEventListener('click', function () {
+          setState({ style: look.id });
+        });
+        looksEl.appendChild(button);
+      });
+      if (animate) {
+        looksEl.classList.remove('is-entering');
+        void looksEl.offsetWidth;
+        looksEl.classList.add('is-entering');
+      }
+    }
+
+    // Кадры из жизни для раздела. Кадр не загрузился — на сайте полосы нет совсем.
+    function renderLife(section) {
+      var frames = section.life || [];
+      lifeRow.innerHTML = '';
+      lifeEl.hidden = !frames.length;
+
+      frames.forEach(function (frame) {
+        var el = document.createElement('figure');
+        el.className = 's1230-hh__frame';
+
+        var img = document.createElement('img');
+        img.className = 's1230-hh__frame-img';
+        img.alt = frame.alt || '';
+        img.loading = 'lazy';
+        img.onerror = function () {
+          lifeEl.hidden = true;
+        };
+        img.src = /^https?:/.test(frame.image) ? frame.image : IMAGE_PATH + frame.image;
+
+        el.appendChild(img);
+        lifeRow.appendChild(el);
+      });
+    }
+
+    var products = null;                // null — ещё грузится, [] — получить не удалось
+
+    function decodeText(text) {
+      var box = document.createElement('textarea');
+      box.innerHTML = text || '';
+      return box.value;
+    }
+
+    function parseList(json) {
+      try { return JSON.parse(json || '[]') || []; } catch (e) { return []; }
+    }
+
+    function inStock(quantity) {
+      return quantity === '' || quantity === null || quantity === undefined || parseFloat(quantity) > 0;
+    }
+
+    // Товар Tilda → то, что нужно карточке. Ничего не дописываем и не исправляем.
+    function normalizeProduct(raw, partNames) {
+      var editions = raw.editions || [];
+      var gallery = parseList(raw.gallery);
+      var price = parseFloat(raw.price);
+      editions.forEach(function (edition) {
+        var p = parseFloat(edition.price);
+        if (!isNaN(p) && (isNaN(price) || p < price)) price = p;
+      });
+      return {
+        uid: String(raw.uid),
+        title: decodeText(raw.title),
+        price: price,
+        image: (gallery[0] && gallery[0].img) || (editions[0] && editions[0].img) || '',
+        url: String(raw.url || '').replace(/^http:/, 'https:'),
+        categories: parseList(raw.partuids).map(function (uid) { return partNames[uid] || ''; }),
+        available: editions.length
+          ? editions.some(function (edition) { return inStock(edition.quantity); })
+          : inStock(raw.quantity)
+      };
+    }
+
+    function loadProducts() {
+      if (!window.fetch) return Promise.resolve([]);
+      var all = [], names = {};
+      // Только для локального просмотра: снимок ответа Tilda (см. начало файла)
+      var dev = document.querySelector('meta[name="s1230-dev-catalog"]');
+      var devUrl = dev ? dev.getAttribute('content') : '';
+
+      function page(slice) {
+        var url = devUrl || (TILDA_STORE.api + '?storepartuid=' + TILDA_STORE.storepartuid + '&recid=' + TILDA_STORE.recid +
+          '&getparts=true&size=500&slice=' + slice + '&c=' + Date.now());
+        return fetch(url).then(function (response) { return response.json(); }).then(function (data) {
+          (data.parts || []).forEach(function (part) { names[part.uid] = part.title; });
+          all = all.concat(data.products || []);
+          return !devUrl && data.nextslice && slice < 10 ? page(data.nextslice) : null;
+        });
+      }
+
+      return page(1).then(function () {
+        return all.map(function (raw) { return normalizeProduct(raw, names); });
+      }).catch(function () { return []; });
+    }
+
+    // Абсолютное правило основной выдачи: пол + стиль, в наличии, без Garage sale
+    function isCurated(product, section, look) {
+      var c = product.categories;
+      return product.available && !isNaN(product.price) &&
+        c.indexOf(section.category) !== -1 &&
+        c.indexOf(look.category) !== -1 &&
+        c.indexOf(EXCLUDED_CATEGORY) === -1;
+    }
+
+    function formatPrice(value) {
+      return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽';
+    }
+
+    function el(tag, className, text) {
+      var node = document.createElement(tag);
+      node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    }
+
+    // Вставка: крупное фото вещи в жизни, слова продавца, цена, переход на товар
+    function renderStory(story) {
+      var li = el('li', 's1230-hh__story');
+
+      var media = el('a', 's1230-hh__story-media');
+      media.href = story.productUrl;
+      var storyTitle = titleWithoutBrand(story.title, story.brand);
+      media.setAttribute('aria-label', (story.brand ? story.brand + ' — ' : '') + storyTitle);
+      var img = el('img', 's1230-hh__story-img');
+      img.src = asset(story.image);
+      img.alt = story.imageAlt || '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      if (story.imageFocus) img.style.setProperty('--s1230-hh-story-focus', story.imageFocus);
+      media.appendChild(img);
+
+      var body = el('div', 's1230-hh__story-body');
+      if (story.brand) body.appendChild(el('span', 's1230-hh__story-brand', story.brand));
+      var title = el('h3', 's1230-hh__story-title');
+      var titleLink = el('a', 's1230-hh__story-title-link', storyTitle);
+      titleLink.href = story.productUrl;
+      title.appendChild(titleLink);
+      body.appendChild(title);
+      body.appendChild(el('p', 's1230-hh__story-quote', '«' + story.quote + '»'));
+      body.appendChild(el('span', 's1230-hh__story-price', formatPrice(story.price)));
+      var cta = el('a', 's1230-hh__story-cta', 'Смотреть вещь →');
+      cta.href = story.productUrl;
+      body.appendChild(cta);
+
+      li.appendChild(media);
+      li.appendChild(body);
+      return li;
+    }
+
+    // Подборка под hero для выбранных раздела и образа
+    function renderCatalog(section, look, animate) {
+      catalogEl.setAttribute('data-gender', section.id);
+      catalogEl.setAttribute('data-style', look.id);
+      catalogGender.textContent = section.label;
+      catalogStyle.textContent = look.label;
+      catalogAll.href = COLLECTION_URL + '?gender=' + section.id + '&style=' + look.id;
+      gridEl.innerHTML = '';
+      gridEl.style.display = '';
+
+      // Пока каталог грузится — пустые места под карточки, чтобы страница не прыгала
+      if (products === null) {
+        for (var n = 0; n < CARDS_PER_SELECTION; n++) {
+          var stub = el('li', 's1230-hh__card');
+          stub.setAttribute('aria-hidden', 'true');
+          stub.appendChild(el('span', 's1230-hh__card-media'));
+          gridEl.appendChild(stub);
+        }
+        return;
+      }
+
+      // Вещь из вставки не повторяется карточкой: её место занимает следующая из списка
+      var storyHere = STORY && STORY.section === section.id;
+      var items = products.filter(function (item) {
+        return isCurated(item, section, look) && !(storyHere && item.uid === String(STORY.productUid));
+      }).slice(0, CARDS_PER_SELECTION);
+      gridEl.style.display = items.length ? '' : 'none';
+
+      items.forEach(function (item) {
+        var li = el('li', 's1230-hh__card');
+        li.setAttribute('data-uid', item.uid);
+        var link = el('a', 's1230-hh__card-link');
+        link.href = item.url || CATALOG_URL;
+
+        var media = el('span', 's1230-hh__card-media');
+        if (item.image) {
+          var photo = el('img', 's1230-hh__card-img');
+          photo.src = item.image;
+          photo.alt = '';
+          photo.loading = 'lazy';
+          photo.decoding = 'async';
+          media.appendChild(photo);
+        }
+        link.appendChild(media);
+        link.appendChild(el('span', 's1230-hh__card-name', item.title));
+        link.appendChild(el('span', 's1230-hh__card-price', formatPrice(item.price)));
+
+        li.appendChild(link);
+        gridEl.appendChild(li);
+      });
+
+      if (storyHere) {
+        var cards = gridEl.querySelectorAll('.s1230-hh__card');
+        gridEl.insertBefore(renderStory(STORY), cards[STORY_AFTER_CARD] || null);
+      }
+
+      if (animate) {
+        gridEl.classList.remove('is-entering');
+        void gridEl.offsetWidth;
+        gridEl.classList.add('is-entering');
+      }
+    }
+
+    function findSection(id) {
+      for (var i = 0; i < CONFIG.length; i++) if (CONFIG[i].id === id) return CONFIG[i];
+      return null;
+    }
+
+    function findLook(section, id) {
+      for (var i = 0; i < section.looks.length; i++) if (section.looks[i].id === id) return section.looks[i];
+      return null;
+    }
+
+    // Единственная точка изменения состояния. Смена раздела без указания образа
+    // открывает его первый образ; неизвестный образ — тоже первый.
+    function setState(next) {
+      var section = findSection(next.gender || state.gender) || CONFIG[0];
+      var genderChanged = section.id !== state.gender;
+      var look = findLook(section, next.style || (genderChanged ? '' : state.style)) || section.looks[0];
+      if (!genderChanged && look.id === state.style) return;
+
+      var isFirst = state.gender === null;
+      state = { gender: section.id, style: look.id };
+      render(section, look, genderChanged, isFirst);
+
+      root.dispatchEvent(new CustomEvent('s1230-hh:change', { detail: { gender: state.gender, style: state.style } }));
+    }
+
+    function render(section, look, genderChanged, isFirst) {
+      if (genderChanged) {
+        sectionButtons.forEach(function (item) {
+          setPressed(item.button, item.section === section);
+        });
+        renderLooks(section, !isFirst);
+        renderLife(section);
+      }
+
+      var buttons = looksEl.querySelectorAll('.s1230-hh__state');
+      for (var i = 0; i < buttons.length; i++) {
+        setPressed(buttons[i], buttons[i].getAttribute('data-look') === look.id);
+      }
+
+      reveal(images[key(section, look)]);
+      renderCatalog(section, look, !isFirst);
+    }
+
+    // Кадры и пункты первого уровня: первый — слева от фигуры, остальные — справа
+    var first = CONFIG[0];
+    var rest = document.createElement('span');
+    rest.className = 's1230-hh__sections-rest';
+
+    CONFIG.forEach(function (section, index) {
+      var parent = index === 0 ? sectionsEl : rest;
+
+      section.looks.forEach(function (look) {
+        var el = document.createElement('div');
+        el.className = 's1230-hh__look';
+        el.setAttribute('aria-hidden', 'true');
+
+        var img = document.createElement('img');
+        img.className = 's1230-hh__img';
+        img.alt = look.alt || '';
+        img.decoding = 'async';
+        img.draggable = false;
+        img.crossOrigin = 'anonymous'; // чтобы прочитать прозрачность для тени
+        img.setAttribute('data-src', /^https?:/.test(look.image) ? look.image : IMAGE_PATH + look.image);
+        img.addEventListener('load', function () {
+          placeShadows(img, el);
+        });
+
+        el.appendChild(img);
+
+        if (section === first && look === first.looks[0]) {
+          // Стартовый кадр виден сразу, без перехода
+          load(img);
+          el.classList.add('is-active');
+          el.removeAttribute('aria-hidden');
+        }
+        stage.appendChild(el);
+        images[key(section, look)] = { el: el, img: img };
+      });
+
+      var button = makeButton('s1230-hh__section', section.label);
+      button.addEventListener('click', function () {
+        setState({ gender: section.id });
+      });
+      parent.appendChild(button);
+      sectionButtons.push({ section: section, button: button });
+    });
+
+    sectionsEl.appendChild(rest);
+
+    setState({ gender: first.id, style: first.looks[0].id });
+
+    // Программная смена состояния без перезагрузки — например, из каталога:
+    //   root.dispatchEvent(new CustomEvent('s1230-hh:set', { detail: { gender: 'men', style: 'sport' } }))
+    // После каждой смены компонент сообщает о ней событием 's1230-hh:change'.
+    root.addEventListener('s1230-hh:set', function (e) {
+      setState(e.detail || {});
+    });
+
+    // Блогеры и стилисты на главной: только showOnHome, по homeOrder, не больше двух
+    // Аналитика партнёров: если помощника нет, блок работает как обычно
+    var analytics = window.s1230PartnerAnalytics || null;
+    var stopWatching = function () {};
+
+    function mark(node, target, source, productUid) {
+      node.setAttribute('data-s1230-target', target);
+      node.setAttribute('data-s1230-source', source);
+      if (productUid) node.setAttribute('data-s1230-product', productUid);
+    }
+
+    if (analytics) analytics.attach(root.querySelector('.s1230-hh__bloggers-grid'), PLACEMENT);
+
+    function renderBloggers(bloggers) {
+      stopWatching();
+      var block = root.querySelector('.s1230-hh__bloggers');
+      var grid = root.querySelector('.s1230-hh__bloggers-grid');
+      var old = grid.querySelectorAll('.s1230-hh__person');
+      for (var i = 0; i < old.length; i++) grid.removeChild(old[i]);
+
+      var people = (bloggers || []).filter(function (b) { return b.showOnHome === true; })
+        .sort(function (a, b) { return (a.homeOrder || 0) - (b.homeOrder || 0); })
+        .slice(0, HOME_BLOGGERS_MAX);
+      block.style.display = people.length ? '' : 'none';
+
+      people.forEach(function (person) {
+        var whose = person.nameGenitive || person.name;
+        var article = el('article', 's1230-hh__person');
+        article.setAttribute('data-s1230-person', person.id);
+        article.setAttribute('data-s1230-name', person.name);
+
+        var photo = el('a', 's1230-hh__person-photo');
+        photo.href = person.catalogUrl;
+        photo.setAttribute('aria-label', 'Все вещи ' + whose);
+        mark(photo, 'catalog', 'photo');
+        var img = el('img', 's1230-hh__person-img');
+        img.src = asset(person.photo);
+        img.alt = person.name;
+        img.loading = 'lazy';
+        if (person.photoFocus) img.style.setProperty('--s1230-hh-focus', person.photoFocus);
+        photo.appendChild(img);
+        article.appendChild(photo);
+
+        var name = el('h3', 's1230-hh__person-name');
+        var nameLink = el('a', 's1230-hh__person-name-link', person.name);
+        nameLink.href = person.catalogUrl;
+        mark(nameLink, 'catalog', 'name');
+        name.appendChild(nameLink);
+        article.appendChild(name);
+        article.appendChild(el('p', 's1230-hh__person-text', person.shortDescription));
+
+        var list = el('ul', 's1230-hh__previews');
+        list.setAttribute('aria-label', 'Вещи ' + whose);
+        (person.featuredProducts || []).slice(0, 4).forEach(function (product) {
+          var li = el('li', 's1230-hh__preview');
+          var link = el('a', 's1230-hh__preview-link');
+          link.href = product.productUrl;
+          link.setAttribute('aria-label', product.title);
+          mark(link, 'product', 'preview', product.productUid);
+          var thumb = el('img', 's1230-hh__preview-img');
+          thumb.src = asset(product.image);
+          thumb.alt = '';
+          thumb.loading = 'lazy';
+          link.appendChild(thumb);
+          li.appendChild(link);
+          list.appendChild(li);
+        });
+        article.appendChild(list);
+
+        var cta = el('a', 's1230-hh__person-cta', 'Все вещи ' + whose + ' →');
+        cta.href = person.catalogUrl;
+        mark(cta, 'catalog', 'all_items');
+        article.appendChild(cta);
+        grid.appendChild(article);
+      });
+      if (analytics) stopWatching = analytics.observe(grid, PLACEMENT);
+    }
+
+    function refreshCatalog() {
+      var section = findSection(state.gender);
+      if (section) renderCatalog(section, findLook(section, state.style) || section.looks[0], false);
+    }
+
+    // Единственное место, где контент попадает в вёрстку
+    function applyContent(content) {
+      content = content || {};
+      STORY = content.featuredStory || null;
+      refreshCatalog();
+      renderBloggers(content.bloggers);
+    }
+
+    loadProducts().then(function (list) {
+      products = list;
+      refreshCatalog();
+    });
+
+    renderBloggers(null);               // до прихода данных блока нет
+    loadContent().then(applyContent);
+
+    // «Смотреть вещи →» — плавно к подборке, которая уже соответствует выбору
+    root.querySelector('.s1230-hh__to-catalog').addEventListener('click', function (e) {
+      e.preventDefault();
+      var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      catalogEl.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+    });
+
+    // Остальные кадры подгружаются после стартового, чтобы переключение было мгновенным
+    function loadRest() {
+      Object.keys(images).forEach(function (k) {
+        load(images[k].img);
+      });
+    }
+    if (document.readyState === 'complete') loadRest();
+    else window.addEventListener('load', loadRest);
+  })();
+</script>
+
+</body>
+</html>
