@@ -77,21 +77,27 @@ async function run() {
         const end = await geometry(page, '.s1230-cl__end'); const last = await page.evaluate(() => { const l = [...document.querySelectorAll('.s1230-cl__grid > li[data-uid]')].pop().getBoundingClientRect(); return l.bottom + scrollY; });
         const foot = await geometry(page, '.s1230-footer');
         check(c0, 'блок конца выдачи виден, ниже последней карточки и выше подвала', end && end.visible && end.top >= last && (!foot || foot.top >= end.bottom - 1), JSON.stringify({ end, last, foot: foot && foot.top }));
-        check(c0, `счётчик «Показано ${labelNom(exp.length)}», без пояснения про фильтры`, norm(await page.locator('.s1230-cl__end-count-main').innerText()) === 'Показано ' + labelNom(exp.length) && norm(await page.locator('.s1230-cl__end-count-note').innerText()) === '', norm(await page.locator('.s1230-cl__end-count').innerText()));
+        check(c0, `счётчик «Показано ${labelNom(exp.length)}»; подписи про фильтры нет`, norm(await page.locator('.s1230-cl__end-count').innerText()) === 'Показано ' + labelNom(exp.length) && (await page.locator('.s1230-cl__end-count-note').count()) === 0 && !/Остальные скрыты/.test(await page.locator('.s1230-cl__end').innerText()), norm(await page.locator('.s1230-cl__end-count').innerText()));
         const btn = await page.locator('.s1230-cl__end-btn'); const bg = await geometry(page, '.s1230-cl__end-btn');
         check(c0, 'кнопка «Смотреть весь каталог» → /catalogy', norm(await btn.innerText()).toLowerCase() === 'смотреть весь каталог' && (await btn.getAttribute('href')) === '/catalogy', await btn.getAttribute('href'));
         check(c0, 'кнопка не меньше 48px по высоте' + (w < 500 ? ', на телефоне во всю ширину' : ''), bg.height >= 47.5 && (w >= 500 || bg.width >= (await page.evaluate(() => document.querySelector('.s1230-cl__end').getBoundingClientRect().width)) - 1), JSON.stringify(bg));
-        const others = LOOKS[g].filter((x) => x !== s && curated(g, x).length > 0);
-        const looks = await page.evaluate(() => [...document.querySelectorAll('.s1230-cl__end-look')].map((a) => ({ t: a.textContent.trim(), h: a.getAttribute('href') })));
-        check(c0, 'другие образы: те же раздел, без текущего, только непустые, правильные ссылки', same(looks, others.map((x) => ({ t: LABEL[x], h: `/collection?gender=${g}&style=${x}` }))), JSON.stringify(looks));
-        check(c0, 'заголовок ровно «Другие образы» (без Women/Men)', norm(await page.locator('.s1230-cl__end-looks-title').innerText()).toLowerCase() === 'другие образы' && !/women|men/i.test(await page.locator('.s1230-cl__end-looks-title').innerText()), norm(await page.locator('.s1230-cl__end-looks-title').innerText()));
-        const order = await page.evaluate(() => [...document.querySelector('.s1230-cl__end').querySelectorAll(':scope > p, :scope > a, :scope > button, :scope > nav a')].map((e) => e.className.replace('s1230-cl__', '')));
-        check(c0, 'порядок: счётчик → каталог → образы → к фильтрам', order[0] === 'end-count' && order[1] === 'end-btn' && order[order.length - 1] === 'end-up' && order.slice(2, -1).every((x) => x === 'end-look'), JSON.stringify(order));
+        // навигация WOMEN / MEN + образы раздела: только непустые, активные подчёркнуты, ссылки верные
+        const gKeys = Object.keys(LOOKS).filter((gk) => LOOKS[gk].some((x) => curated(gk, x).length > 0));
+        const wantGenders = gKeys.map((gk) => { const ks = LOOKS[gk].filter((x) => curated(gk, x).length > 0); const target = ks.includes(s) ? s : ks[0]; return { t: GLABEL[gk], cur: gk === g, h: gk === g ? null : `/collection?gender=${gk}&style=${target}` }; });
+        const wantLooks = LOOKS[g].filter((x) => curated(g, x).length > 0).map((x) => ({ t: LABEL[x], cur: x === s, h: x === s ? null : `/collection?gender=${g}&style=${x}` }));
+        const nav = await page.evaluate(() => { const rd = (sel) => [...document.querySelectorAll(sel + ' > li > *')].map((e) => ({ t: e.textContent.trim(), cur: e.hasAttribute('aria-current'), h: e.getAttribute('href'), tag: e.tagName.toLowerCase(), line: getComputedStyle(e).textDecorationLine, color: getComputedStyle(e).color })); return { genders: rd('.s1230-cl__end-genders'), looks: rd('.s1230-cl__end-looks-list') }; });
+        const simple = (a) => a.map((x) => ({ t: x.t, cur: x.cur, h: x.h }));
+        check(c0, `навигация: разделы ${wantGenders.map((x) => x.t).join(' / ')}, активный — ${GLABEL[g]}, ссылки верные`, same(simple(nav.genders), wantGenders), JSON.stringify(nav.genders));
+        check(c0, `образы раздела ${GLABEL[g]}: ${wantLooks.map((x) => x.t).join(', ')}; активный — ${LABEL[s]}; пустые не показаны`, same(simple(nav.looks), wantLooks), JSON.stringify(nav.looks));
+        check(c0, 'активные раздел и образ подчёркнуты, остальные не подчёркнуты и приглушены', [...nav.genders, ...nav.looks].every((x) => x.cur ? x.line.includes('underline') && x.tag === 'span' : !x.line.includes('underline') && x.tag === 'a' && x.color !== nav.genders.find((y) => y.cur).color), JSON.stringify([...nav.genders, ...nav.looks].map((x) => [x.t, x.cur, x.line, x.color])));
+        check(c0, 'в навигации нет Garage sale и пустых подборок', !(await page.locator('.s1230-cl__end-nav').innerText()).match(/garage|men\s+evening/i), '');
+        const order = await page.evaluate(() => [...document.querySelector('.s1230-cl__end').querySelectorAll(':scope > p, :scope > a, :scope > button, :scope > nav')].map((e) => e.className.replace('s1230-cl__', '')));
+        check(c0, 'порядок: счётчик → каталог → навигация → к фильтрам', same(order, ['end-count', 'end-btn', 'end-nav', 'end-up']), JSON.stringify(order));
         { const bt = await geometry(page, '.s1230-cl__end-btn'), up = await geometry(page, '.s1230-cl__end-up'); check(c0, '«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога', up.top >= bt.bottom, JSON.stringify({ btn: bt.bottom, up: up.top })); }
-        const tap = await page.evaluate(() => [...document.querySelectorAll('.s1230-cl__end a, .s1230-cl__end button')].map((e) => Math.round(e.getBoundingClientRect().height)));
+        const tap = await page.evaluate(() => [...document.querySelectorAll('.s1230-cl__end a, .s1230-cl__end button, .s1230-cl__end [aria-current]')].map((e) => Math.round(e.getBoundingClientRect().height)));
         check(c0, 'все цели нажатия не ниже 44px', tap.every((h) => h >= 44), tap.join());
-        { const E = await geometry(page, '.s1230-cl__end'); const cn = await geometry(page, '.s1230-cl__end-count-main'), lk = await geometry(page, '.s1230-cl__end-looks-list'), up = await geometry(page, '.s1230-cl__end-up');
-          if (w >= 900) check(c0, 'на компьютере кнопка, счётчик, образы и «Вернуться» по центру блока', [bg, cn, up].every((v) => Math.abs(centerX(v) - centerX(E)) <= 2) && (!lk.visible || Math.abs(centerX(lk) - centerX(E)) <= 2), JSON.stringify({ E: centerX(E), btn: centerX(bg), cnt: centerX(cn), up: centerX(up), looks: centerX(lk) }));
+        { const E = await geometry(page, '.s1230-cl__end'); const cn = await geometry(page, '.s1230-cl__end-count'), gn = await geometry(page, '.s1230-cl__end-genders'), lk = await geometry(page, '.s1230-cl__end-looks-list'), up = await geometry(page, '.s1230-cl__end-up');
+          if (w >= 900) check(c0, 'на компьютере кнопка, счётчик, WOMEN/MEN, образы и «Вернуться» по центру блока', [bg, cn, up].every((v) => Math.abs(centerX(v) - centerX(E)) <= 2) && (!gn.visible || Math.abs(centerX(gn) - centerX(E)) <= 2) && (!lk.visible || Math.abs(centerX(lk) - centerX(E)) <= 2), JSON.stringify({ E: centerX(E), btn: centerX(bg), cnt: centerX(cn), up: centerX(up), looks: centerX(lk) }));
           else check(c0, 'на телефоне кнопка во всю ширину блока', Math.abs(bg.width - E.width) <= 1 && Math.abs(bg.left - E.left) <= 1, JSON.stringify({ btn: bg, E })); }
         const ov = await overflow(page); check(c0, 'нет горизонтального скролла', ov.d <= 0 && ov.b <= 0, JSON.stringify(ov));
         if (g === 'women' && s === 'casual' || (w === WIDTHS[0] && g === 'men' && s === 'sport')) { await page.locator('.s1230-cl__end').scrollIntoViewIfNeeded(); await page.screenshot({ path: `${OUT}/${w}-collection-${g}-${s}-end.png` }); }
@@ -101,9 +107,9 @@ async function run() {
         await page.locator('label', { has: page.locator(`input[data-filter-key="category"][value=${JSON.stringify(cat)}]`) }).first().click();
         const k = exp.filter((p) => p.cats.includes(cat)).length;
         await page.locator('[data-apply]').click(); await page.waitForFunction(() => document.querySelector('.s1230-cl__layer').hidden);
-        const txtMain = norm(await page.locator('.s1230-cl__end-count-main').innerText()), txtNote = norm(await page.locator('.s1230-cl__end-count-note').innerText());
-        const wantMain = k < exp.length ? `Найдено ${k} из ${labelGen(exp.length)}` : `Показано ${labelNom(k)}`, wantNote = k < exp.length ? 'Остальные скрыты выбранными фильтрами' : '';
-        check(c0, `с фильтром «${cat}»: «${wantMain}» и пояснение`, txtMain === wantMain && txtNote === wantNote && (await page.locator('.s1230-cl__grid > li[data-uid]').count()) === k, txtMain + ' | ' + txtNote);
+        const txtMain = norm(await page.locator('.s1230-cl__end-count').innerText()), txtNote = (await page.locator('.s1230-cl__end-count-note').count()) === 0 && !/Остальные скрыты/.test(await page.locator('.s1230-cl__end').innerText()) ? '' : 'ПОДПИСЬ ЕСТЬ';
+        const wantMain = k < exp.length ? `Найдено ${k} из ${labelGen(exp.length)}` : `Показано ${labelNom(k)}`, wantNote = '';
+        check(c0, `с фильтром «${cat}»: «${wantMain}», без лишней подписи`, txtMain === wantMain && txtNote === wantNote && (await page.locator('.s1230-cl__grid > li[data-uid]').count()) === k, txtMain + ' | ' + txtNote);
         // «Вернуться к фильтрам»
         await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(300);
         const y0 = await page.evaluate(() => scrollY);
@@ -120,6 +126,29 @@ async function run() {
       await page.goto(`${BASE}/collection/index.html?gender=men&style=evening`, { waitUntil: 'domcontentloaded' }); await page.waitForTimeout(1500);
       check(c0, 'в состоянии «Подборка не найдена» блока конца выдачи нет', !(await geometry(page, '.s1230-cl__end')).visible, ''); check(c0, 'нет ошибок JS', errs.length === 0, errs.join()); await ctx.close();
     }
+
+    // ================= COLLECTION: переключение WOMEN / MEN и образов кликами =================
+    {
+      const c0 = `${w}px collection навигация кликами`; const { ctx, page, errs } = await mk(w);
+      try {
+        const ready = async () => { await page.waitForFunction(() => document.querySelector('.s1230-cl__grid > li[data-uid]'), null, { timeout: 45000 }); await page.waitForTimeout(400); };
+        const state = async () => page.evaluate(() => ({ u: location.search, title: document.querySelector('.s1230-cl__title').innerText.replace(/\s+/g, ' ').trim().toLowerCase(), g: [...document.querySelectorAll('.s1230-cl__end-genders [aria-current]')].map((e) => e.textContent.trim()), l: [...document.querySelectorAll('.s1230-cl__end-looks-list [aria-current]')].map((e) => e.textContent.trim()) }));
+        const flow = [['women', 'casual', 'MEN', 'men', 'casual'], ['men', 'sport', 'WOMEN', 'women', 'sport'], ['men', 'casual', 'WOMEN', 'women', 'casual'], ['women', 'evening', 'MEN', 'men', 'casual']];
+        for (const [g, s, click, tg, ts] of flow) {
+          await page.goto(`${BASE}/collection/index.html?gender=${g}&style=${s}`, { waitUntil: 'domcontentloaded' }); await ready();
+          await page.locator('.s1230-cl__end-gender', { hasText: new RegExp('^' + click + '$', 'i') }).click(); await ready();
+          const st = await state(); const exp = curated(tg, ts);
+          const n = await page.locator('.s1230-cl__grid > li[data-uid]').count();
+          check(c0, `${g}/${s} → клик ${click}: открылась подборка ${tg}/${ts}${g === 'women' && s === 'evening' ? ' (у Men нет Evening → первый образ)' : ' (образ сохранён)'}`, st.u === `?gender=${tg}&style=${ts}` && st.g.join() === GLABEL[tg] && st.l.join() === LABEL[ts] && n === exp.length && st.title.includes(tg) , JSON.stringify(st) + ' cards ' + n + '/' + exp.length);
+        }
+        // клик по образу
+        await page.goto(`${BASE}/collection/index.html?gender=women&style=casual`, { waitUntil: 'domcontentloaded' }); await ready();
+        await page.locator('.s1230-cl__end-look', { hasText: /^sport style$/i }).click(); await ready();
+        const st2 = await state(); check(c0, 'women/casual → клик SPORT STYLE: открылась women/sport-style, активны WOMEN и SPORT STYLE', st2.u === '?gender=women&style=sport-style' && st2.g.join() === 'Women' && st2.l.join() === 'Sport style' && (await page.locator('.s1230-cl__grid > li[data-uid]').count()) === curated('women', 'sport-style').length, JSON.stringify(st2));
+        check(c0, 'нет ошибок JS', errs.length === 0, errs.join(' | '));
+      } catch (e) { check(c0, 'выполнение сценария', false, e.message.slice(0, 300)); }
+      await ctx.close();
+    }
     // ================= GARAGE SALE =================
     for (const g of ['all', 'women', 'men']) {
       const c0 = `${w}px garage ${g}`; const exp = garage(g === 'all' ? '' : g);
@@ -132,19 +161,19 @@ async function run() {
         check(c0, 'блок конца выдачи виден, ниже последней карточки и выше подвала', end && end.visible && end.top >= last && (!foot || foot.top >= end.bottom - 1), JSON.stringify({ end, last }));
         const parts = await page.evaluate(() => [...document.querySelector('.s1230-gs__end').querySelectorAll(':scope > p, :scope > a, :scope > button, :scope > nav')].map((e) => e.tagName.toLowerCase() + '.' + e.className.replace('s1230-gs__', '')));
         check(c0, 'счётчик, «Смотреть весь каталог», «Вернуться к фильтрам»; образов нет', same(parts, ['p.end-count', 'a.end-btn', 'button.end-up']), JSON.stringify(parts));
-        check(c0, `счётчик «Показано ${labelNom(exp.length)}» (по выбранному разделу), без пояснения про фильтры`, norm(await page.locator('.s1230-gs__end-count-main').innerText()) === 'Показано ' + labelNom(exp.length) && norm(await page.locator('.s1230-gs__end-count-note').innerText()) === '', norm(await page.locator('.s1230-gs__end-count').innerText()));
+        check(c0, `счётчик «Показано ${labelNom(exp.length)}» (по выбранному разделу), подписи про фильтры нет`, norm(await page.locator('.s1230-gs__end-count').innerText()) === 'Показано ' + labelNom(exp.length) && (await page.locator('.s1230-gs__end-count-note').count()) === 0, norm(await page.locator('.s1230-gs__end-count').innerText()));
         const btn = page.locator('.s1230-gs__end-btn'); const bg = await geometry(page, '.s1230-gs__end-btn');
         check(c0, 'кнопка → /catalogy, не ниже 48px' + (w < 500 ? ', во всю ширину' : ''), norm(await btn.innerText()).toLowerCase() === 'смотреть весь каталог' && (await btn.getAttribute('href')) === '/catalogy' && bg.height >= 47.5, JSON.stringify(bg));
-        { const bt = await geometry(page, '.s1230-gs__end-btn'), up = await geometry(page, '.s1230-gs__end-up'), cn = await geometry(page, '.s1230-gs__end-count-main'), E = await geometry(page, '.s1230-gs__end'); check(c0, '«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога', up.top >= bt.bottom, JSON.stringify({ btn: bt.bottom, up: up.top }));
+        { const bt = await geometry(page, '.s1230-gs__end-btn'), up = await geometry(page, '.s1230-gs__end-up'), cn = await geometry(page, '.s1230-gs__end-count'), E = await geometry(page, '.s1230-gs__end'); check(c0, '«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога', up.top >= bt.bottom, JSON.stringify({ btn: bt.bottom, up: up.top }));
           if (w >= 900) check(c0, 'на компьютере счётчик, кнопка и «Вернуться» по центру блока', [bt, up, cn].every((v) => Math.abs(centerX(v) - centerX(E)) <= 2), JSON.stringify({ E: centerX(E), b: centerX(bt), u: centerX(up), c: centerX(cn) }));
           else check(c0, 'на телефоне кнопка во всю ширину блока', Math.abs(bt.width - E.width) <= 1, JSON.stringify({ bt, E })); }
         { await page.evaluate(() => window.scrollTo(0, 0)); await page.locator('[data-open="filters"]').click(); await page.waitForFunction(() => !document.querySelector('.s1230-gs__layer').hidden);
           const cat = await page.evaluate(() => { const i = document.querySelector('input[data-filter-key="category"]'); return i ? i.value : null; });
           if (cat) { await page.locator('label', { has: page.locator(`input[data-filter-key="category"][value=${JSON.stringify(cat)}]`) }).first().click(); const k = exp.filter((p) => p.cats.includes(cat)).length;
             await page.locator('[data-apply]').click(); await page.waitForFunction(() => document.querySelector('.s1230-gs__layer').hidden);
-            const m = norm(await page.locator('.s1230-gs__end-count-main').innerText()), nt = norm(await page.locator('.s1230-gs__end-count-note').innerText());
-            const wm = k < exp.length ? `Найдено ${k} из ${labelGen(exp.length)}` : `Показано ${labelNom(k)}`, wn = k < exp.length ? 'Остальные скрыты выбранными фильтрами' : '';
-            check(c0, `с фильтром «${cat}»: «${wm}» и пояснение`, m === wm && nt === wn && (await page.locator('.s1230-gs__grid > li[data-uid]').count()) === k, m + ' | ' + nt);
+            const m = norm(await page.locator('.s1230-gs__end-count').innerText()), nt = (await page.locator('.s1230-gs__end-count-note').count()) === 0 && !/Остальные скрыты/.test(await page.locator('.s1230-gs__end').innerText()) ? '' : 'ПОДПИСЬ ЕСТЬ';
+            const wm = k < exp.length ? `Найдено ${k} из ${labelGen(exp.length)}` : `Показано ${labelNom(k)}`, wn = '';
+            check(c0, `с фильтром «${cat}»: «${wm}», без лишней подписи`, m === wm && nt === wn && (await page.locator('.s1230-gs__grid > li[data-uid]').count()) === k, m + ' | ' + nt);
             while (await page.locator('.s1230-gs__chip').count()) await page.locator('.s1230-gs__chip').first().click(); } }
         const ov = await overflow(page); check(c0, 'нет горизонтального скролла', ov.d <= 0 && ov.b <= 0, JSON.stringify(ov));
         if (g === 'all' || (w === WIDTHS[0] && g === 'men')) { await page.locator('.s1230-gs__end').scrollIntoViewIfNeeded(); await page.screenshot({ path: `${OUT}/${w}-garage-${g}-end.png` }); }

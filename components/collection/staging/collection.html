@@ -50,10 +50,12 @@
   на время сессии браузера и возвращается.
 
   Конец выдачи (без бесконечной прокрутки, подвал сайта достижим): после последнего ряда —
-    «Показано 78 вещей»; если фильтры скрыли часть вещей — «Найдено 21 из 78 вещей» и строка
-    «Остальные скрыты выбранными фильтрами», чтобы не казалось, что что-то ещё не загрузилось;
+    «Показано 78 вещей»; если фильтры скрыли часть вещей — «Найдено 21 из 78 вещей»
+    (так видно, что остальное не догружается, а скрыто фильтрами);
     кнопка «Смотреть весь каталог» → /catalogy;
-    «Другие образы»: ссылки на остальные образы этого раздела (только те, где есть вещи);
+    навигация WOMEN / MEN и под ней образы выбранного раздела CASUAL / EVENING / SPORT STYLE / SPORT:
+      активные раздел и образ подчёркнуты, остальные — ссылки на подборки; подборки без вещей не показываются;
+      при смене раздела остаётся тот же образ, если он есть у нового раздела, иначе открывается первый;
     «Вернуться к фильтрам ↑»: плавно поднимает к заголовку и ставит фокус на кнопку «Фильтры».
   На компьютере блок по центру, на телефоне кнопка во всю ширину. Виден, только когда в выдаче есть вещи.
 
@@ -95,7 +97,7 @@
   .s1230-cl__grid[hidden],
   .s1230-cl__note[hidden],
   .s1230-cl__end[hidden],
-  .s1230-cl__end-looks[hidden],
+  .s1230-cl__end-nav[hidden],
   .s1230-cl__layer[hidden],
   .s1230-cl__sheet[hidden],
   .s1230-cl__opt[hidden] {
@@ -462,16 +464,6 @@
     color: var(--s1230-cl-text);
   }
 
-  .s1230-cl__end-count-note {
-    display: block;
-    margin-top: 2px;
-    font-size: 13px;
-    color: var(--s1230-cl-muted);
-  }
-
-  .s1230-cl__end-count-note:empty {
-    display: none;
-  }
 
   .s1230-cl__end-btn,
   .s1230-cl__end-btn:visited {
@@ -506,59 +498,81 @@
   }
 
   /* only-collection-start */
-  .s1230-cl__end-looks {
-    margin: 28px 0 0;
+  .s1230-cl__end-nav {
+    margin: 24px 0 0;
   }
 
-  .s1230-cl__end-looks-title {
-    display: block;
-    margin: 0;
-    font-size: 11px;
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--s1230-cl-muted);
-  }
-
+  .s1230-cl__end-genders,
   .s1230-cl__end-looks-list {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0 28px;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  .s1230-cl__end-genders {
+    gap: 0 36px;
+  }
+
+  .s1230-cl__end-looks-list {
+    gap: 0 24px;
+  }
+
+  .s1230-cl__end-genders li,
   .s1230-cl__end-looks-list li {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  /* Как переключатели в hero: неактивное приглушено, активное чёрное и подчёркнуто */
+  .s1230-cl__end-gender,
   .s1230-cl__end-look {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    font-size: 13px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--s1230-cl-muted);
+    transition: color 200ms ease;
+  }
+
+  .s1230-cl__end-gender {
+    font-family: var(--s1230-cl-font-headline);
+    font-size: 20px;
     font-weight: 500;
     line-height: 1.2;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .s1230-cl__end-look {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+  }
+
+  .s1230-cl__end-gender[aria-current],
+  .s1230-cl__end-look[aria-current] {
     color: var(--s1230-cl-text);
     text-decoration: underline;
     text-decoration-thickness: 1px;
-    text-underline-offset: 6px;
-    transition: text-underline-offset 200ms ease;
+    text-underline-offset: 7px;
   }
 
-  .s1230-cl__end-look:hover {
+  a.s1230-cl__end-gender:hover,
+  a.s1230-cl__end-look:hover {
     color: var(--s1230-cl-text);
-    text-underline-offset: 9px;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: rgba(0, 0, 0, 0.35);
+    text-underline-offset: 7px;
   }
 
-  .s1230-cl__end-look:focus-visible {
+  a.s1230-cl__end-gender:focus-visible,
+  a.s1230-cl__end-look:focus-visible {
     outline: 1px solid var(--s1230-cl-text);
     outline-offset: 4px;
   }
@@ -996,8 +1010,17 @@
     }
 
     /* only-collection-start */
+    .s1230-cl__end-genders,
     .s1230-cl__end-looks-list {
       justify-content: flex-start;
+    }
+
+    .s1230-cl__end-genders {
+      gap: 0 28px;
+    }
+
+    .s1230-cl__end-looks-list {
+      gap: 0 20px;
     }
     /* only-collection-end */
 
@@ -1106,6 +1129,7 @@
     .s1230-cl__chip,
     .s1230-cl__note-link,
     .s1230-cl__end-btn,
+    .s1230-cl__end-gender,
     .s1230-cl__end-look,
     .s1230-cl__end-up,
     .s1230-cl__end-up-text,
@@ -1154,14 +1178,11 @@
 
   <!-- Конец выдачи: шаг дальше после последнего ряда. Показывает и заполняет скрипт -->
   <div class="s1230-cl__end" hidden>
-    <p class="s1230-cl__end-count" role="status" aria-live="polite">
-      <span class="s1230-cl__end-count-main"></span>
-      <span class="s1230-cl__end-count-note"></span>
-    </p>
+    <p class="s1230-cl__end-count" role="status" aria-live="polite"></p>
     <a class="s1230-cl__end-btn" href="/catalogy">Смотреть весь каталог</a>
     <!-- only-collection-start -->
-    <nav class="s1230-cl__end-looks" aria-label="Другие образы" hidden>
-      <span class="s1230-cl__end-looks-title">Другие образы</span>
+    <nav class="s1230-cl__end-nav" aria-label="Подборки" hidden>
+      <ul class="s1230-cl__end-genders"></ul>
       <ul class="s1230-cl__end-looks-list"></ul>
     </nav>
     <!-- only-collection-end -->
@@ -1669,8 +1690,7 @@
 
     // ---------- Конец выдачи ----------
     var endEl = root.querySelector('.s1230-cl__end');
-    var endCountMain = root.querySelector('.s1230-cl__end-count-main');
-    var endCountNote = root.querySelector('.s1230-cl__end-count-note');
+    var endCount = root.querySelector('.s1230-cl__end-count');
 
     // «из 78 вещей», «из 21 вещи» (после «из» — родительный падеж)
     function itemsOf(n) {
@@ -1678,20 +1698,17 @@
       return n + ' ' + ((m100 > 10 && m100 < 15) ? 'вещей' : m10 === 1 ? 'вещи' : 'вещей');
     }
 
-    // Без фильтров: «Показано 78 вещей». Фильтры скрыли часть вещей: «Найдено 21 из 78 вещей» и
-    // пояснение — чтобы покупатель не решил, что остальное ещё не загрузилось.
+    // Без фильтров: «Показано 78 вещей». Фильтры скрыли часть вещей: «Найдено 21 из 78 вещей» —
+    // покупатель видит, что остальное не догружается, а скрыто его фильтрами.
     function renderEndCount(shown) {
-      if (shown < items.length) {
-        endCountMain.textContent = 'Найдено ' + shown + ' из ' + itemsOf(items.length);
-        endCountNote.textContent = 'Остальные скрыты выбранными фильтрами';
-      } else {
-        endCountMain.textContent = 'Показано ' + itemsLabel(shown);
-        endCountNote.textContent = '';
-      }
+      endCount.textContent = shown < items.length
+        ? 'Найдено ' + shown + ' из ' + itemsOf(items.length)
+        : 'Показано ' + itemsLabel(shown);
     }
 
     // only-collection-start
-    var endLooks = root.querySelector('.s1230-cl__end-looks');
+    var endNav = root.querySelector('.s1230-cl__end-nav');
+    var endGenders = root.querySelector('.s1230-cl__end-genders');
     var endLooksList = root.querySelector('.s1230-cl__end-looks-list');
 
     // В образе есть вещи по тому же правилу, что и в самой подборке
@@ -1704,22 +1721,46 @@
       });
     }
 
+    // Пункт навигации: текущая подборка — без ссылки, с aria-current (подчёркнута), остальные — ссылки
+    function navItem(className, label, current, href) {
+      var li = document.createElement('li');
+      var node = el(current ? 'span' : 'a', className, label);
+      if (current) node.setAttribute('aria-current', 'page');
+      else node.href = href;
+      li.appendChild(node);
+      return li;
+    }
+
+    function styleKeysWithItems(genderKey) {
+      return GENDERS[genderKey].styles.filter(function (key) { return lookHasItems(GENDERS[genderKey], STYLES[key]); });
+    }
+
+    // WOMEN / MEN и образы выбранного раздела. Подборок без вещей в навигации нет.
+    // Смена раздела сохраняет образ, если он есть у нового раздела, иначе открывает его первый образ.
+    function renderEndNav() {
+      endGenders.innerHTML = '';
+      endLooksList.innerHTML = '';
+      Object.keys(GENDERS).forEach(function (genderKey) {
+        var keys = styleKeysWithItems(genderKey);
+        if (!keys.length) return;
+        var current = genderKey === state.genderKey;
+        var target = keys.indexOf(state.styleKey) !== -1 ? state.styleKey : keys[0];
+        endGenders.appendChild(navItem('s1230-cl__end-gender', GENDERS[genderKey].label, current,
+          '/collection?gender=' + genderKey + '&style=' + target));
+      });
+      var looks = styleKeysWithItems(state.genderKey);
+      looks.forEach(function (key) {
+        endLooksList.appendChild(navItem('s1230-cl__end-look', STYLES[key].label, key === state.styleKey,
+          '/collection?gender=' + state.genderKey + '&style=' + key));
+      });
+      endNav.hidden = endGenders.children.length < 2 && looks.length < 2;
+    }
+
     function renderEnd(shown) {
       endEl.hidden = !shown;
       if (!shown) return;
       renderEndCount(shown);
-
-      // Другие образы этого раздела: без текущего и без пустых — ссылка в пустоту не нужна
-      endLooksList.innerHTML = '';
-      state.gender.styles.forEach(function (key) {
-        if (key === state.styleKey || !lookHasItems(state.gender, STYLES[key])) return;
-        var li = document.createElement('li');
-        var link = el('a', 's1230-cl__end-look', STYLES[key].label);
-        link.href = '/collection?gender=' + state.genderKey + '&style=' + key;
-        li.appendChild(link);
-        endLooksList.appendChild(li);
-      });
-      endLooks.hidden = !endLooksList.children.length;
+      renderEndNav();
     }
     // only-collection-end
 

@@ -63,8 +63,8 @@ HEADER = """<!--
   Фильтры сбрасываются, пол остаётся.
 
   Конец выдачи (без бесконечной прокрутки, подвал сайта достижим): после последнего ряда —
-  «Показано 16 вещей» (по выбранному разделу); если фильтры скрыли часть — «Найдено 5 из 16 вещей» и
-  «Остальные скрыты выбранными фильтрами»; кнопка «Смотреть весь каталог» → /catalogy и
+  «Показано 16 вещей» (по выбранному разделу); если фильтры скрыли часть — «Найдено 5 из 16 вещей»;
+  кнопка «Смотреть весь каталог» → /catalogy и
   «Вернуться к фильтрам ↑» (наверх, фокус на «Фильтры»). Виден, только когда в выдаче есть вещи.
 
   Состояния:
@@ -310,13 +310,15 @@ out = out[:i] + """    // Пол сменился: пересобираем ве
 """ + out[j:]
 
 # ---------- 5. Конец выдачи: у Garage sale только каталог и возврат к фильтрам ----------
-# «Другие образы» есть только у /collection: у Garage sale нет образов. Счётчик общий.
+# Навигация по образам (WOMEN / MEN, CASUAL…) есть только у /collection. Счётчик общий.
 out, n_html = re.subn(r"    <!-- only-collection-start -->\n.*?    <!-- only-collection-end -->\n", "", out, flags=re.S)
 out, n_css = re.subn(r"  /\* only-collection-start \*/\n.*?  /\* only-collection-end \*/\n\n?", "", out, flags=re.S)
 assert n_html == 1 and n_css == 2, (n_html, n_css)
 i, j = between(out, "    // only-collection-start\n", "    // only-collection-end\n")
 out = out[:i] + "    function renderEnd(shown) {\n      endEl.hidden = !shown;\n      if (shown) renderEndCount(shown);\n    }\n" + out[j + len("    // only-collection-end\n"):]
 out = swap(out, "    var allProducts = [];    // весь каталог: по нему видно, в каких других образах есть вещи\n", "")
+out = swap(out, "  .s1230-cl__end-nav[hidden],\n", "")
+out = swap(out, "    .s1230-cl__end-gender,\n    .s1230-cl__end-look,\n", "")
 
 out = out.replace("s1230-cl", "s1230-gs")
 (ROOT / "garage-sale" / "staging" / "2-garage-sale.html").write_text(out, encoding="utf-8")
