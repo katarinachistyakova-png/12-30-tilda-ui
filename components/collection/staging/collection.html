@@ -14,24 +14,40 @@
     + раздел ровно «Женское» / «Мужское» (gender)
     + раздел ровно «Casual» / «Evening» / «Sport style» / «Sport» (style)
     + НЕТ раздела «Garage sale» (у него своя страница).
-  Порядок — как в каталоге Tilda. Показываются все вещи, без постраничности:
-  фото грузятся лениво (loading="lazy"), по мере прокрутки.
+  Показываются все вещи, без постраничности: фото грузятся лениво (loading="lazy").
 
-  Фильтры под заголовком (раздел и образ уже заданы адресом, повторно их не выбираем):
-    слева КАТЕГОРИЯ + — тип вещи, список раскрывается в потоке страницы; в нём только
-          типы, которые реально есть в этой подборке (из ответа Tilda, служебные разделы
-          из NON_GARMENT не показываются);
-    справа ЦЕНА ↑ / ЦЕНА ↓ — повторный клик возвращает порядок Tilda.
-  Дальше всё клиентски, новых запросов к Tilda при кликах нет.
-  Адрес: …&category=<тип вещи>&sort=price-asc|price-desc (необязательно; незнакомое значение игнорируется).
+  Порядок — «Сначала новые»: тем же запросом, каким штатный каталог /catalogy сортирует
+  «Порядок: сперва новые» (sort[created]=desc в запросе к Tilda Store). Проверено: порядок всех
+  вещей совпадает с порядком штатного каталога Tilda. Не по дате редактирования, не по UID.
+
+  Над выдачей одна компактная строка:   ⚙ Фильтры (2)   24 вещи          Сначала новые ⌄
+    Фильтры    — слева, с иконкой; открывают панель (на телефоне — снизу, на компьютере — справа).
+                 Внутри фильтры по группам, с мультивыбором. Выбор не применяется, пока не нажата
+                 кнопка «Показать N вещей»; закрытие панели (×, фон, Esc) выбор отменяет.
+    Порядок    — справа, вместо слова «Сортировка» стоит текущее значение и шеврон. Три варианта:
+                 Сначала новые (по умолчанию) / Сначала дешевле / Сначала дороже. Применяется сразу.
+    Число вещей — рядом с «Фильтрами»; на телефоне — второй строкой под ними.
+  Применённые фильтры показываются над выдачей: каждый снимается отдельно, есть «Сбросить всё».
+  Раздел и образ уже заданы адресом, повторно их не выбираем; сброс фильтров их не трогает.
+
+  Как добавить новый фильтр (размер, бренд, диапазон цены) — одна запись в FILTER_DEFS в скрипте:
+  ключ, заголовок, как собрать варианты из вещей, как вещь проверяется на совпадение. Внутри одного
+  фильтра — «или», между разными фильтрами — «и». Панель, счётчики, чипы над выдачей и адрес
+  подхватят его сами. Пока реализованы только категории: заглушек и неработающих пунктов нет.
+
+  Адрес: …&category=<тип вещи>&category=<ещё один>&sort=price-asc|price-desc  (всё необязательно;
+  незнакомые значения игнорируются; одиночный category старых ссылок работает как раньше).
 
   Состояния:
     загрузка          — серые места под карточки, заголовок уже виден;
     нет gender/style, незнакомое значение или пара вне 7 состояний (например, men + evening) —
                       «Подборка не найдена.» и ссылка на главную;
     вещей нет         — «Здесь пока ничего нет.» и ссылка на главную;
-    категория пуста   — «Здесь пока ничего нет.», фильтры на месте, чтобы сбросить категорию;
+    под фильтры ничего не подошло — спокойная фраза и «Сбросить фильтры»;
     Tilda не ответила — спокойная фраза и ссылка на главную. Страница не ломается никогда.
+
+  Возврат из карточки вещи: адрес хранит фильтры и сортировку, положение прокрутки запоминается
+  на время сессии браузера и возвращается.
 
   Tilda отдаёт каталог только страницам на домене сайта (12-30.ru).
   Шапка и подвал — глобальные блоки Tilda, внутри компонента их нет.
@@ -44,6 +60,7 @@
     --s1230-cl-text: #000000;
     --s1230-cl-body: #232323;
     --s1230-cl-muted: rgba(0, 0, 0, 0.58);
+    --s1230-cl-line: rgba(0, 0, 0, 0.14);
     --s1230-cl-page: #ffffff;
     --s1230-cl-font-headline: var(--t-headline-font, 'Oswald', Arial, sans-serif);
     --s1230-cl-font-text: var(--t-text-font, 'Inter', Arial, sans-serif);
@@ -65,10 +82,13 @@
 
   .s1230-cl__head[hidden],
   .s1230-cl__bar[hidden],
-  .s1230-cl__cats[hidden],
+  .s1230-cl__chips[hidden],
   .s1230-cl__empty[hidden],
   .s1230-cl__grid[hidden],
-  .s1230-cl__note[hidden] {
+  .s1230-cl__note[hidden],
+  .s1230-cl__layer[hidden],
+  .s1230-cl__sheet[hidden],
+  .s1230-cl__opt[hidden] {
     display: none;
   }
 
@@ -105,14 +125,13 @@
     text-transform: uppercase;
   }
 
-  /* Фильтры — как на Garage sale: текст без плашек, активный подчёркнут */
+  /* ---------- Строка «Фильтры · Сортировка · N вещей» ---------- */
   .s1230-cl__bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 4px 40px;
-    margin: -12px 0 28px;
+    gap: 0 32px;
+    margin: -12px 0 12px;
   }
 
   /* Кнопки Tilda не трогаем: сбрасываем всё, что могло прийти снаружи */
@@ -135,15 +154,10 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
     text-align: left;
-    color: var(--s1230-cl-muted);
+    color: var(--s1230-cl-text);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     transition: color 200ms ease;
-  }
-
-  .s1230-cl__opt:hover,
-  .s1230-cl__opt.is-active {
-    color: var(--s1230-cl-text);
   }
 
   .s1230-cl__opt.is-active {
@@ -157,38 +171,117 @@
     outline-offset: 4px;
   }
 
-  /* КАТЕГОРИЯ: слово и плюс/минус; выбранная категория подставляется в подпись */
-  .s1230-cl__opt--toggle::after {
-    content: '+';
-    margin-left: 8px;
-    font-size: 14px;
+  .s1230-cl__opt-num {
+    margin-left: 6px;
     letter-spacing: 0;
   }
 
-  .s1230-cl__opt--toggle[aria-expanded="true"]::after {
-    content: '\2212';
+  .s1230-cl__ico {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    margin-right: 10px;
   }
 
-  .s1230-cl__sort {
-    display: flex;
-    align-items: center;
-    gap: 0 24px;
+  /* Порядок — значение, а не заголовок: обычным регистром, справа, с шевроном */
+  .s1230-cl__opt--sort {
+    margin-left: auto;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    text-align: right;
   }
 
-  /* Список категорий раскрывается под строкой фильтров, ничего не перекрывает */
-  .s1230-cl__cats {
+  .s1230-cl__chev {
+    flex: 0 0 auto;
+    width: 10px;
+    height: 6px;
+    transition: transform 200ms ease;
+  }
+
+  .s1230-cl__opt--sort[aria-expanded="true"] .s1230-cl__chev {
+    transform: rotate(180deg);
+  }
+
+  .s1230-cl__count {
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: var(--s1230-cl-muted);
+  }
+
+  /* ---------- Применённые фильтры над выдачей ---------- */
+  .s1230-cl__chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 28px;
-    margin: -12px 0 28px;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 20px;
     padding: 0;
     list-style: none;
   }
 
-  .s1230-cl__cats li {
+  .s1230-cl__chips li {
+    max-width: 100%;
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  .s1230-cl__chip {
+    -webkit-appearance: none;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+    min-height: 40px;
+    margin: 0;
+    padding: 6px 12px;
+    border: 1px solid rgba(0, 0, 0, 0.24);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    font-family: var(--s1230-cl-font-text);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: left;
+    color: var(--s1230-cl-text);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: border-color 200ms ease;
+  }
+
+  .s1230-cl__chip:hover {
+    border-color: var(--s1230-cl-text);
+  }
+
+  .s1230-cl__chip:focus-visible {
+    outline: 1px solid var(--s1230-cl-text);
+    outline-offset: -3px;
+  }
+
+  .s1230-cl__chip-x {
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+  }
+
+  .s1230-cl__chips-clear {
+    padding: 0 4px;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    color: var(--s1230-cl-muted);
+  }
+
+  .s1230-cl__chips-clear:hover {
+    color: var(--s1230-cl-text);
   }
 
   .s1230-cl__empty {
@@ -197,6 +290,19 @@
     font-size: 17px;
     line-height: 1.5;
     color: var(--s1230-cl-body);
+  }
+
+  .s1230-cl__empty-text {
+    margin: 0;
+    padding: 0;
+  }
+
+  .s1230-cl__empty .s1230-cl__opt {
+    display: flex;
+    margin-top: 8px;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
   }
 
   .s1230-cl__grid {
@@ -328,6 +434,293 @@
     outline-offset: 4px;
   }
 
+  /* ---------- Панели «Фильтры» и «Сортировка» ----------
+     Телефон: нижняя панель — страница остаётся на виду, не теряется контекст;
+     кнопка применения закреплена внизу, в зоне большого пальца.
+     Компьютер: «Фильтры» — панель справа, «Сортировка» — небольшой список под кнопкой.
+     Слой лежит поверх всего сайта (fixed), закрывается ×, касанием фона и Esc. */
+  .s1230-cl__layer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2147483000;   /* выше шапки и виджетов Tilda */
+    font-family: var(--s1230-cl-font-text);
+    color: var(--s1230-cl-text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .s1230-cl__backdrop {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.32);
+    opacity: 0;
+    transition: opacity 240ms ease;
+  }
+
+  .s1230-cl__layer.is-open .s1230-cl__backdrop {
+    opacity: 1;
+  }
+
+  .s1230-cl__sheet {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    max-height: 88vh;
+    max-height: min(88dvh, 680px);
+    background: var(--s1230-cl-page);
+    transform: translateY(100%);
+    transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .s1230-cl__layer.is-open .s1230-cl__sheet {
+    transform: none;
+  }
+
+  .s1230-cl__sheet-head {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    padding: 0 4px 0 var(--s1230-cl-gutter);
+  }
+
+  .s1230-cl__sheet-title {
+    margin: 0;
+    padding: 0;
+    font-family: var(--s1230-cl-font-headline);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--s1230-cl-text);
+  }
+
+  .s1230-cl__x {
+    -webkit-appearance: none;
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--s1230-cl-text);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .s1230-cl__x:focus-visible {
+    outline: 1px solid var(--s1230-cl-text);
+    outline-offset: -6px;
+  }
+
+  .s1230-cl__x svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .s1230-cl__sheet-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 var(--s1230-cl-gutter) 8px;
+  }
+
+  .s1230-cl__group {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .s1230-cl__group + .s1230-cl__group {
+    margin-top: 20px;
+  }
+
+  .s1230-cl__group-title {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 4px 0 6px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--s1230-cl-muted);
+  }
+
+  /* Строка выбора: вся строка нажимается, не меньше 48px */
+  .s1230-cl__row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 48px;
+    margin: 0;
+    padding: 6px 0;
+    border-top: 1px solid var(--s1230-cl-line);
+    font-size: 15px;
+    line-height: 1.3;
+    color: var(--s1230-cl-body);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .s1230-cl__group-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .s1230-cl__group-list li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Настоящий input остаётся в потоке доступности, но не виден */
+  .s1230-cl__vh {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .s1230-cl__box {
+    position: relative;
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--s1230-cl-text);
+    background: var(--s1230-cl-page);
+  }
+
+  .s1230-cl__box--round {
+    border-radius: 50%;
+  }
+
+  .s1230-cl__vh:checked + .s1230-cl__box {
+    background: var(--s1230-cl-text);
+  }
+
+  .s1230-cl__vh:checked + .s1230-cl__box::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 2px;
+    width: 5px;
+    height: 10px;
+    border: solid #ffffff;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+
+  .s1230-cl__vh:checked + .s1230-cl__box--round::after {
+    left: 5px;
+    top: 5px;
+    width: 8px;
+    height: 8px;
+    border: 0;
+    border-radius: 50%;
+    background: #ffffff;
+    transform: none;
+  }
+
+  .s1230-cl__vh:focus-visible + .s1230-cl__box {
+    outline: 1px solid var(--s1230-cl-text);
+    outline-offset: 3px;
+  }
+
+  .s1230-cl__row-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .s1230-cl__row-count {
+    flex: 0 0 auto;
+    font-size: 13px;
+    color: var(--s1230-cl-muted);
+  }
+
+  .s1230-cl__sheet-foot {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px var(--s1230-cl-gutter) calc(12px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--s1230-cl-line);
+    background: var(--s1230-cl-page);
+  }
+
+  .s1230-cl__reset {
+    flex: 0 0 auto;
+    min-height: 48px;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    color: var(--s1230-cl-muted);
+  }
+
+  .s1230-cl__reset:hover {
+    color: var(--s1230-cl-text);
+  }
+
+  .s1230-cl__apply {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1 1 auto;
+    min-height: 48px;
+    margin: 0;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 0;
+    background: var(--s1230-cl-text);
+    box-shadow: none;
+    font-family: var(--s1230-cl-font-text);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ffffff;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .s1230-cl__apply:focus-visible {
+    outline: 1px solid var(--s1230-cl-text);
+    outline-offset: 3px;
+  }
+
+  .s1230-cl__apply:disabled {
+    background: rgba(0, 0, 0, 0.1);
+    color: var(--s1230-cl-muted);
+    cursor: default;
+  }
+
   /* ---------- Планшет и телефон ---------- */
   @media (max-width: 899px) {
     .s1230-cl {
@@ -349,17 +742,52 @@
     }
 
     .s1230-cl__bar {
-      gap: 0 24px;
-      margin: -8px 0 20px;
+      gap: 0 20px;
+      margin: -8px 0 8px;
     }
 
-    .s1230-cl__sort {
-      gap: 0 20px;
+    /* Телефон: «Фильтры» слева, порядок справа, число вещей — второй строкой */
+    .s1230-cl__opt--sort {
+      order: 2;
     }
 
-    .s1230-cl__cats {
-      gap: 0 20px;
-      margin: -8px 0 20px;
+    .s1230-cl__count {
+      order: 3;
+      flex: 0 0 100%;
+      margin: -6px 0 4px;
+    }
+
+    /* Чипы — одна строка со свайпом от края до края; справа затухание, если есть ещё */
+    .s1230-cl__chips {
+      flex-wrap: nowrap;
+      margin: 0 calc(var(--s1230-cl-gutter) * -1) 16px;
+      padding: 2px var(--s1230-cl-gutter);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .s1230-cl__chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .s1230-cl__chips.is-more {
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+      mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent);
+    }
+
+    .s1230-cl__chips li {
+      flex: 0 0 auto;
+      max-width: 80vw;
+    }
+
+    .s1230-cl__chip {
+      min-height: 40px;
+    }
+
+    .s1230-cl__chips-clear {
+      white-space: nowrap;
     }
 
     .s1230-cl__grid {
@@ -377,15 +805,75 @@
     }
   }
 
+  /* ---------- Компьютер: панель справа, сортировка списком под кнопкой ---------- */
+  @media (min-width: 900px) {
+    .s1230-cl__sheet--filters {
+      top: 0;
+      left: auto;
+      width: min(420px, 100%);
+      max-height: none;
+      transform: translateX(100%);
+    }
+
+    .s1230-cl__sheet--filters .s1230-cl__sheet-head {
+      min-height: 72px;
+    }
+
+    .s1230-cl__layer--sort .s1230-cl__backdrop {
+      background: transparent;
+    }
+
+    .s1230-cl__sheet--sort {
+      top: var(--s1230-cl-pop-y, 0px);
+      right: auto;
+      bottom: auto;
+      left: var(--s1230-cl-pop-x, 0px);
+      width: 264px;
+      max-height: none;
+      border: 1px solid var(--s1230-cl-line);
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+
+    .s1230-cl__layer.is-open .s1230-cl__sheet--sort {
+      opacity: 1;
+      transform: none;
+    }
+
+    .s1230-cl__sheet--sort .s1230-cl__sheet-head {
+      display: none;
+    }
+
+    .s1230-cl__sheet--sort .s1230-cl__sheet-body {
+      padding: 4px 16px;
+    }
+
+    .s1230-cl__sheet--sort li:first-child .s1230-cl__row {
+      border-top: 0;
+    }
+  }
+
   @media (max-width: 359px) {
-    .s1230-cl__bar,
-    .s1230-cl__sort,
-    .s1230-cl__cats {
-      column-gap: 16px;
+    .s1230-cl__bar {
+      column-gap: 18px;
     }
 
     .s1230-cl__opt {
       letter-spacing: 0.08em;
+    }
+
+    .s1230-cl__opt--sort {
+      font-size: 13px;
+      letter-spacing: 0;
+    }
+
+    .s1230-cl__ico {
+      margin-right: 8px;
+    }
+
+    .s1230-cl__count {
+      font-size: 12px;
     }
 
     .s1230-cl__style {
@@ -394,6 +882,15 @@
 
     .s1230-cl__grid {
       gap: 28px 10px;
+    }
+
+    .s1230-cl__sheet-foot {
+      gap: 8px;
+    }
+
+    .s1230-cl__apply {
+      padding: 0 10px;
+      letter-spacing: 0.06em;
     }
   }
 
@@ -404,7 +901,11 @@
 
     .s1230-cl__card-media,
     .s1230-cl__opt,
-    .s1230-cl__note-link {
+    .s1230-cl__chev,
+    .s1230-cl__chip,
+    .s1230-cl__note-link,
+    .s1230-cl__backdrop,
+    .s1230-cl__sheet {
       transition: none;
     }
   }
@@ -419,22 +920,64 @@
     </h1>
   </header>
 
-  <!-- Фильтры: категории добавляет скрипт по данным Tilda -->
+  <!-- Строка управления: кнопки и счётчик заполняет скрипт -->
   <div class="s1230-cl__bar" hidden>
-    <button class="s1230-cl__opt s1230-cl__opt--toggle" type="button" aria-expanded="false" aria-controls="s1230-cl-cats" data-cat-toggle hidden>Категория</button>
-    <div class="s1230-cl__sort" role="group" aria-label="Цена">
-      <button class="s1230-cl__opt" type="button" data-sort="price-asc">Цена ↑</button>
-      <button class="s1230-cl__opt" type="button" data-sort="price-desc">Цена ↓</button>
-    </div>
+    <button class="s1230-cl__opt s1230-cl__opt--filters" type="button" aria-haspopup="dialog" aria-expanded="false" data-open="filters" hidden>
+      <svg class="s1230-cl__ico" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1 4.5h14M1 11.5h14" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="10.5" cy="4.5" r="1.9" fill="#fff" stroke="currentColor" stroke-width="1.3"/><circle cx="5.5" cy="11.5" r="1.9" fill="#fff" stroke="currentColor" stroke-width="1.3"/></svg>
+      <span class="s1230-cl__opt-text">Фильтры</span><span class="s1230-cl__opt-num" hidden></span>
+    </button>
+    <p class="s1230-cl__count" role="status" aria-live="polite"></p>
+    <button class="s1230-cl__opt s1230-cl__opt--sort" type="button" aria-haspopup="dialog" aria-expanded="false" data-open="sort">
+      <span class="s1230-cl__sort-val" data-sort-value>Сначала новые</span>
+      <svg class="s1230-cl__chev" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+    </button>
   </div>
-  <ul class="s1230-cl__cats" id="s1230-cl-cats" hidden></ul>
-  <p class="s1230-cl__empty" hidden>Здесь пока ничего нет.</p>
+
+  <!-- Применённые фильтры: каждый снимается отдельно -->
+  <ul class="s1230-cl__chips" aria-label="Применённые фильтры" hidden></ul>
+
+  <div class="s1230-cl__empty" hidden>
+    <p class="s1230-cl__empty-text">Здесь пока ничего нет.</p>
+  </div>
 
   <!-- Карточки рисует скрипт из живого каталога Tilda -->
   <ul class="s1230-cl__grid" aria-label="Вещи подборки" hidden></ul>
   <div class="s1230-cl__note" hidden>
     <p class="s1230-cl__note-text"></p>
     <a class="s1230-cl__note-link" href="/">Вернуться на главную →</a>
+  </div>
+
+  <!-- Панели. Содержимое «Фильтров» собирает скрипт из FILTER_DEFS -->
+  <div class="s1230-cl__layer" hidden>
+    <div class="s1230-cl__backdrop" data-close></div>
+
+    <section class="s1230-cl__sheet s1230-cl__sheet--filters" role="dialog" aria-modal="true" aria-labelledby="s1230-cl-filters-title" data-sheet="filters" hidden>
+      <div class="s1230-cl__sheet-head">
+        <h2 class="s1230-cl__sheet-title" id="s1230-cl-filters-title">Фильтры</h2>
+        <button class="s1230-cl__x" type="button" aria-label="Закрыть без применения" data-close>
+          <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M1 1l12 12M13 1L1 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+      <div class="s1230-cl__sheet-body" data-filter-groups></div>
+      <div class="s1230-cl__sheet-foot">
+        <button class="s1230-cl__opt s1230-cl__reset" type="button" data-reset>Сбросить</button>
+        <button class="s1230-cl__apply" type="button" data-apply>Показать</button>
+      </div>
+    </section>
+
+    <section class="s1230-cl__sheet s1230-cl__sheet--sort" role="dialog" aria-modal="true" aria-labelledby="s1230-cl-sort-title" data-sheet="sort" hidden>
+      <div class="s1230-cl__sheet-head">
+        <h2 class="s1230-cl__sheet-title" id="s1230-cl-sort-title">Сортировка</h2>
+        <button class="s1230-cl__x" type="button" aria-label="Закрыть" data-close>
+          <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M1 1l12 12M13 1L1 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+      <div class="s1230-cl__sheet-body">
+        <fieldset class="s1230-cl__group" aria-labelledby="s1230-cl-sort-title">
+          <ul class="s1230-cl__group-list" data-sort-list></ul>
+        </fieldset>
+      </div>
+    </section>
   </div>
 </div>
 
@@ -448,12 +991,23 @@
     var genderEl = root.querySelector('.s1230-cl__gender');
     var styleEl = root.querySelector('.s1230-cl__style');
     var barEl = root.querySelector('.s1230-cl__bar');
-    var catsEl = root.querySelector('.s1230-cl__cats');
-    var catToggle = root.querySelector('[data-cat-toggle]');
+    var filtersBtn = root.querySelector('[data-open="filters"]');
+    var filtersNum = root.querySelector('.s1230-cl__opt-num');
+    var sortBtn = root.querySelector('[data-open="sort"]');
+    var sortValueEl = root.querySelector('[data-sort-value]');
+    var countEl = root.querySelector('.s1230-cl__count');
+    var chipsEl = root.querySelector('.s1230-cl__chips');
     var emptyEl = root.querySelector('.s1230-cl__empty');
     var gridEl = root.querySelector('.s1230-cl__grid');
     var noteEl = root.querySelector('.s1230-cl__note');
     var noteText = root.querySelector('.s1230-cl__note-text');
+    var layerEl = root.querySelector('.s1230-cl__layer');
+    var sheetFilters = root.querySelector('[data-sheet="filters"]');
+    var sheetSort = root.querySelector('[data-sheet="sort"]');
+    var groupsEl = root.querySelector('[data-filter-groups]');
+    var sortListEl = root.querySelector('[data-sort-list]');
+    var applyBtn = root.querySelector('[data-apply]');
+    var resetBtn = root.querySelector('[data-reset]');
 
     // Тот же каталог, что у главной: весь магазин 12:30, блок на странице /catalogy
     var TILDA_STORE = {
@@ -475,16 +1029,117 @@
       'sport':       { category: 'Sport',       label: 'Sport' }
     };
     var EXCLUDED = 'Garage sale';   // у него своя страница
-    // Разделы Tilda, которые не про тип вещи: в КАТЕГОРИИ их нет.
+    // Разделы Tilda, которые не про тип вещи: в фильтре «Категория» их нет.
     // «Одежда» — общий раздел-зонтик, он есть почти у каждой вещи и ничего не уточняет.
     // «Кроссовки» — уточнение к «Обуви» (у каждой такой вещи «Обувь» уже есть), отдельным пунктом не нужен.
     var NON_GARMENT = ['Garage sale', 'Женское', 'Мужское', 'Casual', 'Evening', 'Sport style', 'Sport',
       'Одежда', 'Новинки', 'Home', 'Кроссовки'];
-    var SORTS = ['price-asc', 'price-desc'];
-    var filters = { category: '', sort: '' };   // sort пустой — порядок Tilda
+
+    // Сортировка. «new» — порядок Tilda «сперва новые» (sort[created]=desc в запросе), его же
+    // сохраняют цены при равенстве. Остальные считаются на клиенте по цене.
+    var SORTS = [
+      { id: 'new',        label: 'Сначала новые' },
+      { id: 'price-asc',  label: 'Сначала дешевле' },
+      { id: 'price-desc', label: 'Сначала дороже' }
+    ];
+    var DEFAULT_SORT = 'new';
+
     var items = [];          // вещи этой подборки — единственный источник для фильтров
     var partOrder = {};      // порядок разделов как в Tilda
     var STUBS = 8;
+
+    // ---------- Фильтры: описание ----------
+    // Чтобы добавить фильтр, дописать запись сюда. Всё остальное (панель, счётчики, чипы,
+    // адрес) работает по этому списку.
+    //   key     — ключ в адресе и в выборе;
+    //   title   — заголовок группы в панели;
+    //   options — из вещей подборки собирает варианты [{ value, label }] в нужном порядке;
+    //   matches — подходит ли вещь под один выбранный вариант (внутри фильтра выбранные варианты — «или»).
+    var FILTER_DEFS = [
+      {
+        key: 'category',
+        title: 'Категория',
+        options: function (list) {
+          var seen = {}, names = [];
+          list.forEach(function (item) {
+            item.categories.forEach(function (name) {
+              if (name && !seen[name] && NON_GARMENT.indexOf(name) === -1) {
+                seen[name] = true;
+                names.push(name);
+              }
+            });
+          });
+          names.sort(function (a, b) { return (partOrder[a] || 0) - (partOrder[b] || 0); });
+          return names.map(function (name) { return { value: name, label: name }; });
+        },
+        matches: function (item, value) {
+          return item.categories.indexOf(value) !== -1;
+        }
+      }
+    ];
+
+    // ---------- Выбор ----------
+    // applied — то, что видно в выдаче и в адресе. draft — выбор в открытой панели, до «Показать».
+    var applied = emptyFilters();
+    var appliedSort = DEFAULT_SORT;
+    var draft = null;
+    var optionCache = {};    // key → варианты, считаются один раз по items
+    var countNodes = [];     // числа у вариантов в панели: { def, option, node }
+
+    function emptyFilters() {
+      var f = {};
+      FILTER_DEFS.forEach(function (def) { f[def.key] = []; });
+      return f;
+    }
+
+    function cloneFilters(f) {
+      var c = {};
+      FILTER_DEFS.forEach(function (def) { c[def.key] = (f[def.key] || []).slice(); });
+      return c;
+    }
+
+    function hasAny(f) {
+      return FILTER_DEFS.some(function (def) { return f[def.key].length > 0; });
+    }
+
+    function totalSelected(f) {
+      return FILTER_DEFS.reduce(function (sum, def) { return sum + f[def.key].length; }, 0);
+    }
+
+    function optionsOf(def) {
+      if (!optionCache[def.key]) optionCache[def.key] = def.options(items);
+      return optionCache[def.key];
+    }
+
+    // Внутри одного фильтра — «или», между фильтрами — «и». skipKey — не учитывать этот фильтр
+    // (нужно для счётчика у вариантов группы).
+    function filterItems(selection, skipKey) {
+      return items.filter(function (item) {
+        return FILTER_DEFS.every(function (def) {
+          var chosen = selection[def.key];
+          if (def.key === skipKey || !chosen.length) return true;
+          return chosen.some(function (value) { return def.matches(item, value); });
+        });
+      });
+    }
+
+    function countOption(def, option, selection) {
+      return filterItems(selection, def.key).filter(function (item) {
+        return def.matches(item, option.value);
+      }).length;
+    }
+
+    function sortItems(list, sortId) {
+      if (sortId === 'price-asc' || sortId === 'price-desc') {
+        var dir = sortId === 'price-asc' ? 1 : -1;
+        return list.map(function (item, index) { return { item: item, index: index }; })
+          .sort(function (a, b) { return (a.item.price - b.item.price) * dir || a.index - b.index; })
+          .map(function (entry) { return entry.item; });
+      }
+      return list;   // порядок Tilda: сначала новые
+    }
+
+    // ---------- Данные ----------
 
     function decodeText(text) {
       var box = document.createElement('textarea');
@@ -492,9 +1147,11 @@
       return box.value;
     }
 
-    // Tilda иногда отдаёт цену варианта с пробелом ("6 800.00"): без чистки parseFloat даст 6
+    // Tilda иногда отдаёт цену варианта с пробелом ("6 800.00"): без чистки parseFloat даст 6.
+    // Чистим любые пробелы, в том числе неразрывные ( ) и узкие ( ).
     function parsePrice(value) {
-      return parseFloat(String(value === null || value === undefined ? '' : value).replace(/\s/g, '').replace(',', '.'));
+      return parseFloat(String(value === null || value === undefined ? '' : value)
+        .replace(/[\s  ]/g, '').replace(',', '.'));
     }
 
     function parseList(json) {
@@ -528,14 +1185,15 @@
     }
 
     // Один запрос при загрузке страницы. Ошибка сети или ответа — reject:
-    // страница отличает «не загрузилось» от «пусто»
+    // страница отличает «не загрузилось» от «пусто».
+    // sort[created]=desc — «сперва новые», тот же параметр отправляет штатный каталог /catalogy.
     function loadProducts() {
       if (!window.fetch) return Promise.reject(new Error('no fetch'));
       var all = [], names = {};
 
       function pageUrl(slice) {
         return TILDA_STORE.api + '?storepartuid=' + TILDA_STORE.storepartuid + '&recid=' + TILDA_STORE.recid +
-          '&getparts=true&size=500&slice=' + slice + '&c=' + Date.now();
+          '&getparts=true&size=500&slice=' + slice + '&sort%5Bcreated%5D=desc&c=' + Date.now();
       }
       function hasMore(data, slice) { return data.nextslice && slice < 10; }
 
@@ -559,8 +1217,19 @@
       });
     }
 
+    // 6800 → «6 800 ₽»; с копейками — «1 234,50 ₽» (цену не округляем)
     function formatPrice(value) {
-      return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+      var n = Math.round(value * 100) / 100;
+      var parts = (n % 1 === 0 ? String(n) : n.toFixed(2).replace('.', ',')).split(',');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      return parts.join(',') + ' ₽';
+    }
+
+    // 1 вещь, 2–4 вещи, 5–20 вещей, 21 вещь…
+    function itemsLabel(n) {
+      var m10 = n % 10, m100 = n % 100;
+      var form = (m100 > 10 && m100 < 15) ? 'вещей' : m10 === 1 ? 'вещь' : (m10 > 1 && m10 < 5) ? 'вещи' : 'вещей';
+      return n + ' ' + form;
     }
 
     function el(tag, className, text) {
@@ -588,7 +1257,7 @@
       gridEl.innerHTML = '';
       gridEl.hidden = true;
       barEl.hidden = true;
-      catsEl.hidden = true;
+      chipsEl.hidden = true;
       emptyEl.hidden = true;
       noteText.textContent = text;
       noteEl.hidden = false;
@@ -604,87 +1273,65 @@
       }
     }
 
-    // ---------- Фильтры и сортировка: только по уже загруженным items ----------
-
-    function visibleItems() {
-      var list = items.filter(function (item) {
-        return !filters.category || item.categories.indexOf(filters.category) !== -1;
-      });
-      if (!filters.sort) return list;   // порядок Tilda
-      var dir = filters.sort === 'price-asc' ? 1 : -1;
-      return list.map(function (item, index) { return { item: item, index: index }; })
-        .sort(function (a, b) { return (a.item.price - b.item.price) * dir || a.index - b.index; })
-        .map(function (entry) { return entry.item; });
-    }
-
-    // Типы вещей — разделы, которые реально есть у вещей этой подборки, в порядке Tilda
-    function garmentCategories() {
-      var seen = {}, list = [];
-      items.forEach(function (item) {
-        item.categories.forEach(function (name) {
-          if (name && !seen[name] && NON_GARMENT.indexOf(name) === -1) {
-            seen[name] = true;
-            list.push(name);
-          }
-        });
-      });
-      return list.sort(function (a, b) { return (partOrder[a] || 0) - (partOrder[b] || 0); });
-    }
-
-    function renderCategoryList() {
-      catsEl.innerHTML = '';
-      var names = garmentCategories();
-      catToggle.hidden = !names.length;
-      if (!names.length) return;
-      [''].concat(names).forEach(function (name) {
-        var li = document.createElement('li');
-        var button = el('button', 's1230-cl__opt', name || 'Все категории');
-        button.type = 'button';
-        button.setAttribute('data-category', name);
-        li.appendChild(button);
-        catsEl.appendChild(li);
-      });
-    }
-
-    function syncControls() {
-      [].forEach.call(barEl.querySelectorAll('[data-sort]'), function (button) {
-        var on = button.getAttribute('data-sort') === filters.sort;
-        button.classList.toggle('is-active', on);
-        button.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      [].forEach.call(catsEl.querySelectorAll('[data-category]'), function (button) {
-        var on = button.getAttribute('data-category') === filters.category;
-        button.classList.toggle('is-active', on);
-        button.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      catToggle.textContent = filters.category || 'Категория';
-      catToggle.classList.toggle('is-active', !!filters.category);
-    }
-
-    // ---------- Адрес: gender и style заданы, category и sort необязательны ----------
+    // ---------- Адрес: gender и style заданы, остальное необязательно ----------
+    // Чужие параметры (utm и т. п.) не трогаем. Незнакомые значения игнорируем.
 
     function readFilters() {
       try {
         var params = new URLSearchParams(window.location.search);
         var sort = params.get('sort');
-        var category = params.get('category');
-        if (SORTS.indexOf(sort) !== -1) filters.sort = sort;
-        if (category && garmentCategories().indexOf(category) !== -1) filters.category = category;
+        if (SORTS.some(function (s) { return s.id === sort; })) appliedSort = sort;
+        FILTER_DEFS.forEach(function (def) {
+          var known = optionsOf(def).map(function (option) { return option.value; });
+          // повторяющийся параметр; одиночный category старых ссылок — тот же случай
+          var picked = params.getAll(def.key).filter(function (value, i, all) {
+            return known.indexOf(value) !== -1 && all.indexOf(value) === i;
+          });
+          applied[def.key] = known.filter(function (value) { return picked.indexOf(value) !== -1; });
+        });
       } catch (e) {}
     }
 
     function writeUrl() {
       try {
         var params = new URLSearchParams(window.location.search);
-        ['category', 'sort'].forEach(function (key) { params.delete(key); });
-        if (filters.category) params.set('category', filters.category);
-        if (filters.sort) params.set('sort', filters.sort);
+        params.delete('sort');
+        FILTER_DEFS.forEach(function (def) { params.delete(def.key); });
+        FILTER_DEFS.forEach(function (def) {
+          applied[def.key].forEach(function (value) { params.append(def.key, value); });
+        });
+        if (appliedSort !== DEFAULT_SORT) params.set('sort', appliedSort);
         var query = params.toString();
         history.replaceState(null, '', window.location.pathname + (query ? '?' + query : '') + window.location.hash);
       } catch (e) {}
     }
 
+    // ---------- Возврат из карточки вещи ----------
+    // Адрес уже хранит фильтры и сортировку. Положение прокрутки запоминаем при уходе
+    // и возвращаем, если страницу открыли кнопкой «назад».
+
+    function scrollKey() {
+      return 's1230-cl-scroll:' + window.location.pathname + window.location.search;
+    }
+
+    function rememberScroll() {
+      try { sessionStorage.setItem(scrollKey(), String(Math.round(window.pageYOffset || 0))); } catch (e) {}
+    }
+
+    function restoreScroll() {
+      try {
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        if (!nav || nav.type !== 'back_forward') return;
+        var y = parseFloat(sessionStorage.getItem(scrollKey()));
+        if (!isNaN(y) && y > 0) window.scrollTo(0, y);
+      } catch (e) {}
+    }
+
     // ---------- Вывод ----------
+
+    function visibleItems() {
+      return sortItems(filterItems(applied), appliedSort);
+    }
 
     function render() {
       var list = visibleItems();
@@ -692,6 +1339,16 @@
       gridEl.classList.remove('is-entering');
       gridEl.hidden = !list.length;
       emptyEl.hidden = !!list.length;
+      emptyEl.querySelector('.s1230-cl__empty-text').textContent =
+        hasAny(applied) ? 'Под эти фильтры ничего не нашлось.' : 'Здесь пока ничего нет.';
+      var clear = emptyEl.querySelector('[data-clear-all]');
+      if (clear) clear.parentNode.removeChild(clear);
+      if (!list.length && hasAny(applied)) {
+        var again = el('button', 's1230-cl__opt', 'Сбросить фильтры');
+        again.type = 'button';
+        again.setAttribute('data-clear-all', '');
+        emptyEl.appendChild(again);
+      }
 
       list.forEach(function (item) {
         var li = el('li', 's1230-cl__card');
@@ -719,37 +1376,324 @@
         void gridEl.offsetWidth;
         gridEl.classList.add('is-entering');
       }
-      syncControls();
+      renderBar(list.length);
+      renderChips();
     }
 
-    function setCatsOpen(open) {
-      catsEl.hidden = !open;
-      catToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    function renderBar(count) {
+      countEl.textContent = itemsLabel(count);
+      var chosen = totalSelected(applied);
+      filtersNum.hidden = !chosen;
+      filtersNum.textContent = chosen ? '(' + chosen + ')' : '';
+      var sortLabel = SORTS.filter(function (sort) { return sort.id === appliedSort; })[0].label;
+      sortValueEl.textContent = sortLabel;
+      sortBtn.setAttribute('aria-label', 'Сортировка: ' + sortLabel);
     }
 
-    barEl.addEventListener('click', function (event) {
-      var button = event.target.closest ? event.target.closest('button') : null;
-      if (!button || !barEl.contains(button)) return;
-      if (button.hasAttribute('data-cat-toggle')) {
-        setCatsOpen(catsEl.hidden);
+    function crossIcon() {
+      var ns = 'http://www.w3.org/2000/svg';
+      var svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('viewBox', '0 0 10 10');
+      svg.setAttribute('class', 's1230-cl__chip-x');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('focusable', 'false');
+      var path = document.createElementNS(ns, 'path');
+      path.setAttribute('d', 'M1 1l8 8M9 1L1 9');
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', 'currentColor');
+      path.setAttribute('stroke-width', '1.3');
+      svg.appendChild(path);
+      return svg;
+    }
+
+    function renderChips() {
+      chipsEl.innerHTML = '';
+      FILTER_DEFS.forEach(function (def) {
+        optionsOf(def).forEach(function (option) {
+          if (applied[def.key].indexOf(option.value) === -1) return;
+          var li = document.createElement('li');
+          var chip = el('button', 's1230-cl__chip');
+          chip.type = 'button';
+          chip.setAttribute('data-chip-key', def.key);
+          chip.setAttribute('data-chip-value', option.value);
+          chip.setAttribute('aria-label', 'Убрать фильтр: ' + option.label);
+          chip.appendChild(el('span', 's1230-cl__chip-text', option.label));
+          chip.appendChild(crossIcon());
+          li.appendChild(chip);
+          chipsEl.appendChild(li);
+        });
+      });
+      if (totalSelected(applied) > 1) {
+        var first = document.createElement('li');
+        var clear = el('button', 's1230-cl__opt s1230-cl__chips-clear', 'Сбросить всё');
+        clear.type = 'button';
+        clear.setAttribute('data-clear-all', '');
+        first.appendChild(clear);
+        chipsEl.insertBefore(first, chipsEl.firstChild);
+      }
+      chipsEl.hidden = !hasAny(applied);
+      chipsEl.scrollLeft = 0;
+      updateChipsFade();
+    }
+
+    // На телефоне чипы идут одной строкой со свайпом, чтобы не сдвигать вещи вниз.
+    // Край следующего чипа и затухание справа подсказывают, что строка листается.
+    function updateChipsFade() {
+      var more = chipsEl.scrollWidth - chipsEl.clientWidth - chipsEl.scrollLeft > 2;
+      chipsEl.classList.toggle('is-more', more);
+    }
+
+    // ---------- Панель «Фильтры» ----------
+
+    function renderGroups() {
+      groupsEl.innerHTML = '';
+      countNodes = [];
+      FILTER_DEFS.forEach(function (def) {
+        var options = optionsOf(def);
+        if (options.length < 2) return;   // выбирать не из чего — группу не показываем
+        var group = el('fieldset', 's1230-cl__group');
+        group.appendChild(el('legend', 's1230-cl__group-title', def.title));
+        var list = el('ul', 's1230-cl__group-list');
+        options.forEach(function (option) {
+          var li = document.createElement('li');
+          var row = el('label', 's1230-cl__row');
+          var input = el('input', 's1230-cl__vh');
+          input.type = 'checkbox';
+          input.setAttribute('data-filter-key', def.key);
+          input.value = option.value;
+          row.appendChild(input);
+          row.appendChild(el('span', 's1230-cl__box'));
+          row.appendChild(el('span', 's1230-cl__row-text', option.label));
+          var count = el('span', 's1230-cl__row-count', '');
+          countNodes.push({ def: def, option: option, node: count });
+          row.appendChild(count);
+          li.appendChild(row);
+          list.appendChild(li);
+        });
+        group.appendChild(list);
+        groupsEl.appendChild(group);
+      });
+    }
+
+    // Галочки, числа у вариантов и текст кнопки — из текущего черновика
+    function syncDraft() {
+      [].forEach.call(groupsEl.querySelectorAll('input[data-filter-key]'), function (input) {
+        input.checked = draft[input.getAttribute('data-filter-key')].indexOf(input.value) !== -1;
+      });
+      countNodes.forEach(function (entry) {
+        entry.node.textContent = countOption(entry.def, entry.option, draft);
+      });
+      var n = filterItems(draft).length;
+      applyBtn.textContent = n ? 'Показать ' + itemsLabel(n) : 'Ничего не нашлось';
+      applyBtn.disabled = !n;
+      resetBtn.hidden = !hasAny(draft);
+    }
+
+    function renderSortList() {
+      sortListEl.innerHTML = '';
+      SORTS.forEach(function (sort) {
+        var li = document.createElement('li');
+        var row = el('label', 's1230-cl__row');
+        var input = el('input', 's1230-cl__vh');
+        input.type = 'radio';
+        input.name = 's1230-cl-sort';
+        input.value = sort.id;
+        input.checked = sort.id === appliedSort;
+        row.appendChild(input);
+        row.appendChild(el('span', 's1230-cl__box s1230-cl__box--round'));
+        row.appendChild(el('span', 's1230-cl__row-text', sort.label));
+        li.appendChild(row);
+        sortListEl.appendChild(li);
+      });
+    }
+
+    // ---------- Открытие и закрытие ----------
+    var openKind = '';
+    var lastTrigger = null;
+    var savedScroll = null;
+    var inertNodes = [];
+    var wide = window.matchMedia ? window.matchMedia('(min-width: 900px)') : { matches: false };
+
+    function lockScroll() {
+      var html = document.documentElement, body = document.body;
+      var gap = window.innerWidth - html.clientWidth;
+      savedScroll = {
+        htmlOverflow: html.style.overflow, bodyOverflow: body.style.overflow, htmlPad: html.style.paddingRight
+      };
+      html.style.overflow = 'hidden';
+      body.style.overflow = 'hidden';
+      if (gap > 0) html.style.paddingRight = gap + 'px';   // без прыжка страницы при исчезновении полосы
+    }
+
+    function unlockScroll() {
+      if (!savedScroll) return;
+      var html = document.documentElement, body = document.body;
+      html.style.overflow = savedScroll.htmlOverflow;
+      body.style.overflow = savedScroll.bodyOverflow;
+      html.style.paddingRight = savedScroll.htmlPad;
+      savedScroll = null;
+    }
+
+    // Пока панель открыта, остальная страница не фокусируется и не читается экранным диктором
+    function setBackgroundInert(on) {
+      if (!on) {
+        inertNodes.forEach(function (node) { node.inert = false; node.removeAttribute('aria-hidden'); });
+        inertNodes = [];
         return;
       }
-      if (button.hasAttribute('data-sort')) {
-        var sort = button.getAttribute('data-sort');
-        filters.sort = filters.sort === sort ? '' : sort;   // повторный клик снимает цену
+      [headEl, barEl, chipsEl, emptyEl, gridEl, noteEl].forEach(function (node) {
+        if (!node) return;
+        node.inert = true;
+        node.setAttribute('aria-hidden', 'true');
+        inertNodes.push(node);
+      });
+    }
+
+    function focusables(sheet) {
+      return [].filter.call(sheet.querySelectorAll('button, input, a[href]'), function (node) {
+        return !node.disabled && !node.hidden && node.offsetParent !== null;
+      });
+    }
+
+    function placeSortPopover() {
+      if (!wide.matches) return;
+      var rect = sortBtn.getBoundingClientRect();
+      layerEl.style.setProperty('--s1230-cl-pop-x', Math.max(8, Math.min(rect.right - 264, window.innerWidth - 272)) + 'px');
+      layerEl.style.setProperty('--s1230-cl-pop-y', (rect.bottom + 4) + 'px');
+    }
+
+    function openSheet(kind, trigger) {
+      if (openKind) closeSheet(false);
+      openKind = kind;
+      lastTrigger = trigger;
+      if (kind === 'filters') {
+        draft = cloneFilters(applied);
+        renderGroups();
+        syncDraft();
+      } else {
+        renderSortList();
       }
+      sheetFilters.hidden = kind !== 'filters';
+      sheetSort.hidden = kind !== 'sort';
+      layerEl.classList.toggle('s1230-cl__layer--sort', kind === 'sort');
+      layerEl.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      lockScroll();
+      setBackgroundInert(true);
+      placeSortPopover();
+      void layerEl.offsetWidth;
+      layerEl.classList.add('is-open');
+      var sheet = kind === 'filters' ? sheetFilters : sheetSort;
+      var first = kind === 'sort' ? sheet.querySelector('input:checked') : sheet.querySelector('input, button');
+      (first || focusables(sheet)[0] || sheet).focus();
+    }
+
+    function closeSheet(restoreFocus) {
+      if (!openKind) return;
+      layerEl.classList.remove('is-open');
+      layerEl.hidden = true;
+      sheetFilters.hidden = true;
+      sheetSort.hidden = true;
+      [filtersBtn, sortBtn].forEach(function (btn) { btn.setAttribute('aria-expanded', 'false'); });
+      setBackgroundInert(false);
+      unlockScroll();
+      draft = null;
+      openKind = '';
+      if (restoreFocus !== false && lastTrigger && lastTrigger.focus) lastTrigger.focus();
+    }
+
+    function applyDraft() {
+      if (!draft || !filterItems(draft).length) return;
+      applied = cloneFilters(draft);
+      closeSheet(true);
       writeUrl();
       render();
+    }
+
+    // ---------- События ----------
+
+    barEl.addEventListener('click', function (event) {
+      var button = event.target.closest ? event.target.closest('[data-open]') : null;
+      if (button && barEl.contains(button)) openSheet(button.getAttribute('data-open'), button);
     });
 
-    catsEl.addEventListener('click', function (event) {
-      var button = event.target.closest ? event.target.closest('button') : null;
-      if (!button || !catsEl.contains(button)) return;
-      filters.category = button.getAttribute('data-category');
-      setCatsOpen(false);
-      writeUrl();
-      render();
+    layerEl.addEventListener('click', function (event) {
+      var target = event.target;
+      if (target.closest && target.closest('[data-close]')) { closeSheet(true); return; }
+      if (target.closest && target.closest('[data-reset]')) {
+        draft = emptyFilters();
+        syncDraft();
+        return;
+      }
+      if (target.closest && target.closest('[data-apply]')) applyDraft();
     });
+
+    layerEl.addEventListener('change', function (event) {
+      var input = event.target;
+      if (input.name === 's1230-cl-sort') {
+        appliedSort = input.value;   // сортировка применяется сразу
+        closeSheet(true);
+        writeUrl();
+        render();
+        return;
+      }
+      var key = input.getAttribute('data-filter-key');
+      if (!key || !draft) return;
+      var chosen = draft[key].filter(function (value) { return value !== input.value; });
+      if (input.checked) chosen.push(input.value);
+      draft[key] = optionsOf(FILTER_DEFS.filter(function (def) { return def.key === key; })[0])
+        .map(function (option) { return option.value; })
+        .filter(function (value) { return chosen.indexOf(value) !== -1; });
+      syncDraft();
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (!openKind) return;
+      var sheet = openKind === 'filters' ? sheetFilters : sheetSort;
+      if (event.key === 'Escape' || event.key === 'Esc') {
+        event.preventDefault();
+        closeSheet(true);
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      var nodes = focusables(sheet);
+      if (!nodes.length) return;
+      var first = nodes[0], last = nodes[nodes.length - 1];
+      if (!sheet.contains(document.activeElement)) { event.preventDefault(); first.focus(); }
+      else if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
+
+    window.addEventListener('resize', function () {
+      if (openKind === 'sort') placeSortPopover();
+      updateChipsFade();
+    });
+    chipsEl.addEventListener('scroll', updateChipsFade);
+
+    // Чипы над выдачей и «Сбросить всё» — вне панели
+    root.addEventListener('click', function (event) {
+      var target = event.target;
+      if (!target.closest) return;
+      var chip = target.closest('[data-chip-key]');
+      if (chip && chipsEl.contains(chip)) {
+        var key = chip.getAttribute('data-chip-key'), value = chip.getAttribute('data-chip-value');
+        applied[key] = applied[key].filter(function (v) { return v !== value; });
+        writeUrl();
+        render();
+        return;
+      }
+      var clear = target.closest('[data-clear-all]');
+      if (clear && root.contains(clear) && !layerEl.contains(clear)) {
+        applied = emptyFilters();   // gender и style — в адресе, сброс их не трогает
+        writeUrl();
+        render();
+        return;
+      }
+      var card = target.closest('.s1230-cl__card-link');
+      if (card && gridEl.contains(card)) rememberScroll();
+    });
+
+    window.addEventListener('pagehide', rememberScroll);
 
     var state = readState();
     if (!state) {
@@ -775,10 +1719,16 @@
         showNote('Здесь пока ничего нет.');
         return;
       }
-      renderCategoryList();
       readFilters();
-      barEl.hidden = false;
+      // Одна вещь — сортировать и фильтровать нечего; один тип вещи — выбирать не из чего
+      var canFilter = FILTER_DEFS.some(function (def) { return optionsOf(def).length > 1; });
+      filtersBtn.hidden = !canFilter;
+      sortBtn.hidden = items.length < 2;
+      if (!canFilter) applied = emptyFilters();
+      if (items.length < 2) appliedSort = DEFAULT_SORT;
+      barEl.hidden = !canFilter && items.length < 2;
       render();
+      restoreScroll();
     }).catch(function () {
       showNote('Вещи не загрузились. Обновите страницу.');
     });

@@ -1643,6 +1643,13 @@
       return box.value;
     }
 
+    // Tilda иногда отдаёт цену варианта с пробелом ("6 800.00"): без чистки parseFloat даст 6.
+    // Чистим любые пробелы, в том числе неразрывные и узкие. Тот же разбор, что на /collection.
+    function parsePrice(value) {
+      return parseFloat(String(value === null || value === undefined ? '' : value)
+        .replace(/[\s\u00a0\u202f]/g, '').replace(',', '.'));
+    }
+
     function parseList(json) {
       try { return JSON.parse(json || '[]') || []; } catch (e) { return []; }
     }
@@ -1655,9 +1662,9 @@
     function normalizeProduct(raw, partNames) {
       var editions = raw.editions || [];
       var gallery = parseList(raw.gallery);
-      var price = parseFloat(raw.price);
+      var price = parsePrice(raw.price);
       editions.forEach(function (edition) {
-        var p = parseFloat(edition.price);
+        var p = parsePrice(edition.price);
         if (!isNaN(p) && (isNaN(price) || p < price)) price = p;
       });
       return {
@@ -1673,20 +1680,28 @@
       };
     }
 
+    // sort[created]=desc — «сперва новые»: тот же параметр отправляет штатный каталог /catalogy.
+    // Первые 8 подходящих вещей — это 8 последних добавленных на сайт.
+    function pageUrl(slice) {
+      return TILDA_STORE.api + '?storepartuid=' + TILDA_STORE.storepartuid + '&recid=' + TILDA_STORE.recid +
+        '&getparts=true&size=500&slice=' + slice + '&sort%5Bcreated%5D=desc&c=' + Date.now();
+    }
+
     function loadProducts() {
       if (!window.fetch) return Promise.resolve([]);
       var all = [], names = {};
-      // Только для локального просмотра: снимок ответа Tilda (см. начало файла)
+      // Только для локального просмотра: адрес из meta — живой каталог через локальный сервер
+      // (/tilda-api/…) или снимок ответа Tilda (см. начало файла). На сайте meta нет.
       var dev = document.querySelector('meta[name="s1230-dev-catalog"]');
       var devUrl = dev ? dev.getAttribute('content') : '';
+      var devLive = devUrl.indexOf('/tilda-api/') === 0;
 
       function page(slice) {
-        var url = devUrl || (TILDA_STORE.api + '?storepartuid=' + TILDA_STORE.storepartuid + '&recid=' + TILDA_STORE.recid +
-          '&getparts=true&size=500&slice=' + slice + '&c=' + Date.now());
+        var url = !devUrl ? pageUrl(slice) : devLive ? devUrl + '?' + pageUrl(slice).split('?')[1] : devUrl;
         return fetch(url).then(function (response) { return response.json(); }).then(function (data) {
           (data.parts || []).forEach(function (part) { names[part.uid] = part.title; });
           all = all.concat(data.products || []);
-          return !devUrl && data.nextslice && slice < 10 ? page(data.nextslice) : null;
+          return (!devUrl || devLive) && data.nextslice && slice < 10 ? page(data.nextslice) : null;
         });
       }
 
@@ -1704,8 +1719,12 @@
         c.indexOf(EXCLUDED_CATEGORY) === -1;
     }
 
+    // 6800 → «6 800 ₽»; с копейками — «1 234,50 ₽» (цену не округляем)
     function formatPrice(value) {
-      return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽';
+      var n = Math.round(value * 100) / 100;
+      var parts = (n % 1 === 0 ? String(n) : n.toFixed(2).replace('.', ',')).split(',');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+      return parts.join(',') + '\u00a0₽';
     }
 
     function el(tag, className, text) {
