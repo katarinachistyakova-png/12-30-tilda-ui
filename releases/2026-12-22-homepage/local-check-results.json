@@ -1,0 +1,722 @@
+[
+ {
+  "ctx": "1440px главная",
+  "name": "заголовок «СВОБОДА МЕНЯТЬСЯ» на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная",
+  "name": "в тексте страницы нет запрещённых слов («Люди 12:30»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "8 последних вещей: состав и порядок «новые → старые» (8)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "цены карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "«Смотреть все →» ведёт на нужную подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/casual",
+  "name": "заголовок подборки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "8 последних вещей: состав и порядок «новые → старые» (8)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "цены карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "«Смотреть все →» ведёт на нужную подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/evening",
+  "name": "заголовок подборки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "8 последних вещей: состав и порядок «новые → старые» (8)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "цены карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "«Смотреть все →» ведёт на нужную подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport-style",
+  "name": "заголовок подборки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "8 последних вещей: состав и порядок «новые → старые» (4)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "цены карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "«Смотреть все →» ведёт на нужную подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px women/sport",
+  "name": "заголовок подборки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "8 последних вещей: состав и порядок «новые → старые» (8)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "цены карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "«Смотреть все →» ведёт на нужную подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/casual",
+  "name": "заголовок подборки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "8 последних вещей: состав и порядок «новые → старые» (8)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "цены карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "«Смотреть все →» ведёт на нужную подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport-style",
+  "name": "заголовок подборки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "8 последних вещей: состав и порядок «новые → старые» (3)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "цены карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "«Смотреть все →» ведёт на нужную подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px men/sport",
+  "name": "заголовок подборки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная",
+  "name": "блок блогеров скрыт, вставки с историей нет (данных нет)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px главная",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная",
+  "name": "заголовок «СВОБОДА МЕНЯТЬСЯ» на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная",
+  "name": "в тексте страницы нет запрещённых слов («Люди 12:30»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "8 последних вещей: состав и порядок «новые → старые» (8)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "цены карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "«Смотреть все →» ведёт на нужную подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/casual",
+  "name": "заголовок подборки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "8 последних вещей: состав и порядок «новые → старые» (8)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "цены карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "«Смотреть все →» ведёт на нужную подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/evening",
+  "name": "заголовок подборки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "8 последних вещей: состав и порядок «новые → старые» (8)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "цены карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "«Смотреть все →» ведёт на нужную подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport-style",
+  "name": "заголовок подборки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "8 последних вещей: состав и порядок «новые → старые» (4)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "цены карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "«Смотреть все →» ведёт на нужную подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px women/sport",
+  "name": "заголовок подборки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "8 последних вещей: состав и порядок «новые → старые» (8)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "цены карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "«Смотреть все →» ведёт на нужную подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/casual",
+  "name": "заголовок подборки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "8 последних вещей: состав и порядок «новые → старые» (8)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "цены карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "«Смотреть все →» ведёт на нужную подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport-style",
+  "name": "заголовок подборки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "8 последних вещей: состав и порядок «новые → старые» (3)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "цены карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "«Смотреть все →» ведёт на нужную подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px men/sport",
+  "name": "заголовок подборки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная",
+  "name": "блок блогеров скрыт, вставки с историей нет (данных нет)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px главная",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная",
+  "name": "заголовок «СВОБОДА МЕНЯТЬСЯ» на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная",
+  "name": "в тексте страницы нет запрещённых слов («Люди 12:30»)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "8 последних вещей: состав и порядок «новые → старые» (8)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "цены карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "«Смотреть все →» ведёт на нужную подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/casual",
+  "name": "заголовок подборки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "8 последних вещей: состав и порядок «новые → старые» (8)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "цены карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "«Смотреть все →» ведёт на нужную подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/evening",
+  "name": "заголовок подборки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "8 последних вещей: состав и порядок «новые → старые» (8)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "цены карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "«Смотреть все →» ведёт на нужную подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport-style",
+  "name": "заголовок подборки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "8 последних вещей: состав и порядок «новые → старые» (4)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "цены карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "«Смотреть все →» ведёт на нужную подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px women/sport",
+  "name": "заголовок подборки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "8 последних вещей: состав и порядок «новые → старые» (8)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "цены карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "«Смотреть все →» ведёт на нужную подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/casual",
+  "name": "заголовок подборки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "8 последних вещей: состав и порядок «новые → старые» (8)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "цены карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "«Смотреть все →» ведёт на нужную подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport-style",
+  "name": "заголовок подборки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "8 последних вещей: состав и порядок «новые → старые» (3)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "цены карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "нет «N ₽» с 1–2 цифрами",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "«Смотреть все →» ведёт на нужную подборку",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px men/sport",
+  "name": "заголовок подборки",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная",
+  "name": "блок блогеров скрыт, вставки с историей нет (данных нет)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px главная",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ }
+]
