@@ -1,0 +1,4922 @@
+[
+ {
+  "ctx": "1440px collection women/casual",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual",
+  "name": "в панели есть размеры (13), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер XS",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер XS",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер XS",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер XS",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер XS",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер XS",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер XS",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер XS",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер XS",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер XS",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер S",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер S",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер S",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер S",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер S",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер S",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер S",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер S",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер S",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер S",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер M",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер M",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер M",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер M",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер M",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер M",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер M",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер M",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер M",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер M",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер L",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер L",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер L",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер L",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер L",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер L",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер L",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер L",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер L",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер L",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер XL",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер XL",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер XL",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер XL",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер XL",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер XL",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер XL",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер XL",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер XL",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual размер XL",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/casual",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening",
+  "name": "в панели есть размеры (6), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер XS",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер XS",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер XS",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер XS",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер XS",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер XS",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер XS",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер XS",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер XS",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер XS",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер S",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер S",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер S",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер S",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер S",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер S",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер S",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер S",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер S",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер S",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер M",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер M",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер M",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер M",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер M",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер M",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер M",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер M",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер M",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening размер M",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/evening",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style",
+  "name": "в панели есть размеры (8), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер XS",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер XS",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер XS",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер XS",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер XS",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер XS",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер XS",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер XS",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер XS",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер XS",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер S",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер S",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер S",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер S",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер S",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер S",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер S",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер S",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер S",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер S",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер L",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер L",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер L",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер L",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер L",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер L",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер L",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер L",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер L",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style размер L",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport-style",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport",
+  "name": "в панели есть размеры (2), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport размер XS",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport размер XS",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport размер XS",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport размер XS",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport размер XS",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport размер XS",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport размер XS",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport размер XS",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport размер XS",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport размер XS",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection women/sport",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual",
+  "name": "в панели есть размеры (8), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер S",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер S",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер S",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер S",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер S",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер S",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер S",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер S",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер S",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер S",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер M",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер M",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер M",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер M",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер M",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер M",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер M",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер M",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер M",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер M",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер L",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер L",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер L",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер L",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер L",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер L",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер L",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер L",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер L",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер L",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер XL",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер XL",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер XL",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер XL",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер XL",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер XL",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер XL",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер XL",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер XL",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual размер XL",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/casual",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style",
+  "name": "в панели есть размеры (7), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер XS",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер XS",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер XS",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер XS",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер XS",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер XS",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер XS",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер XS",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер XS",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер XS",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер S",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер S",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер S",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер S",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер S",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер S",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер S",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер S",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер S",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер S",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер M",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер M",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер M",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер M",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер M",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер M",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер M",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер M",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер M",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер M",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер XL",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер XL",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер XL",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер XL",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер XL",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер XL",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер XL",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер XL",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер XL",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер XL",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер 3XL",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер 3XL",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер 3XL",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер 3XL",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер 3XL",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер 3XL",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер 3XL",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер 3XL",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер 3XL",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style размер 3XL",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport-style",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport",
+  "name": "в панели есть размеры (3), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport размер M",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport размер M",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport размер M",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport размер M",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport размер M",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport размер M",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport размер M",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport размер M",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport размер M",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport размер M",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px collection men/sport",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all",
+  "name": "в панели есть размеры (8), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер XS",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер XS",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер XS",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер XS",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер XS",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер XS",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер XS",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер XS",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер XS",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер XS",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер S",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер S",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер S",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер S",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер S",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер S",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер S",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер S",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер S",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер S",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер M",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер M",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер M",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер M",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер M",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер M",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер M",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер M",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер M",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер M",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер L",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер L",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер L",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер L",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер L",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер L",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер L",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер L",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер L",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер L",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер XXL",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер XXL",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер XXL",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер XXL",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер XXL",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер XXL",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер XXL",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер XXL",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер XXL",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all размер XXL",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage all",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women",
+  "name": "в панели есть размеры (7), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер XS",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер XS",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер XS",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер XS",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер XS",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер XS",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер XS",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер XS",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер XS",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер XS",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер S",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер S",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер S",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер S",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер S",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер S",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер S",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер S",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер S",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер S",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер M",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер M",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер M",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер M",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер M",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер M",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер M",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер M",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер M",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер M",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер L",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер L",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер L",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер L",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер L",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер L",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер L",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер L",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер L",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women размер L",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage women",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men",
+  "name": "в панели есть размеры (3), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер M",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер M",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер M",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер M",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер M",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер M",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер M",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер M",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер M",
+  "name": "размер + категория «Аксессуары»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер M",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер L",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер L",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер L",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер L",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер L",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер L",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер L",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер L",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер L",
+  "name": "размер + категория «Аксессуары»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер L",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер XXL",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер XXL",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер XXL",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер XXL",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер XXL",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер XXL",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер XXL",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер XXL",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер XXL",
+  "name": "размер + категория «Аксессуары»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men размер XXL",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "1440px garage men",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual",
+  "name": "в панели есть размеры (13), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual размер XS",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual размер XS",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual размер XS",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual размер XS",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual размер XS",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual размер XS",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual размер XS",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual размер XS",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual размер XS",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual размер XS",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual размер S",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual размер S",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual размер S",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual размер S",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual размер S",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual размер S",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual размер S",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual размер S",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual размер S",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual размер S",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/casual",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening",
+  "name": "в панели есть размеры (6), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening размер XS",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening размер XS",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening размер XS",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening размер XS",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening размер XS",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening размер XS",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening размер XS",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening размер XS",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening размер XS",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening размер XS",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening размер S",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening размер S",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening размер S",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening размер S",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening размер S",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening размер S",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening размер S",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening размер S",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening размер S",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening размер S",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/evening",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style",
+  "name": "в панели есть размеры (8), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style размер XS",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style размер XS",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style размер XS",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style размер XS",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style размер XS",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style размер XS",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style размер XS",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style размер XS",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style размер XS",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style размер XS",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style размер S",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style размер S",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style размер S",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style размер S",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style размер S",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style размер S",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style размер S",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style размер S",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style размер S",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style размер S",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport-style",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport",
+  "name": "в панели есть размеры (2), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport размер XS",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport размер XS",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport размер XS",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport размер XS",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport размер XS",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport размер XS",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport размер XS",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport размер XS",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport размер XS",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport размер XS",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection women/sport",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual",
+  "name": "в панели есть размеры (8), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual размер S",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual размер S",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual размер S",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual размер S",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual размер S",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual размер S",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual размер S",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual размер S",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual размер S",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual размер S",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual размер M",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual размер M",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual размер M",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual размер M",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual размер M",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual размер M",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual размер M",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual размер M",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual размер M",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual размер M",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/casual",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style",
+  "name": "в панели есть размеры (7), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style размер XS",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style размер XS",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style размер XS",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style размер XS",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style размер XS",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style размер XS",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style размер XS",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style размер XS",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style размер XS",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style размер XS",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style размер S",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style размер S",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style размер S",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style размер S",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style размер S",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style размер S",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style размер S",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style размер S",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style размер S",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style размер S",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport-style",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport",
+  "name": "в панели есть размеры (3), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport размер M",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport размер M",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport размер M",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport размер M",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport размер M",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport размер M",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport размер M",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport размер M",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport размер M",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport размер M",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px collection men/sport",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all",
+  "name": "в панели есть размеры (8), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all размер XS",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all размер XS",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all размер XS",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all размер XS",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all размер XS",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all размер XS",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all размер XS",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all размер XS",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all размер XS",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all размер XS",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all размер S",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all размер S",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all размер S",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all размер S",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all размер S",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all размер S",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all размер S",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all размер S",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all размер S",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all размер S",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage all",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women",
+  "name": "в панели есть размеры (7), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women размер XS",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women размер XS",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women размер XS",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women размер XS",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women размер XS",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women размер XS",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women размер XS",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women размер XS",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women размер XS",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women размер XS",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women размер S",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women размер S",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women размер S",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women размер S",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women размер S",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women размер S",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women размер S",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women размер S",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women размер S",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women размер S",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage women",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men",
+  "name": "в панели есть размеры (3), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men размер M",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men размер M",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men размер M",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men размер M",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men размер M",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men размер M",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men размер M",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men размер M",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men размер M",
+  "name": "размер + категория «Аксессуары»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men размер M",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men размер L",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men размер L",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men размер L",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men размер L",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men размер L",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men размер L",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men размер L",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men размер L",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men размер L",
+  "name": "размер + категория «Аксессуары»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men размер L",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "390px garage men",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual",
+  "name": "в панели есть размеры (13), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual размер XS",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual размер XS",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual размер XS",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual размер XS",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual размер XS",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual размер XS",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual размер XS",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual размер XS",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual размер XS",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual размер XS",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual размер S",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual размер S",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual размер S",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual размер S",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual размер S",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual размер S",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual размер S",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual размер S",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual размер S",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual размер S",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/casual",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening",
+  "name": "в панели есть размеры (6), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening размер XS",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening размер XS",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening размер XS",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening размер XS",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening размер XS",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening размер XS",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening размер XS",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening размер XS",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening размер XS",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening размер XS",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening размер S",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening размер S",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening размер S",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening размер S",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening размер S",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening размер S",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening размер S",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening размер S",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening размер S",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening размер S",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/evening",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style",
+  "name": "в панели есть размеры (8), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style размер XS",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style размер XS",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style размер XS",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style размер XS",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style размер XS",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style размер XS",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style размер XS",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style размер XS",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style размер XS",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style размер XS",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style размер S",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style размер S",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style размер S",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style размер S",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style размер S",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style размер S",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style размер S",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style размер S",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style размер S",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style размер S",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport-style",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport",
+  "name": "в панели есть размеры (2), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport размер XS",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport размер XS",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport размер XS",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport размер XS",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport размер XS",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport размер XS",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport размер XS",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport размер XS",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport размер XS",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport размер XS",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection women/sport",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual",
+  "name": "в панели есть размеры (8), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual размер S",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual размер S",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual размер S",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual размер S",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual размер S",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual размер S",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual размер S",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual размер S",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual размер S",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual размер S",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual размер M",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual размер M",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual размер M",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual размер M",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual размер M",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual размер M",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual размер M",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual размер M",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual размер M",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual размер M",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/casual",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style",
+  "name": "в панели есть размеры (7), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style размер XS",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style размер XS",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style размер XS",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style размер XS",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style размер XS",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style размер XS",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style размер XS",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style размер XS",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style размер XS",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style размер XS",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style размер S",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style размер S",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style размер S",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style размер S",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style размер S",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style размер S",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style размер S",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style размер S",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style размер S",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style размер S",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport-style",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport",
+  "name": "в панели есть размеры (3), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport размер M",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport размер M",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport размер M",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport размер M",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport размер M",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport размер M",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport размер M",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport размер M",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport размер M",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport размер M",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px collection men/sport",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all",
+  "name": "в панели есть размеры (8), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all размер XS",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all размер XS",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all размер XS",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all размер XS",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all размер XS",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all размер XS",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all размер XS",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all размер XS",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all размер XS",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all размер XS",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all размер S",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all размер S",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all размер S",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all размер S",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all размер S",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all размер S",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all размер S",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all размер S",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all размер S",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all размер S",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage all",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women",
+  "name": "в панели есть размеры (7), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women размер XS",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women размер XS",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women размер XS",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women размер XS",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women размер XS",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women размер XS",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women размер XS",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women размер XS",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women размер XS",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women размер XS",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women размер S",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women размер S",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women размер S",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women размер S",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women размер S",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women размер S",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women размер S",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women размер S",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women размер S",
+  "name": "размер + категория «Обувь»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women размер S",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage women",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men",
+  "name": "без выбора размера все вещи подборки на месте",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men",
+  "name": "в панели есть размеры (3), у плитки есть значение",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men размер M",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men размер M",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men размер M",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men размер M",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men размер M",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men размер M",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men размер M",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men размер M",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men размер M",
+  "name": "размер + категория «Аксессуары»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men размер M",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men размер L",
+  "name": "в выдаче только вещи, у которых сырое значение допускает размер",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men размер L",
+  "name": "все вещи с чистым значением в выдаче",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men размер L",
+  "name": "число в кнопке = числу карточек",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men размер L",
+  "name": "нет вещей без размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men размер L",
+  "name": "порядок «новые → старые» сохранён",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men размер L",
+  "name": "на карточках подпись размера",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men размер L",
+  "name": "адрес хранит size",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men размер L",
+  "name": "после перезагрузки тот же выбор и выдача",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men размер L",
+  "name": "размер + категория «Аксессуары»: пустое пересечение — кнопка «Ничего не нашлось»",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men размер L",
+  "name": "после снятия фильтров вернулись все вещи",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men",
+  "name": "нет горизонтального скролла",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "ctx": "320px garage men",
+  "name": "нет ошибок JS",
+  "ok": true,
+  "detail": ""
+ }
+]
