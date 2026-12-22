@@ -50,11 +50,12 @@
   на время сессии браузера и возвращается.
 
   Конец выдачи (без бесконечной прокрутки, подвал сайта достижим): после последнего ряда —
-    «Показано N вещей» (при фильтрах «Показано 21 из 78»);
+    «Показано 78 вещей»; если фильтры скрыли часть вещей — «Найдено 21 из 78 вещей» и строка
+    «Остальные скрыты выбранными фильтрами», чтобы не казалось, что что-то ещё не загрузилось;
     кнопка «Смотреть весь каталог» → /catalogy;
-    «Другие образы · Women»: ссылки на остальные образы этого раздела (только те, где есть вещи);
+    «Другие образы»: ссылки на остальные образы этого раздела (только те, где есть вещи);
     «Вернуться к фильтрам ↑»: плавно поднимает к заголовку и ставит фокус на кнопку «Фильтры».
-  Блок виден, только когда в выдаче есть вещи.
+  На компьютере блок по центру, на телефоне кнопка во всю ширину. Виден, только когда в выдаче есть вещи.
 
   Tilda отдаёт каталог только страницам на домене сайта (12-30.ru).
   Шапка и подвал — глобальные блоки Tilda, внутри компонента их нет.
@@ -450,17 +451,27 @@
     margin: 64px 0 0;
     padding: 40px 0 0;
     border-top: 1px solid var(--s1230-cl-line);
+    text-align: center;
   }
 
-  /* only-collection-start */
   .s1230-cl__end-count {
     margin: 0 0 20px;
     padding: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--s1230-cl-text);
+  }
+
+  .s1230-cl__end-count-note {
+    display: block;
+    margin-top: 2px;
     font-size: 13px;
-    line-height: 1.2;
     color: var(--s1230-cl-muted);
   }
-  /* only-collection-end */
+
+  .s1230-cl__end-count-note:empty {
+    display: none;
+  }
 
   .s1230-cl__end-btn,
   .s1230-cl__end-btn:visited {
@@ -513,6 +524,7 @@
   .s1230-cl__end-looks-list {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 0 28px;
     margin: 0;
     padding: 0;
@@ -561,7 +573,7 @@
     max-width: 100%;
     gap: 8px;
     min-height: 44px;
-    margin: 16px 0 0;
+    margin: 16px auto 0;
     padding: 0;
     border: 0;
     border-radius: 0;
@@ -974,12 +986,23 @@
     .s1230-cl__end {
       margin-top: 48px;
       padding-top: 32px;
+      text-align: left;
     }
 
     .s1230-cl__end-btn {
       display: flex;
       width: 100%;
       padding: 0 16px;
+    }
+
+    /* only-collection-start */
+    .s1230-cl__end-looks-list {
+      justify-content: flex-start;
+    }
+    /* only-collection-end */
+
+    .s1230-cl__end-up {
+      margin-left: 0;
     }
   }
 
@@ -1131,13 +1154,14 @@
 
   <!-- Конец выдачи: шаг дальше после последнего ряда. Показывает и заполняет скрипт -->
   <div class="s1230-cl__end" hidden>
-    <!-- only-collection-start -->
-    <p class="s1230-cl__end-count" role="status" aria-live="polite"></p>
-    <!-- only-collection-end -->
+    <p class="s1230-cl__end-count" role="status" aria-live="polite">
+      <span class="s1230-cl__end-count-main"></span>
+      <span class="s1230-cl__end-count-note"></span>
+    </p>
     <a class="s1230-cl__end-btn" href="/catalogy">Смотреть весь каталог</a>
     <!-- only-collection-start -->
     <nav class="s1230-cl__end-looks" aria-label="Другие образы" hidden>
-      <span class="s1230-cl__end-looks-title"></span>
+      <span class="s1230-cl__end-looks-title">Другие образы</span>
       <ul class="s1230-cl__end-looks-list"></ul>
     </nav>
     <!-- only-collection-end -->
@@ -1645,17 +1669,30 @@
 
     // ---------- Конец выдачи ----------
     var endEl = root.querySelector('.s1230-cl__end');
-    // only-collection-start
-    var endCount = root.querySelector('.s1230-cl__end-count');
-    var endLooks = root.querySelector('.s1230-cl__end-looks');
-    var endLooksTitle = root.querySelector('.s1230-cl__end-looks-title');
-    var endLooksList = root.querySelector('.s1230-cl__end-looks-list');
+    var endCountMain = root.querySelector('.s1230-cl__end-count-main');
+    var endCountNote = root.querySelector('.s1230-cl__end-count-note');
 
-    // «из 78 вещей», «из 21 вещи»
+    // «из 78 вещей», «из 21 вещи» (после «из» — родительный падеж)
     function itemsOf(n) {
       var m10 = n % 10, m100 = n % 100;
       return n + ' ' + ((m100 > 10 && m100 < 15) ? 'вещей' : m10 === 1 ? 'вещи' : 'вещей');
     }
+
+    // Без фильтров: «Показано 78 вещей». Фильтры скрыли часть вещей: «Найдено 21 из 78 вещей» и
+    // пояснение — чтобы покупатель не решил, что остальное ещё не загрузилось.
+    function renderEndCount(shown) {
+      if (shown < items.length) {
+        endCountMain.textContent = 'Найдено ' + shown + ' из ' + itemsOf(items.length);
+        endCountNote.textContent = 'Остальные скрыты выбранными фильтрами';
+      } else {
+        endCountMain.textContent = 'Показано ' + itemsLabel(shown);
+        endCountNote.textContent = '';
+      }
+    }
+
+    // only-collection-start
+    var endLooks = root.querySelector('.s1230-cl__end-looks');
+    var endLooksList = root.querySelector('.s1230-cl__end-looks-list');
 
     // В образе есть вещи по тому же правилу, что и в самой подборке
     function lookHasItems(genderCfg, styleCfg) {
@@ -1670,9 +1707,7 @@
     function renderEnd(shown) {
       endEl.hidden = !shown;
       if (!shown) return;
-      endCount.textContent = shown === items.length
-        ? 'Показано ' + itemsLabel(shown)
-        : 'Показано ' + shown + ' из ' + itemsOf(items.length);
+      renderEndCount(shown);
 
       // Другие образы этого раздела: без текущего и без пустых — ссылка в пустоту не нужна
       endLooksList.innerHTML = '';
@@ -1685,7 +1720,6 @@
         endLooksList.appendChild(li);
       });
       endLooks.hidden = !endLooksList.children.length;
-      endLooksTitle.textContent = 'Другие образы · ' + state.gender.label;
     }
     // only-collection-end
 

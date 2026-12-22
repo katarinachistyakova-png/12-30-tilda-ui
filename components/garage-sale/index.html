@@ -29,8 +29,9 @@
   Фильтры сбрасываются, пол остаётся.
 
   Конец выдачи (без бесконечной прокрутки, подвал сайта достижим): после последнего ряда —
-  кнопка «Смотреть весь каталог» → /catalogy и «Вернуться к фильтрам ↑» (наверх, фокус на «Фильтры»).
-  Виден, только когда в выдаче есть вещи.
+  «Показано 16 вещей» (по выбранному разделу); если фильтры скрыли часть — «Найдено 5 из 16 вещей» и
+  «Остальные скрыты выбранными фильтрами»; кнопка «Смотреть весь каталог» → /catalogy и
+  «Вернуться к фильтрам ↑» (наверх, фокус на «Фильтры»). Виден, только когда в выдаче есть вещи.
 
   Состояния:
     загрузка — серые места под карточки, страница не прыгает;
@@ -486,6 +487,26 @@
     margin: 64px 0 0;
     padding: 40px 0 0;
     border-top: 1px solid var(--s1230-gs-line);
+    text-align: center;
+  }
+
+  .s1230-gs__end-count {
+    margin: 0 0 20px;
+    padding: 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--s1230-gs-text);
+  }
+
+  .s1230-gs__end-count-note {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--s1230-gs-muted);
+  }
+
+  .s1230-gs__end-count-note:empty {
+    display: none;
   }
 
   .s1230-gs__end-btn,
@@ -529,7 +550,7 @@
     max-width: 100%;
     gap: 8px;
     min-height: 44px;
-    margin: 16px 0 0;
+    margin: 16px auto 0;
     padding: 0;
     border: 0;
     border-radius: 0;
@@ -950,12 +971,17 @@
     .s1230-gs__end {
       margin-top: 48px;
       padding-top: 32px;
+      text-align: left;
     }
 
     .s1230-gs__end-btn {
       display: flex;
       width: 100%;
       padding: 0 16px;
+    }
+
+      .s1230-gs__end-up {
+      margin-left: 0;
     }
   }
 
@@ -1115,6 +1141,10 @@
 
   <!-- Конец выдачи: шаг дальше после последнего ряда. Показывает и заполняет скрипт -->
   <div class="s1230-gs__end" hidden>
+    <p class="s1230-gs__end-count" role="status" aria-live="polite">
+      <span class="s1230-gs__end-count-main"></span>
+      <span class="s1230-gs__end-count-note"></span>
+    </p>
     <a class="s1230-gs__end-btn" href="/catalogy">Смотреть весь каталог</a>
     <button class="s1230-gs__end-up" type="button" data-to-filters><span class="s1230-gs__end-up-text">Вернуться к фильтрам</span><span aria-hidden="true">↑</span></button>
   </div>
@@ -1614,8 +1644,30 @@
 
     // ---------- Конец выдачи ----------
     var endEl = root.querySelector('.s1230-gs__end');
+    var endCountMain = root.querySelector('.s1230-gs__end-count-main');
+    var endCountNote = root.querySelector('.s1230-gs__end-count-note');
+
+    // «из 78 вещей», «из 21 вещи» (после «из» — родительный падеж)
+    function itemsOf(n) {
+      var m10 = n % 10, m100 = n % 100;
+      return n + ' ' + ((m100 > 10 && m100 < 15) ? 'вещей' : m10 === 1 ? 'вещи' : 'вещей');
+    }
+
+    // Без фильтров: «Показано 78 вещей». Фильтры скрыли часть вещей: «Найдено 21 из 78 вещей» и
+    // пояснение — чтобы покупатель не решил, что остальное ещё не загрузилось.
+    function renderEndCount(shown) {
+      if (shown < items.length) {
+        endCountMain.textContent = 'Найдено ' + shown + ' из ' + itemsOf(items.length);
+        endCountNote.textContent = 'Остальные скрыты выбранными фильтрами';
+      } else {
+        endCountMain.textContent = 'Показано ' + itemsLabel(shown);
+        endCountNote.textContent = '';
+      }
+    }
+
     function renderEnd(shown) {
       endEl.hidden = !shown;
+      if (shown) renderEndCount(shown);
     }
 
     // «Вернуться к фильтрам»: наверх, к заголовку и строке управления; фокус — на кнопку «Фильтры»

@@ -63,8 +63,9 @@ HEADER = """<!--
   Фильтры сбрасываются, пол остаётся.
 
   Конец выдачи (без бесконечной прокрутки, подвал сайта достижим): после последнего ряда —
-  кнопка «Смотреть весь каталог» → /catalogy и «Вернуться к фильтрам ↑» (наверх, фокус на «Фильтры»).
-  Виден, только когда в выдаче есть вещи.
+  «Показано 16 вещей» (по выбранному разделу); если фильтры скрыли часть — «Найдено 5 из 16 вещей» и
+  «Остальные скрыты выбранными фильтрами»; кнопка «Смотреть весь каталог» → /catalogy и
+  «Вернуться к фильтрам ↑» (наверх, фокус на «Фильтры»). Виден, только когда в выдаче есть вещи.
 
   Состояния:
     загрузка — серые места под карточки, страница не прыгает;
@@ -309,12 +310,12 @@ out = out[:i] + """    // Пол сменился: пересобираем ве
 """ + out[j:]
 
 # ---------- 5. Конец выдачи: у Garage sale только каталог и возврат к фильтрам ----------
-# Счётчик и «другие образы» есть только у /collection: у Garage sale нет образов.
+# «Другие образы» есть только у /collection: у Garage sale нет образов. Счётчик общий.
 out, n_html = re.subn(r"    <!-- only-collection-start -->\n.*?    <!-- only-collection-end -->\n", "", out, flags=re.S)
 out, n_css = re.subn(r"  /\* only-collection-start \*/\n.*?  /\* only-collection-end \*/\n\n?", "", out, flags=re.S)
-assert n_html == 2 and n_css == 2, (n_html, n_css)
+assert n_html == 1 and n_css == 2, (n_html, n_css)
 i, j = between(out, "    // only-collection-start\n", "    // only-collection-end\n")
-out = out[:i] + "    function renderEnd(shown) {\n      endEl.hidden = !shown;\n    }\n" + out[j + len("    // only-collection-end\n"):]
+out = out[:i] + "    function renderEnd(shown) {\n      endEl.hidden = !shown;\n      if (shown) renderEndCount(shown);\n    }\n" + out[j + len("    // only-collection-end\n"):]
 out = swap(out, "    var allProducts = [];    // весь каталог: по нему видно, в каких других образах есть вещи\n", "")
 
 out = out.replace("s1230-cl", "s1230-gs")

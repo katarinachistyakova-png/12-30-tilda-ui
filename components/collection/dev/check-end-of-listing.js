@@ -19,6 +19,12 @@ const LABEL = { casual: 'Casual', evening: 'Evening', 'sport-style': 'Sport styl
 const CAT = { casual: 'Casual', evening: 'Evening', 'sport-style': 'Sport style', sport: 'Sport' };
 const GCAT = { women: 'Женское', men: 'Мужское' };
 const GLABEL = { women: 'Women', men: 'Men' };
+const PR = new Intl.PluralRules('ru');
+const noun = (n) => ({ one: 'вещь', few: 'вещи', many: 'вещей', other: 'вещи' })[PR.select(n)];
+const nounGen = (n) => ({ one: 'вещи', few: 'вещей', many: 'вещей', other: 'вещи' })[PR.select(n)];
+const labelNom = (n) => n + ' ' + noun(n);       // «21 вещь»
+const labelGen = (n) => n + ' ' + nounGen(n);    // «из 21 вещи»
+const centerX = (g) => g.left + g.width / 2;
 const itemsLabel = (n) => { const a = n % 10, b = n % 100; return n + ' ' + ((b > 10 && b < 15) ? 'вещей' : a === 1 ? 'вещь' : (a > 1 && a < 5) ? 'вещи' : 'вещей'); };
 const itemsOf = (n) => { const a = n % 10, b = n % 100; return n + ' ' + ((b > 10 && b < 15) ? 'вещей' : a === 1 ? 'вещи' : 'вещей'); };
 
@@ -71,29 +77,33 @@ async function run() {
         const end = await geometry(page, '.s1230-cl__end'); const last = await page.evaluate(() => { const l = [...document.querySelectorAll('.s1230-cl__grid > li[data-uid]')].pop().getBoundingClientRect(); return l.bottom + scrollY; });
         const foot = await geometry(page, '.s1230-footer');
         check(c0, 'блок конца выдачи виден, ниже последней карточки и выше подвала', end && end.visible && end.top >= last && (!foot || foot.top >= end.bottom - 1), JSON.stringify({ end, last, foot: foot && foot.top }));
-        check(c0, `счётчик «Показано ${itemsLabel(exp.length)}»`, norm(await page.locator('.s1230-cl__end-count').innerText()) === 'Показано ' + itemsLabel(exp.length), norm(await page.locator('.s1230-cl__end-count').innerText()));
+        check(c0, `счётчик «Показано ${labelNom(exp.length)}», без пояснения про фильтры`, norm(await page.locator('.s1230-cl__end-count-main').innerText()) === 'Показано ' + labelNom(exp.length) && norm(await page.locator('.s1230-cl__end-count-note').innerText()) === '', norm(await page.locator('.s1230-cl__end-count').innerText()));
         const btn = await page.locator('.s1230-cl__end-btn'); const bg = await geometry(page, '.s1230-cl__end-btn');
         check(c0, 'кнопка «Смотреть весь каталог» → /catalogy', norm(await btn.innerText()).toLowerCase() === 'смотреть весь каталог' && (await btn.getAttribute('href')) === '/catalogy', await btn.getAttribute('href'));
         check(c0, 'кнопка не меньше 48px по высоте' + (w < 500 ? ', на телефоне во всю ширину' : ''), bg.height >= 47.5 && (w >= 500 || bg.width >= (await page.evaluate(() => document.querySelector('.s1230-cl__end').getBoundingClientRect().width)) - 1), JSON.stringify(bg));
         const others = LOOKS[g].filter((x) => x !== s && curated(g, x).length > 0);
         const looks = await page.evaluate(() => [...document.querySelectorAll('.s1230-cl__end-look')].map((a) => ({ t: a.textContent.trim(), h: a.getAttribute('href') })));
         check(c0, 'другие образы: те же раздел, без текущего, только непустые, правильные ссылки', same(looks, others.map((x) => ({ t: LABEL[x], h: `/collection?gender=${g}&style=${x}` }))), JSON.stringify(looks));
-        check(c0, `заголовок «Другие образы · ${GLABEL[g]}»`, norm(await page.locator('.s1230-cl__end-looks-title').innerText()).toLowerCase() === `другие образы · ${GLABEL[g]}`.toLowerCase(), norm(await page.locator('.s1230-cl__end-looks-title').innerText()));
-        const order = await page.evaluate(() => [...document.querySelector('.s1230-cl__end').querySelectorAll('p, a, button')].map((e) => e.className.replace('s1230-cl__', '')));
+        check(c0, 'заголовок ровно «Другие образы» (без Women/Men)', norm(await page.locator('.s1230-cl__end-looks-title').innerText()).toLowerCase() === 'другие образы' && !/women|men/i.test(await page.locator('.s1230-cl__end-looks-title').innerText()), norm(await page.locator('.s1230-cl__end-looks-title').innerText()));
+        const order = await page.evaluate(() => [...document.querySelector('.s1230-cl__end').querySelectorAll(':scope > p, :scope > a, :scope > button, :scope > nav a')].map((e) => e.className.replace('s1230-cl__', '')));
         check(c0, 'порядок: счётчик → каталог → образы → к фильтрам', order[0] === 'end-count' && order[1] === 'end-btn' && order[order.length - 1] === 'end-up' && order.slice(2, -1).every((x) => x === 'end-look'), JSON.stringify(order));
         { const bt = await geometry(page, '.s1230-cl__end-btn'), up = await geometry(page, '.s1230-cl__end-up'); check(c0, '«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога', up.top >= bt.bottom, JSON.stringify({ btn: bt.bottom, up: up.top })); }
         const tap = await page.evaluate(() => [...document.querySelectorAll('.s1230-cl__end a, .s1230-cl__end button')].map((e) => Math.round(e.getBoundingClientRect().height)));
         check(c0, 'все цели нажатия не ниже 44px', tap.every((h) => h >= 44), tap.join());
+        { const E = await geometry(page, '.s1230-cl__end'); const cn = await geometry(page, '.s1230-cl__end-count-main'), lk = await geometry(page, '.s1230-cl__end-looks-list'), up = await geometry(page, '.s1230-cl__end-up');
+          if (w >= 900) check(c0, 'на компьютере кнопка, счётчик, образы и «Вернуться» по центру блока', [bg, cn, up].every((v) => Math.abs(centerX(v) - centerX(E)) <= 2) && (!lk.visible || Math.abs(centerX(lk) - centerX(E)) <= 2), JSON.stringify({ E: centerX(E), btn: centerX(bg), cnt: centerX(cn), up: centerX(up), looks: centerX(lk) }));
+          else check(c0, 'на телефоне кнопка во всю ширину блока', Math.abs(bg.width - E.width) <= 1 && Math.abs(bg.left - E.left) <= 1, JSON.stringify({ btn: bg, E })); }
         const ov = await overflow(page); check(c0, 'нет горизонтального скролла', ov.d <= 0 && ov.b <= 0, JSON.stringify(ov));
         if (g === 'women' && s === 'casual' || (w === WIDTHS[0] && g === 'men' && s === 'sport')) { await page.locator('.s1230-cl__end').scrollIntoViewIfNeeded(); await page.screenshot({ path: `${OUT}/${w}-collection-${g}-${s}-end.png` }); }
         // с фильтром: «Показано K из N»
         await page.evaluate(() => window.scrollTo(0, 0)); await page.locator('[data-open="filters"]').click(); await page.waitForFunction(() => !document.querySelector('.s1230-cl__layer').hidden);
         const cat = await page.evaluate(() => { const i = document.querySelector('input[data-filter-key="category"]'); return i ? i.value : null; });
         await page.locator('label', { has: page.locator(`input[data-filter-key="category"][value=${JSON.stringify(cat)}]`) }).first().click();
-        const k = parseInt((norm(await page.locator('[data-apply]').innerText()).match(/\d+/) || [0])[0], 10);
+        const k = exp.filter((p) => p.cats.includes(cat)).length;
         await page.locator('[data-apply]').click(); await page.waitForFunction(() => document.querySelector('.s1230-cl__layer').hidden);
-        const txt = norm(await page.locator('.s1230-cl__end-count').innerText());
-        check(c0, `с фильтром «${cat}»: «Показано ${k} из ${itemsOf(exp.length)}»`, txt === `Показано ${k} из ${itemsOf(exp.length)}`, txt);
+        const txtMain = norm(await page.locator('.s1230-cl__end-count-main').innerText()), txtNote = norm(await page.locator('.s1230-cl__end-count-note').innerText());
+        const wantMain = k < exp.length ? `Найдено ${k} из ${labelGen(exp.length)}` : `Показано ${labelNom(k)}`, wantNote = k < exp.length ? 'Остальные скрыты выбранными фильтрами' : '';
+        check(c0, `с фильтром «${cat}»: «${wantMain}» и пояснение`, txtMain === wantMain && txtNote === wantNote && (await page.locator('.s1230-cl__grid > li[data-uid]').count()) === k, txtMain + ' | ' + txtNote);
         // «Вернуться к фильтрам»
         await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(300);
         const y0 = await page.evaluate(() => scrollY);
@@ -120,11 +130,22 @@ async function run() {
         await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight)); await page.waitForTimeout(600);
         const end = await geometry(page, '.s1230-gs__end'); const last = await page.evaluate(() => { const l = [...document.querySelectorAll('.s1230-gs__grid > li[data-uid]')].pop().getBoundingClientRect(); return l.bottom + scrollY; }); const foot = await geometry(page, '.s1230-footer');
         check(c0, 'блок конца выдачи виден, ниже последней карточки и выше подвала', end && end.visible && end.top >= last && (!foot || foot.top >= end.bottom - 1), JSON.stringify({ end, last }));
-        const parts = await page.evaluate(() => [...document.querySelector('.s1230-gs__end').querySelectorAll('p, a, button, nav')].map((e) => e.tagName.toLowerCase() + '.' + e.className.replace('s1230-gs__', '')));
-        check(c0, 'только «Смотреть весь каталог» и «Вернуться к фильтрам» (без счётчика и образов)', same(parts, ['a.end-btn', 'button.end-up']), JSON.stringify(parts));
+        const parts = await page.evaluate(() => [...document.querySelector('.s1230-gs__end').querySelectorAll(':scope > p, :scope > a, :scope > button, :scope > nav')].map((e) => e.tagName.toLowerCase() + '.' + e.className.replace('s1230-gs__', '')));
+        check(c0, 'счётчик, «Смотреть весь каталог», «Вернуться к фильтрам»; образов нет', same(parts, ['p.end-count', 'a.end-btn', 'button.end-up']), JSON.stringify(parts));
+        check(c0, `счётчик «Показано ${labelNom(exp.length)}» (по выбранному разделу), без пояснения про фильтры`, norm(await page.locator('.s1230-gs__end-count-main').innerText()) === 'Показано ' + labelNom(exp.length) && norm(await page.locator('.s1230-gs__end-count-note').innerText()) === '', norm(await page.locator('.s1230-gs__end-count').innerText()));
         const btn = page.locator('.s1230-gs__end-btn'); const bg = await geometry(page, '.s1230-gs__end-btn');
         check(c0, 'кнопка → /catalogy, не ниже 48px' + (w < 500 ? ', во всю ширину' : ''), norm(await btn.innerText()).toLowerCase() === 'смотреть весь каталог' && (await btn.getAttribute('href')) === '/catalogy' && bg.height >= 47.5, JSON.stringify(bg));
-        { const bt = await geometry(page, '.s1230-gs__end-btn'), up = await geometry(page, '.s1230-gs__end-up'); check(c0, '«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога', up.top >= bt.bottom, JSON.stringify({ btn: bt.bottom, up: up.top })); }
+        { const bt = await geometry(page, '.s1230-gs__end-btn'), up = await geometry(page, '.s1230-gs__end-up'), cn = await geometry(page, '.s1230-gs__end-count-main'), E = await geometry(page, '.s1230-gs__end'); check(c0, '«Вернуться к фильтрам» на отдельной строке ниже кнопки каталога', up.top >= bt.bottom, JSON.stringify({ btn: bt.bottom, up: up.top }));
+          if (w >= 900) check(c0, 'на компьютере счётчик, кнопка и «Вернуться» по центру блока', [bt, up, cn].every((v) => Math.abs(centerX(v) - centerX(E)) <= 2), JSON.stringify({ E: centerX(E), b: centerX(bt), u: centerX(up), c: centerX(cn) }));
+          else check(c0, 'на телефоне кнопка во всю ширину блока', Math.abs(bt.width - E.width) <= 1, JSON.stringify({ bt, E })); }
+        { await page.evaluate(() => window.scrollTo(0, 0)); await page.locator('[data-open="filters"]').click(); await page.waitForFunction(() => !document.querySelector('.s1230-gs__layer').hidden);
+          const cat = await page.evaluate(() => { const i = document.querySelector('input[data-filter-key="category"]'); return i ? i.value : null; });
+          if (cat) { await page.locator('label', { has: page.locator(`input[data-filter-key="category"][value=${JSON.stringify(cat)}]`) }).first().click(); const k = exp.filter((p) => p.cats.includes(cat)).length;
+            await page.locator('[data-apply]').click(); await page.waitForFunction(() => document.querySelector('.s1230-gs__layer').hidden);
+            const m = norm(await page.locator('.s1230-gs__end-count-main').innerText()), nt = norm(await page.locator('.s1230-gs__end-count-note').innerText());
+            const wm = k < exp.length ? `Найдено ${k} из ${labelGen(exp.length)}` : `Показано ${labelNom(k)}`, wn = k < exp.length ? 'Остальные скрыты выбранными фильтрами' : '';
+            check(c0, `с фильтром «${cat}»: «${wm}» и пояснение`, m === wm && nt === wn && (await page.locator('.s1230-gs__grid > li[data-uid]').count()) === k, m + ' | ' + nt);
+            while (await page.locator('.s1230-gs__chip').count()) await page.locator('.s1230-gs__chip').first().click(); } }
         const ov = await overflow(page); check(c0, 'нет горизонтального скролла', ov.d <= 0 && ov.b <= 0, JSON.stringify(ov));
         if (g === 'all' || (w === WIDTHS[0] && g === 'men')) { await page.locator('.s1230-gs__end').scrollIntoViewIfNeeded(); await page.screenshot({ path: `${OUT}/${w}-garage-${g}-end.png` }); }
         // смена раздела: блок остаётся на месте и не прыгает
@@ -158,7 +179,8 @@ async function run() {
           const bgm = await geometry(page, '.s1230-hh__more-btn');
           check(c1, `после ${Math.min(8, curated(g, s).length)} вещей — кнопка «Смотреть все вещи», ниже последней карточки`, n === Math.min(8, curated(g, s).length) && mg.visible && mg.top >= lastC && norm(await more.innerText()).toLowerCase() === 'смотреть все вещи', JSON.stringify({ n, mg, lastC }));
           check(c1, 'кнопка ведёт в выбранную подборку (та же ссылка, что «Смотреть все →»)', href === `/collection?gender=${g}&style=${s}` && href === top, `${href} | ${top}`);
-          check(c1, 'кнопка не ниже 48px' + (w < 500 ? ', во всю ширину' : ''), bgm.height >= 47.5, JSON.stringify(bgm));
+          { const wrap = await page.evaluate(() => { const r = document.querySelector('.s1230-hh__grid').getBoundingClientRect(); return { left: r.left, width: r.width }; });
+            check(c1, 'кнопка не ниже 48px; ' + (w < 500 ? 'на телефоне во всю ширину сетки' : 'на компьютере по центру сетки'), bgm.height >= 47.5 && (w < 500 ? Math.abs(bgm.width - wrap.width) <= 1 : Math.abs(centerX(bgm) - centerX(wrap)) <= 2), JSON.stringify({ bgm, wrap })); }
           if (w === WIDTHS[0] ? (s === 'casual' && g === 'women') : (s === 'casual' && g === 'women')) { await page.locator('.s1230-hh__more').scrollIntoViewIfNeeded(); await page.screenshot({ path: `${OUT}/${w}-home-${g}-${s}-end.png` }); }
         }
         const ov = await overflow(page); check(c0, 'нет горизонтального скролла', ov.d <= 0 && ov.b <= 0, JSON.stringify(ov));
@@ -169,6 +191,19 @@ async function run() {
     }
   }
   await browser.close();
+  // ---------- Склонение «вещь»: функции из самих файлов против Intl.PluralRules('ru') для 0…1000 ----------
+  {
+    const root = process.env.REPO_ROOT || process.cwd();
+    for (const f of ['components/collection/staging/collection.html', 'components/garage-sale/staging/2-garage-sale.html']) {
+      const src = fs.readFileSync(`${root}/${f}`, 'utf8');
+      const fn = (name) => { const m = src.match(new RegExp('function ' + name + '\\(n\\) \\{[\\s\\S]*?\\n    \\}')); return m ? new Function(m[0] + '; return ' + name + ';')() : null; };
+      const label = fn('itemsLabel'), of = fn('itemsOf');
+      const bad = [];
+      for (let n = 0; n <= 1000; n++) { if (label && label(n) !== labelNom(n)) bad.push('label ' + label(n) + ' ≠ ' + labelNom(n)); if (of && of(n) !== labelGen(n)) bad.push('of ' + of(n) + ' ≠ ' + labelGen(n)); }
+      check(f.split('/')[1], 'склонение «вещь» для 0…1000: «N вещь/вещи/вещей» и «из N вещи/вещей»', !!label && !!of && bad.length === 0, (label ? '' : 'itemsLabel не найден; ') + (of ? '' : 'itemsOf не найден; ') + bad.slice(0, 4).join('; '));
+    }
+    console.log('склонения:', [0, 1, 2, 4, 5, 11, 12, 14, 20, 21, 22, 25, 78, 101, 111, 121].map(labelNom).join(', '), '| из:', [1, 2, 21, 22, 78].map(labelGen).join(', '));
+  }
   fs.writeFileSync(`${OUT}/results.json`, JSON.stringify(results, null, 1));
   console.log(`\nИТОГО: ${results.length - failures} из ${results.length} проверок пройдено, провалов ${failures}`);
   process.exit(failures ? 1 : 0);
