@@ -31,6 +31,8 @@ async function session(b, w, mode) {
     if (q.method() === 'POST' && !SAFE_POST.test(u)) { S.posts.push(u.slice(0, 70)); return r.abort(); }
     return r.continue(); });
   page.on('pageerror', (e) => S.errs.push(e.message.slice(0, 120)));
+  const goto0 = page.goto.bind(page);
+  page.goto = async (url, opts) => { let last; for (let i = 0; i < 3; i++) { try { return await goto0(url, opts); } catch (e) { last = e; if (!/ERR_NETWORK|ERR_CONNECTION|ERR_TIMED_OUT|ERR_INTERNET/.test(e.message)) throw e; await page.waitForTimeout(1500); } } throw last; };
   if (mode === 'after') {
     await page.addInitScript((css) => { document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.setAttribute('data-s1230-pux-preview', ''); s.textContent = css; document.head.appendChild(s); }); }, CSS);
     // как настоящий код в HEAD: выполняется, когда уже есть <html>; сначала ждём DOMContentLoaded
@@ -66,7 +68,11 @@ async function inspectCard(page) {
 async function openCard(page, kind) {
   if (kind === 'popup') { await page.goto('https://12-30.ru/catalogy', { waitUntil: 'domcontentloaded', timeout: 60000 }); await page.waitForSelector('.js-product'); await page.waitForTimeout(2200); await page.locator('.js-product a').first().click(); }
   else await page.goto(CARDS[kind], { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await page.waitForSelector('.t-store__prod-popup__btn'); await page.waitForTimeout(2200);
+  await page.waitForSelector('.t-store__prod-popup__btn'); await page.waitForTimeout(1500);
+  // Tilda дописывает состояние кнопки («Нет в наличии») скриптом уже после появления карточки
+  if (kind === 'sold-out') await page.waitForFunction(() => /Нет в наличии/.test((document.querySelector('.js-store-prod-popup-buy-btn-txt') || {}).textContent || ''), null, { timeout: 15000 });
+  else await page.waitForFunction(() => { const b = document.querySelector('.t-store__prod-popup__btn'); return b && !b.classList.contains('t-store__prod-popup__btn_disabled'); }, null, { timeout: 15000 }).catch(() => {});
+  await page.waitForTimeout(1000);
 }
 
 (async () => {
@@ -82,6 +88,7 @@ async function openCard(page, kind) {
     await scrollTo(S.page, 'end'); await S.page.waitForTimeout(700); R.end = await inspectCard(S.page); await S.page.screenshot({ path: `${OUT}/${w}-${mode}-card-${kind}-2-end.png` });
     if (mode === 'after') {
       // безопасная область iPhone: в Chrome env() не задать, поэтому подставляем 34px через переменную компонента
+      await S.page.waitForTimeout(500); R.base = await inspectCard(S.page);
       await S.page.evaluate(() => document.documentElement.style.setProperty('--s1230-pux-safe', '34px')); await S.page.waitForTimeout(700); R.safe = await inspectCard(S.page);
       await S.page.screenshot({ path: `${OUT}/${w}-${mode}-card-${kind}-3-safe-area.png` });
       await S.page.evaluate(() => document.documentElement.style.removeProperty('--s1230-pux-safe'));
@@ -100,7 +107,7 @@ async function openCard(page, kind) {
       check(c, 'плашка закреплена у нижнего края экрана (старт / середина / конец)', [st, mid, end].every((x) => x && x.wrapPos === 'fixed' && Math.abs(x.barBottom - x.innerH) <= 1), `${st && st.barBottom}/${mid && mid.barBottom}/${end && end.barBottom} при экране ${st && st.innerH}`);
       check(c, 'цена в плашке совпадает с ценой карточки', st.priceBar && st.priceBar.replace(/\s/g, '') === st.priceCard.replace(/\s/g, ''), `плашка «${st.priceBar}», карточка «${st.priceCard}»`);
       check(c, 'плашка не перекрывает контент (последний текст выше плашки)', end.contentBottom <= end.barTop + 1, `низ контента ${end.contentBottom}, верх плашки ${end.barTop}`);
-      check(c, 'безопасная область: при env=34px плашка выше на 34px, кнопки не заходят под «домашнюю полосу»', sf && sf.barHeight - st.barHeight >= 33 && sf.barBottom === sf.innerH && sf.padBottom === '46px', `высота ${st.barHeight}→${sf && sf.barHeight}, padding-bottom ${sf && sf.padBottom}`);
+      check(c, 'безопасная область: при env=34px плашка выше на 34px, кнопки не заходят под «домашнюю полосу»', sf && sf.barHeight - A.base.barHeight >= 33 && sf.barBottom === sf.innerH && sf.padBottom === '46px', `высота ${A.base.barHeight}→${sf && sf.barHeight}, padding-bottom ${sf && sf.padBottom}`);
       check(c, 'JS-ошибок нет, заказов не отправлено', A.errs === 0 && A.posts === 0, `${A.errs} ${A.errText}`);
       if (kind === 'sold-out') {
         check(c, 'состояние «Нет в наличии»: штатная неактивная кнопка остаётся в плашке, «Купить» не показывается', st.buyDisabled && /Нет в наличии/.test(st.buyText) && !/^Купить/.test(st.buyText), `${st.buyText} / disabled=${st.buyDisabled}`);
@@ -156,6 +163,7 @@ async function openCard(page, kind) {
     await page.goto('https://12-30.ru/catalogy', { waitUntil: 'domcontentloaded' }); await page.waitForSelector('.js-product'); await page.waitForTimeout(2200);
     await page.locator('.js-product a').first().click(); await page.waitForSelector('.t-store__prod-popup__btn');
     await page.locator('.t-store__prod-popup__btn').first().scrollIntoViewIfNeeded(); await page.locator('.t-store__prod-popup__btn').first().click(); await page.waitForSelector('.t706__cartwin_showed', { timeout: 15000 }); await page.waitForTimeout(1800);
+    await page.waitForSelector('.t706__cartwin [name="tildadelivery-userinitials"]', { state: 'attached', timeout: 20000 }); await page.waitForTimeout(800);
     R.names = await fieldNames(page);
     R.visible = await page.evaluate(() => [...document.querySelectorAll('.t706__cartwin .t-input-group')].filter((g) => g.offsetParent !== null && g.querySelector('input:not([type=hidden])')).map((g) => (g.querySelector('.t-input-title') || {}).textContent?.replace(/\s+/g, ' ').trim()).filter(Boolean));
     await page.screenshot({ path: `${OUT}/${w}-${mode}-form-1-top.png` });

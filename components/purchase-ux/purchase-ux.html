@@ -154,10 +154,15 @@
       font-size: 17px;
     }
 
+    /* На самых узких экранах подпись «Задать вопрос» переносится на две строки: второстепенная кнопка
+       остаётся уже основной, даже когда у основной длинная подпись «Нет в наличии» */
     .t-store__prod-popup__btn-wrapper.t-store__prod-popup__btn-wrapper .s1230-pq-btn {
-      padding-left: 9px;
-      padding-right: 9px;
+      max-width: 78px;
+      padding-left: 8px;
+      padding-right: 8px;
       font-size: 12px;
+      line-height: 1.15;
+      white-space: normal;
     }
   }
 
@@ -369,13 +374,65 @@
       input.dispatchEvent(event);
     }
 
-    function enhanceCart(win) {
-      if (win.getAttribute(DONE)) return;
+    // Правки, которым не нужны поля доставки: применяются сразу, как только есть форма
+    function enhanceBasics(win) {
+      if (win.getAttribute(DONE + '-basic') || !win.querySelector('[name="Name"]')) return;
+      win.setAttribute(DONE + '-basic', '1');
+
+      // Промокод — под ссылкой
+      var promoGroup = group(win, 'Промокод');
+      var promoInput = win.querySelector('[name="Промокод"]');
+      if (promoGroup && promoInput && !promoInput.value) {
+        promoGroup.classList.add('s1230-pux-hidden');
+        var promo = makeLink(TEXT.linkPromo, function () {
+          promoGroup.classList.remove('s1230-pux-hidden');
+          promo.parentNode.removeChild(promo);
+          promoInput.focus();
+        });
+        promoGroup.parentNode.insertBefore(promo, promoGroup);
+      }
+
+      // Необязательные поля помечены
+      [group(win, 'Email'), group(win, 'Ник в Telegram')].forEach(function (grp) {
+        var title = grp && grp.querySelector('.t-input-title');
+        if (title && title.textContent.indexOf(TEXT.optional) === -1) title.textContent = title.textContent.trim() + TEXT.optional;
+      });
+
+      // Зачем телефон
+      var phoneInput = win.querySelector('[name="tildaspec-phone-part[]"], input[type="tel"]');
+      var phoneGroup = phoneInput ? phoneInput.closest('.t-input-group') : null;
+      if (phoneGroup && TEXT.phoneHint) {
+        var hint = document.createElement('p');
+        hint.className = 's1230-pux-hint';
+        hint.textContent = TEXT.phoneHint;
+        phoneGroup.parentNode.insertBefore(hint, phoneGroup.nextSibling);
+      }
+
+      // Согласие: слова сайта со ссылками (чекбокс и проверка Tilda остаются)
+      var consent = win.querySelector('.t-checkbox__control > span');
+      if (consent) {
+        consent.className = (consent.className + ' s1230-pux-consent').trim();
+        consent.innerHTML = TEXT.consentHtml;
+      }
+
+      // Под кнопкой: только контакт для вопросов (и оплата, если текст подтверждён)
+      var submit = win.querySelector('.t-form__submit');
+      if (submit) {
+        var next = document.createElement('p');
+        next.className = 's1230-pux-next';
+        next.innerHTML = (TEXT.paymentNote ? TEXT.paymentNote + '. ' : '') + TEXT.nextHtml;
+        submit.parentNode.insertBefore(next, submit.nextSibling);
+      }
+    }
+
+    // Правки доставки: поля собирает Tilda уже при открытии корзины, поэтому ждём их
+    function enhanceDelivery(win) {
+      if (win.getAttribute(DONE + '-delivery')) return;
       var nameInput = win.querySelector('[name="Name"]');
       var recipientGroup = group(win, 'tildadelivery-userinitials');
       var recipientInput = win.querySelector('[name="tildadelivery-userinitials"]');
-      if (!nameInput || !recipientInput || !recipientGroup) return;   // форма ещё не собрана Tilda
-      win.setAttribute(DONE, '1');
+      if (!nameInput || !recipientInput || !recipientGroup) return;
+      win.setAttribute(DONE + '-delivery', '1');
 
       // Получатель берётся из «Имя Фамилия», пока покупатель сам не открыл поле
       if (!RECIPIENT_FULL_NAME) {
@@ -404,56 +461,16 @@
         syncRecipient();
       }
 
-      // Промокод — под ссылкой
-      var promoGroup = group(win, 'Промокод');
-      var promoInput = win.querySelector('[name="Промокод"]');
-      if (promoGroup && promoInput && !promoInput.value) {
-        promoGroup.classList.add('s1230-pux-hidden');
-        var promo = makeLink(TEXT.linkPromo, function () {
-          promoGroup.classList.remove('s1230-pux-hidden');
-          promo.parentNode.removeChild(promo);
-          promoInput.focus();
-        });
-        promoGroup.parentNode.insertBefore(promo, promoGroup);
-      }
-
-      // Необязательные поля помечены
-      [group(win, 'Email'), group(win, 'Ник в Telegram')].forEach(function (grp) {
-        var title = grp && grp.querySelector('.t-input-title');
-        if (title && title.textContent.indexOf(TEXT.optional) === -1) title.textContent = title.textContent.trim() + TEXT.optional;
-      });
-
       // Квартира: своё поле Tilda (aptoffice), если включено; иначе подпись комментария
       var hasApt = !!win.querySelector('[name="tildadelivery-aptoffice"]');
       setLabel(group(win, 'tildadelivery-comment'), hasApt ? TEXT.commentLabelWithApt : TEXT.commentLabelNoApt);
       var commentInput = win.querySelector('[name="tildadelivery-comment"]');
       if (commentInput && !hasApt) commentInput.setAttribute('placeholder', TEXT.commentPlaceholder);
+    }
 
-      // Зачем телефон
-      var phoneInput = win.querySelector('[name="tildaspec-phone-part[]"], input[type="tel"]');
-      var phoneGroup = phoneInput ? phoneInput.closest('.t-input-group') : null;
-      if (phoneGroup && TEXT.phoneHint) {
-        var hint = document.createElement('p');
-        hint.className = 's1230-pux-hint';
-        hint.textContent = TEXT.phoneHint;
-        phoneGroup.parentNode.insertBefore(hint, phoneGroup.nextSibling);
-      }
-
-      // Согласие: слова сайта со ссылками (чекбокс и проверка Tilda остаются)
-      var consent = win.querySelector('.t-checkbox__control > span');
-      if (consent) {
-        consent.className = (consent.className + ' s1230-pux-consent').trim();
-        consent.innerHTML = TEXT.consentHtml;
-      }
-
-      // Под кнопкой: только контакт для вопросов (и оплата, если текст подтверждён)
-      var submit = win.querySelector('.t-form__submit');
-      if (submit) {
-        var next = document.createElement('p');
-        next.className = 's1230-pux-next';
-        next.innerHTML = (TEXT.paymentNote ? TEXT.paymentNote + '. ' : '') + TEXT.nextHtml;
-        submit.parentNode.insertBefore(next, submit.nextSibling);
-      }
+    function enhanceCart(win) {
+      enhanceBasics(win);
+      enhanceDelivery(win);
     }
 
     function scan() {
