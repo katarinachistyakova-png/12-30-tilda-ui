@@ -9,19 +9,16 @@
 })();
   (function () {
     /* ===== НАСТРОЙКА (тексты черновые, подтверждает Катарина) ===== */
-    var RECIPIENT_FULL_NAME = false;   // true: курьеру нужен ФИО целиком — поле получателя остаётся на виду
     var TEXT = {
       linkOtherRecipient: 'Заказ получит другой человек',
+      recipientLabel: 'Получатель (имя и фамилия)',     // у штатного поля подпись «ФИО полностью»; отчество не требуется
+      recipientPlaceholder: 'Иван Иванов',
       linkPromo: 'Есть промокод?',
-      phoneHint: 'Телефон нужен для связи по заказу.',
+      phoneHint: 'Телефон нужен для связи по заказу',
       optional: ' (по желанию)',
-      commentLabelNoApt: 'Квартира, подъезд, комментарий курьеру',   // пока в Tilda нет поля «Квартира/офис»
-      commentLabelWithApt: 'Комментарий курьеру',                     // когда поле включено в настройках доставки
-      commentPlaceholder: 'Например: кв. 12, 3 подъезд, домофон 12',
       consentHtml: 'Согласен с <a href="/politikakonfidencialnosti" target="_blank" rel="noopener">Политикой конфиденциальности</a> ' +
         'и <a href="/consent" target="_blank" rel="noopener">Согласием на обработку персональных данных</a>',
-      nextHtml: 'Вопросы по заказу — в <a href="https://t.me/Manager12_30" target="_blank" rel="noopener noreferrer">Telegram</a>.',
-      paymentNote: ''                    // например «Оплата банковской картой (ЮMoney)» — только после подтверждения
+      nextHtml: 'Вопросы по заказу — в <a href="https://t.me/Manager12_30" target="_blank" rel="noopener noreferrer">Telegram</a>.'
     };
     /* =============================================================== */
 
@@ -187,17 +184,17 @@
         consent.innerHTML = TEXT.consentHtml;
       }
 
-      // Под кнопкой: только контакт для вопросов (и оплата, если текст подтверждён)
+      // Под кнопкой: только контакт для вопросов
       var submit = win.querySelector('.t-form__submit');
       if (submit) {
         var next = document.createElement('p');
         next.className = 's1230-pux-next';
-        next.innerHTML = (TEXT.paymentNote ? TEXT.paymentNote + '. ' : '') + TEXT.nextHtml;
+        next.innerHTML = TEXT.nextHtml;
         submit.parentNode.insertBefore(next, submit.nextSibling);
       }
     }
 
-    // Правки доставки: поля собирает Tilda уже при открытии корзины, поэтому ждём их
+    // Получатель: поле собирает Tilda уже при открытии корзины, поэтому ждём его (остальные поля доставки не трогаем)
     function enhanceDelivery(win) {
       if (win.getAttribute(DONE + '-delivery')) return;
       var nameInput = win.querySelector('[name="Name"]');
@@ -207,37 +204,31 @@
       win.setAttribute(DONE + '-delivery', '1');
 
       // Получатель берётся из «Имя Фамилия», пока покупатель сам не открыл поле
-      if (!RECIPIENT_FULL_NAME) {
-        var customRecipient = false;
-        var syncRecipient = function () {
-          if (customRecipient) return;
-          if (recipientInput.value !== nameInput.value) {
-            recipientInput.value = nameInput.value;
-            fire(recipientInput);
-          }
-        };
-        recipientGroup.classList.add('s1230-pux-hidden');
-        var other = makeLink(TEXT.linkOtherRecipient, function () {
-          customRecipient = true;
-          recipientGroup.classList.remove('s1230-pux-hidden');
-          other.parentNode.removeChild(other);
-          recipientInput.focus();
-        });
-        recipientGroup.parentNode.insertBefore(other, recipientGroup);
-        nameInput.addEventListener('input', syncRecipient);
-        nameInput.addEventListener('change', syncRecipient);
-        // страховка: перед отправкой и перед проверкой Tilda значения совпадают
-        win.addEventListener('click', function (event) {
-          if (event.target.closest && event.target.closest('.t-submit')) syncRecipient();
-        }, true);
-        syncRecipient();
-      }
-
-      // Квартира: своё поле Tilda (aptoffice), если включено; иначе подпись комментария
-      var hasApt = !!win.querySelector('[name="tildadelivery-aptoffice"]');
-      setLabel(group(win, 'tildadelivery-comment'), hasApt ? TEXT.commentLabelWithApt : TEXT.commentLabelNoApt);
-      var commentInput = win.querySelector('[name="tildadelivery-comment"]');
-      if (commentInput && !hasApt) commentInput.setAttribute('placeholder', TEXT.commentPlaceholder);
+      var customRecipient = false;
+      var syncRecipient = function () {
+        if (customRecipient) return;
+        if (recipientInput.value !== nameInput.value) {
+          recipientInput.value = nameInput.value;
+          fire(recipientInput);
+        }
+      };
+      setLabel(recipientGroup, TEXT.recipientLabel);
+      recipientInput.setAttribute('placeholder', TEXT.recipientPlaceholder);
+      recipientGroup.classList.add('s1230-pux-hidden');
+      var other = makeLink(TEXT.linkOtherRecipient, function () {
+        customRecipient = true;
+        recipientGroup.classList.remove('s1230-pux-hidden');
+        other.parentNode.removeChild(other);
+        recipientInput.focus();
+      });
+      recipientGroup.parentNode.insertBefore(other, recipientGroup);
+      nameInput.addEventListener('input', syncRecipient);
+      nameInput.addEventListener('change', syncRecipient);
+      // страховка: перед отправкой и перед проверкой Tilda значения совпадают
+      win.addEventListener('click', function (event) {
+        if (event.target.closest && event.target.closest('.t-submit')) syncRecipient();
+      }, true);
+      syncRecipient();
     }
 
     function enhanceCart(win) {

@@ -24,25 +24,21 @@
        «домашней полосой» (env = 0); значение сработает, если сайт когда-нибудь перейдёт на cover.
 
   3. Форма заказа (корзина)
-     • «Получатель (ФИО полностью)» не спрашиваем повторно: подставляется из «Имя Фамилия», обе
-       подписи Tilda и оба поля в заказе остаются. Ссылка «Заказ получит другой человек» возвращает поле.
-       Tilda не требует ФИО целиком: правило «name» принимает и одно слово, и «Имя Фамилия». Требует ли
-       курьер отчество, из данных Tilda не видно: если да, поставить RECIPIENT_FULL_NAME = true — поле
-       получателя останется на виду.
+     Доставка у 12:30 — только Яндекс Go до пункта выдачи (ПВЗ). Штатные поля доставки и выбор ПВЗ компонент
+     не трогает: ни полей, ни правил, ни настроек доставки; никаких новых полей (квартира, подъезд, этаж) нет.
+     • «Получатель» не спрашиваем повторно: подставляется из «Имя Фамилия» (отчество не требуется), поле в заказе
+       остаётся. Ссылка «Заказ получит другой человек» возвращает поле; подпись у него «Получатель (имя и фамилия)».
      • «Промокод» под ссылкой «Есть промокод?». «Email» и «Ник в Telegram» остаются необязательными,
        подписи помечены «(по желанию)».
-     • Квартира. У Tilda в «Своей доставке» есть собственное поле «Квартира/офис» (ключ aptoffice,
-       входит в строку адреса: «…, д. 6, кв. 12»). Включается в настройках службы доставки в редакторе
-       Tilda, кодом не добавляется (свой input ушёл бы отдельным полем лида, мимо адреса). Пока поля нет,
-       подпись «Комментарий» меняется на «Квартира, подъезд, комментарий курьеру» (комментарий уходит
-       в заказ штатным путём). Когда в Tilda включат aptoffice, компонент подпись не трогает.
+     • Подсказка под телефоном: «Телефон нужен для связи по заказу».
      • Согласие: слова сайта «Согласен с Политикой конфиденциальности» (как в формах /applicationform)
        и «Согласием на обработку персональных данных» — ссылки на действующие страницы
        /politikakonfidencialnosti и /consent, в новой вкладке. Содержание документов не менялось.
-     • Под кнопкой «Оформить заказ» только контакт для вопросов (Telegram менеджера). Обещаний об оплате,
-       доставке и сроках нет: подпись про оплату по умолчанию выключена (TEXT.paymentNote).
+     • Под кнопкой «Оформить заказ» только контакт для вопросов (Telegram менеджера). Ничего про оплату,
+       доставку и сроки компонент не добавляет.
 
-  ТЕКСТЫ — ЧЕРНОВЫЕ: формулировки подтверждает Катарина (юридическое содержание отдельно). См. «НАСТРОЙКА».
+  ТЕКСТЫ — ЧЕРНОВЫЕ: формулировки согласия и строки про Telegram подтверждает Катарина (юридическое
+  содержание документов не менялось). См. блок «НАСТРОЙКА» в скрипте.
 
   Удаление: убрать этот код из настроек сайта. Корзина, карточка и баннер вернутся к исходному виду.
 -->
@@ -237,19 +233,16 @@
 <script>
   (function () {
     /* ===== НАСТРОЙКА (тексты черновые, подтверждает Катарина) ===== */
-    var RECIPIENT_FULL_NAME = false;   // true: курьеру нужен ФИО целиком — поле получателя остаётся на виду
     var TEXT = {
       linkOtherRecipient: 'Заказ получит другой человек',
+      recipientLabel: 'Получатель (имя и фамилия)',     // у штатного поля подпись «ФИО полностью»; отчество не требуется
+      recipientPlaceholder: 'Иван Иванов',
       linkPromo: 'Есть промокод?',
-      phoneHint: 'Телефон нужен для связи по заказу.',
+      phoneHint: 'Телефон нужен для связи по заказу',
       optional: ' (по желанию)',
-      commentLabelNoApt: 'Квартира, подъезд, комментарий курьеру',   // пока в Tilda нет поля «Квартира/офис»
-      commentLabelWithApt: 'Комментарий курьеру',                     // когда поле включено в настройках доставки
-      commentPlaceholder: 'Например: кв. 12, 3 подъезд, домофон 12',
       consentHtml: 'Согласен с <a href="/politikakonfidencialnosti" target="_blank" rel="noopener">Политикой конфиденциальности</a> ' +
         'и <a href="/consent" target="_blank" rel="noopener">Согласием на обработку персональных данных</a>',
-      nextHtml: 'Вопросы по заказу — в <a href="https://t.me/Manager12_30" target="_blank" rel="noopener noreferrer">Telegram</a>.',
-      paymentNote: ''                    // например «Оплата банковской картой (ЮMoney)» — только после подтверждения
+      nextHtml: 'Вопросы по заказу — в <a href="https://t.me/Manager12_30" target="_blank" rel="noopener noreferrer">Telegram</a>.'
     };
     /* =============================================================== */
 
@@ -415,17 +408,17 @@
         consent.innerHTML = TEXT.consentHtml;
       }
 
-      // Под кнопкой: только контакт для вопросов (и оплата, если текст подтверждён)
+      // Под кнопкой: только контакт для вопросов
       var submit = win.querySelector('.t-form__submit');
       if (submit) {
         var next = document.createElement('p');
         next.className = 's1230-pux-next';
-        next.innerHTML = (TEXT.paymentNote ? TEXT.paymentNote + '. ' : '') + TEXT.nextHtml;
+        next.innerHTML = TEXT.nextHtml;
         submit.parentNode.insertBefore(next, submit.nextSibling);
       }
     }
 
-    // Правки доставки: поля собирает Tilda уже при открытии корзины, поэтому ждём их
+    // Получатель: поле собирает Tilda уже при открытии корзины, поэтому ждём его (остальные поля доставки не трогаем)
     function enhanceDelivery(win) {
       if (win.getAttribute(DONE + '-delivery')) return;
       var nameInput = win.querySelector('[name="Name"]');
@@ -435,37 +428,31 @@
       win.setAttribute(DONE + '-delivery', '1');
 
       // Получатель берётся из «Имя Фамилия», пока покупатель сам не открыл поле
-      if (!RECIPIENT_FULL_NAME) {
-        var customRecipient = false;
-        var syncRecipient = function () {
-          if (customRecipient) return;
-          if (recipientInput.value !== nameInput.value) {
-            recipientInput.value = nameInput.value;
-            fire(recipientInput);
-          }
-        };
-        recipientGroup.classList.add('s1230-pux-hidden');
-        var other = makeLink(TEXT.linkOtherRecipient, function () {
-          customRecipient = true;
-          recipientGroup.classList.remove('s1230-pux-hidden');
-          other.parentNode.removeChild(other);
-          recipientInput.focus();
-        });
-        recipientGroup.parentNode.insertBefore(other, recipientGroup);
-        nameInput.addEventListener('input', syncRecipient);
-        nameInput.addEventListener('change', syncRecipient);
-        // страховка: перед отправкой и перед проверкой Tilda значения совпадают
-        win.addEventListener('click', function (event) {
-          if (event.target.closest && event.target.closest('.t-submit')) syncRecipient();
-        }, true);
-        syncRecipient();
-      }
-
-      // Квартира: своё поле Tilda (aptoffice), если включено; иначе подпись комментария
-      var hasApt = !!win.querySelector('[name="tildadelivery-aptoffice"]');
-      setLabel(group(win, 'tildadelivery-comment'), hasApt ? TEXT.commentLabelWithApt : TEXT.commentLabelNoApt);
-      var commentInput = win.querySelector('[name="tildadelivery-comment"]');
-      if (commentInput && !hasApt) commentInput.setAttribute('placeholder', TEXT.commentPlaceholder);
+      var customRecipient = false;
+      var syncRecipient = function () {
+        if (customRecipient) return;
+        if (recipientInput.value !== nameInput.value) {
+          recipientInput.value = nameInput.value;
+          fire(recipientInput);
+        }
+      };
+      setLabel(recipientGroup, TEXT.recipientLabel);
+      recipientInput.setAttribute('placeholder', TEXT.recipientPlaceholder);
+      recipientGroup.classList.add('s1230-pux-hidden');
+      var other = makeLink(TEXT.linkOtherRecipient, function () {
+        customRecipient = true;
+        recipientGroup.classList.remove('s1230-pux-hidden');
+        other.parentNode.removeChild(other);
+        recipientInput.focus();
+      });
+      recipientGroup.parentNode.insertBefore(other, recipientGroup);
+      nameInput.addEventListener('input', syncRecipient);
+      nameInput.addEventListener('change', syncRecipient);
+      // страховка: перед отправкой и перед проверкой Tilda значения совпадают
+      win.addEventListener('click', function (event) {
+        if (event.target.closest && event.target.closest('.t-submit')) syncRecipient();
+      }, true);
+      syncRecipient();
     }
 
     function enhanceCart(win) {
